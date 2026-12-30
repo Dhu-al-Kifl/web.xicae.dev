@@ -1,0 +1,69 @@
+---
+// MonetizationSlot.astro
+// High-RPM, Zero-CLS Responsive Ad Container for Google AdSense
+// Publisher ID: ca-pub-8158361860551643 (Xicae Network)
+interface Props {
+  slotId?: string;
+  format?: 'auto' | 'horizontal' | 'rectangle';
+  class?: string;
+}
+
+const {
+  slotId = "default-level-slot",
+  format = "auto",
+  class: className = ""
+} = Astro.props;
+---
+
+<div class={`w-full max-w-4xl mx-auto my-6 px-2 ${className}`}>
+  <div class="relative w-full rounded-2xl border border-white/10 bg-[#12161F]/60 backdrop-blur-md p-3 text-center overflow-hidden flex flex-col items-center justify-center min-h-[100px] shadow-lg">
+    
+    <!-- Editorial Sponsor / Ad Label -->
+    <div class="w-full flex items-center justify-between pb-1.5 mb-1.5 border-b border-white/5 text-[9px] font-mono-tech text-slate-500 uppercase tracking-wider select-none">
+      <span class="flex items-center gap-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400/70"></span>
+        <span>Sponsored • Xicae Network Partner</span>
+      </span>
+      <a href="mailto:care@xicae.org" class="hover:text-slate-300 transition-colors">
+        Advertise With Us →
+      </a>
+    </div>
+
+    <!-- Responsive AdSense Container (Zero Cumulative Layout Shift) -->
+    <div class="w-full flex items-center justify-center min-h-[90px] relative">
+      <!-- Fallback / Pre-load Graphic -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-2 pointer-events-none opacity-80">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-xs text-slate-400">
+          <span class="text-xs">⚖️</span>
+          <span class="font-sans text-[11px] font-medium text-slate-300">Support Free Open Utility Web Tools</span>
+          <span class="text-slate-600 font-mono-tech">•</span>
+          <span class="text-[10px] text-emerald-400 font-mono-tech">100% Free & Fast</span>
+        </div>
+        <p class="text-[10px] text-slate-500 mt-1">
+          Partnered with <strong class="text-slate-400">Google AdSense</strong>. Non-intrusive, privacy-respecting verified placements.
+        </p>
+      </div>
+
+      <!-- Live Google AdSense Insertion Target -->
+      <ins
+        class="adsbygoogle relative z-10 w-full"
+        style="display:block"
+        data-ad-client="ca-pub-8158361860551643"
+        data-ad-slot={slotId}
+        data-ad-format={format}
+        data-full-width-responsive="true"
+      ></ins>
+    </div>
+
+  </div>
+</div>
+
+<script is:inline>
+  (function() {
+    try {
+      if (typeof window !== 'undefined' && (window.adsbygoogle = window.adsbygoogle || [])) {
+        window.adsbygoogle.push({});
+      }
+    } catch (e) {}
+  })();
+</script>

@@ -1,0 +1,46 @@
+# Smithery.ai Official MCP Configuration
+# Spec: Model Context Protocol 2026-2027 (SEP-1649)
+name: xicae-mcp
+description: "Zero-token edge computational engine for AI agents. 37 deterministic tools: spreadsheet math, invoice recipes, media compression planning, vector diagrams, and astronomical ephemeris."
+version: 1.0.0
+repository: "https://github.com/Dhu-al-Kifl/api.xicae.dev"
+
+startCommand:
+  type: stdio
+
+configSchema:
+  type: object
+  properties:
+    endpoint:
+      type: string
+      default: "https://api.xicae.dev"
+      description: "Xicae Edge Gateway root URL"
+    router:
+      type: string
+      default: "all"
+      enum:
+        - "all"
+        - "weboffice"
+        - "compress"
+        - "stylus"
+        - "webcode"
+        - "miqat"
+        - "utility"
+      description: "Select 'all' for the full 37-tool suite, or scope down to a dedicated sub-server namespace."
+    apiKey:
+      type: string
+      description: "Optional Xicae API Key / x402 auth token for high-volume enterprise pipelines."
+
+commandFunction: |-
+  (config) => ({
+    command: 'npx',
+    args: [
+      '-y',
+      'xicae-mcp',
+      '--endpoint',
+      config.endpoint || 'https://api.xicae.dev',
+      '--router',
+      config.router || 'all',
+      ...(config.apiKey ? ['--apiKey', config.apiKey] : [])
+    ]
+  })

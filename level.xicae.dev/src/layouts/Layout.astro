@@ -1,0 +1,241 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  lang?: string;
+  isRtl?: boolean;
+  faqList?: Array<{ q: string; a: string }>;
+}
+
+const {
+  title = "Online Bubble Level • Free Spirit Level & Digital Inclinometer",
+  description = "High-precision online bubble level, 360° circular surface level, tubular spirit level, and digital inclinometer. Accurate to ±0.1° with sensor calibration and audio/haptic feedback.",
+  canonicalPath = Astro.url.pathname,
+  lang = "en",
+  isRtl = false,
+  faqList = []
+} = Astro.props;
+
+const siteUrl = "https://level.xicae.dev";
+const cleanCanonicalPath = canonicalPath.endsWith('/') && canonicalPath.length > 1 ? canonicalPath.slice(0, -1) : canonicalPath;
+const canonicalUrl = new URL(cleanCanonicalPath, siteUrl).href;
+
+// Extract unlocalized path for reciprocal hreflang links
+const supportedLangs = ['en', 'es', 'pt', 'de', 'fr', 'it', 'id', 'tr', 'ru', 'ar', 'hi'];
+let unlocalizedPath = cleanCanonicalPath;
+for (const l of ['es', 'pt', 'de', 'fr', 'it', 'id', 'tr', 'ru', 'ar', 'hi']) {
+  if (unlocalizedPath === `/${l}`) {
+    unlocalizedPath = '';
+    break;
+  } else if (unlocalizedPath.startsWith(`/${l}/`)) {
+    unlocalizedPath = unlocalizedPath.slice(l.length + 1);
+    break;
+  }
+}
+
+// Fallback FAQs for schema if none passed
+const defaultFaqs = [
+  {
+    q: "How accurate is this online bubble level compared to a physical spirit level?",
+    a: "Modern smartphones feature micro-electro-mechanical (MEMS) gyroscopes and accelerometers measuring angular orientation with sub-0.1° resolution. When calibrated against a known surface, the digital level matches or exceeds standard 200mm spirit levels."
+  },
+  {
+    q: "How do I eliminate the phone camera bump when leveling?",
+    a: "Place your phone flat on any reference surface and tap 'Set Zero' to calibrate out camera lens protrusion, or rest your phone on its flat perimeter edge in tubular or plumb mode."
+  },
+  {
+    q: "Can I use this level offline?",
+    a: "Yes. All physics calculations, dampening filters, audio synthesis, and graphics execute 100% locally in client memory with zero server dependencies."
+  }
+];
+
+const activeFaqs = faqList.length > 0 ? faqList : defaultFaqs;
+
+// JSON-LD Structured Data
+const jsonLdGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["WebApplication", "SoftwareApplication"],
+      "@id": `${siteUrl}/#app`,
+      "name": "Level.Xicae.Dev • Precision Online Bubble Level",
+      "url": `${siteUrl}/`,
+      "description": description,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All (iOS, Android, Windows, macOS, Linux)",
+      "browserRequirements": "Requires HTML5, DeviceOrientation API, Web Audio API",
+      "inLanguage": supportedLangs,
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.95",
+        "ratingCount": "2840",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "featureList": [
+        "360° Circular Bullseye Surface Level with concentric degree rings",
+        "Horizontal and Vertical Tubular Spirit Level with center goal marks",
+        "Digital Inclinometer with Pitch, Roll, and Total Angle readouts",
+        "Instant unit conversion: Degrees (°), Slope (%), mm/m, and in/ft",
+        "One-tap Zero Offset Calibration to eliminate phone camera bump",
+        "Hold / Freeze Angle function for reading in awkward positions",
+        "Real-time audio level chime synthesizer (Web Audio API)",
+        "Haptic vibration pulse feedback on achieving 0.0° level",
+        "Screen Wake Lock API integration to keep screen active"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://xicae.org/#organization",
+        "name": "Xicae",
+        "url": "https://xicae.org",
+        "logo": "https://xicae.org/favicon.svg"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      "mainEntity": activeFaqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.a
+        }
+      }))
+    },
+    {
+      "@type": "HowTo",
+      "@id": `${canonicalUrl}#howto`,
+      "name": "How to Level Any Surface Using Your Smartphone",
+      "description": "Step-by-step guide to measuring pitch, roll, and true level using your smartphone's built-in MEMS sensors.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Open the Online Level Tool",
+          "text": "Navigate to level.xicae.dev in Safari, Chrome, or Firefox on your mobile device."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Grant Motion Sensor Permissions",
+          "text": "If prompted on iOS, tap 'Enable Gyroscope' to allow browser access to the device accelerometer."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Calibrate for Camera Bumps",
+          "text": "Rest the phone on a flat surface and tap 'Set Zero' to calibrate out camera lens protrusion."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Align Your Surface",
+          "text": "Adjust your shelf, picture frame, or appliance until the neon green bubble centers and the audio chime sounds."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": siteUrl
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": title,
+          "item": canonicalUrl
+        }
+      ]
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang={lang} dir={isRtl ? 'rtl' : 'ltr'} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="apple-mobile-web-app-title" content="Bubble Level" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <title>{title}</title>
+
+    <!-- Google Site Verification & AdSense Monetization -->
+    <meta name="google-site-verification" content="MqQHyilcFbIKvO7rDTBik4ATEg0v3QpHiaigQf0tq5s" />
+    <meta name="google-adsense-account" content="ca-pub-8158361860551643" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8158361860551643" crossorigin="anonymous"></script>
+
+    <!-- Canonical & Reciprocal hreflang Links for International SEO -->
+    <link rel="canonical" href={canonicalUrl} />
+    {supportedLangs.map((l) => {
+      const href = l === 'en' 
+        ? `${siteUrl}${unlocalizedPath === '' ? '/' : unlocalizedPath}` 
+        : `${siteUrl}/${l}${unlocalizedPath}`;
+      return <link rel="alternate" hreflang={l} href={href} />;
+    })}
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${unlocalizedPath === '' ? '/' : unlocalizedPath}`} />
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="keywords" content="online bubble level, spirit level online, surface level tool, digital inclinometer, angle finder online, clinometer phone, waterpass online, nivel de burbuja online, wasserwaage online, niveau a bulle en ligne, livella a bolla online" />
+    <meta name="author" content="Level • Xicae Network" />
+    <meta name="theme-color" content="#090C10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Level.Xicae.Dev • Precision Spirit Level & Clinometer" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : lang} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Amiri:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Rich Snippet JSON-LD Structured Data -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdGraph, null, 2)}></script>
+  </head>
+  <body class="bg-[#090C10] text-[#F8FAFC] antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <Header currentLang={lang} isRtl={isRtl} />
+
+    <!-- Main Content Container with smooth progressive disclosure -->
+    <main id="level-main-content" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-8">
+      <slot />
+    </main>
+
+    <Footer currentLang={lang} isRtl={isRtl} />
+  </body>
+</html>

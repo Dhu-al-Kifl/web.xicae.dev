@@ -1,0 +1,8 @@
+# robots.txt for webdrop.xicae.dev
+User-agent: *
+Allow: /
+Disallow: /cdn-cgi/
+
+Host: https://webdrop.xicae.dev
+
+Sitemap: https://webdrop.xicae.dev/sitemap.xml

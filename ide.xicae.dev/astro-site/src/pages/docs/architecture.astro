@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Architecture - Xicae IDE"
+  description="Technical architecture of Xicae IDE: Tauri v2, native C PTY driver, Rust Tokio runtime, Go supervisor, and REA integration."
+>
+  <header class="border-b border-border bg-surface px-4 py-3 flex items-center justify-between">
+    <a href="/" class="font-mono font-bold text-sm tracking-wider text-primary">XICAE IDE</a>
+    <nav class="flex items-center gap-4 text-xs text-zinc-400">
+      <a href="/docs/rea-guide" class="hover:text-zinc-200 transition-colors">REA Guide</a>
+      <a href="/" class="hover:text-zinc-200 transition-colors">Overview</a>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-zinc-100 mb-4">Core System Architecture</h1>
+    
+    <section class="space-y-6 text-xs text-zinc-300 leading-relaxed">
+      <div class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-2">1. Tauri v2 & Android Shell</h2>
+        <p>
+          The application uses Tauri v2 to target Android (ARM64, ARMv7, x86_64) and desktop platforms from a single codebase. Native webviews render the user interface while Rust handles platform lifecycle events and security boundaries.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-2">2. Low-Level Native C PTY Driver</h2>
+        <p>
+          A dedicated C module implements POSIX pseudo-terminal allocation directly via <code>posix_openpt()</code>, <code>grantpt()</code>, <code>unlockpt()</code>, and <code>ptsname_r()</code>. On Android, it binds directly to Bionic libc syscalls without requiring external terminal emulator apps.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-2">3. Rust Async Runtime & IPC</h2>
+        <p>
+          The Rust backend runs on Tokio. It dispatches Tauri IPC commands for terminal writes, directory listing, APK file analysis, and streams real-time tokens to the React frontend.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-2">4. Go Agent Supervisor Bridge</h2>
+        <p>
+          The bridge handles communication between the user interface and agents: Anthropic Claude Code via its stream-json CLI format, Antigravity via language server gRPC, and OpenCode WebSocket protocols.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border bg-surface px-4 py-4 text-center text-xs text-zinc-500 mt-12">
+    <p>© 2026 Xicae. All processing remains on device.</p>
+  </footer>
+</Layout>

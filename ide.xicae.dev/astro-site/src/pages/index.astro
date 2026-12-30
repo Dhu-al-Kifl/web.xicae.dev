@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Xicae IDE - Mobile AI Coding Workspace"
+  description="Cross-platform AI coding workspace with Antigravity, Claude Code, native terminal, code editor, and REA reverse engineering."
+>
+  <header class="border-b border-border bg-surface px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="font-mono font-bold text-sm tracking-wider text-primary">XICAE IDE</span>
+    </div>
+    <nav class="flex items-center gap-4 text-xs text-zinc-400">
+      <a href="https://github.com/santoshkurmi/AntiGem" class="hover:text-zinc-200 transition-colors">AntiGem Source</a>
+      <a href="https://github.com/morluto/rea" class="hover:text-zinc-200 transition-colors">REA Suite</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-8 w-full">
+    <section class="mb-10 text-center">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100 mb-3">
+        Mobile AI Coding Workspace & Reverse Engineering
+      </h1>
+      <p class="text-sm text-zinc-400 max-w-xl mx-auto mb-6">
+        100% Private. Run Antigravity, Claude Code, and OpenCode agents with a native PTY terminal, code editor, and REA static binary analysis on Android and Desktop.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/download/xicae-ide.apk"
+          class="min-h-[44px] px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-medium flex items-center gap-2 transition-colors"
+        >
+          Download Android APK
+        </a>
+        <a
+          href="https://github.com/santoshkurmi/AntiGem"
+          class="min-h-[44px] px-5 py-2.5 rounded-lg bg-surface border border-border hover:bg-surface-elevated text-zinc-300 text-xs font-medium flex items-center gap-2 transition-colors"
+        >
+          View Documentation
+        </a>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+      <article class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-xs font-mono font-bold text-primary mb-1">01 · Native Core</h2>
+        <p class="text-xs text-zinc-400">
+          Built with Tauri v2 and Rust. Uses low-level POSIX and Android Bionic C bindings for zero-overhead PTY terminal execution.
+        </p>
+      </article>
+
+      <article class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-xs font-mono font-bold text-accent mb-1">02 · Multi-Agent Protocols</h2>
+        <p class="text-xs text-zinc-400">
+          Supervises Antigravity gRPC, Claude Code CLI stream-json, and OpenCode WebSocket protocols with interactive tool approval cards.
+        </p>
+      </article>
+
+      <article class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-xs font-mono font-bold text-purple-400 mb-1">03 · REA Suite</h2>
+        <p class="text-xs text-zinc-400">
+          Integrated Reverse Engineer Anything MCP server and skills for static APK inspection, Hermes bytecode analysis, and ELF symbols.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-border bg-surface px-4 py-4 text-center text-xs text-zinc-500">
+    <p>© 2026 Xicae. All processing remains on device.</p>
+  </footer>
+</Layout>

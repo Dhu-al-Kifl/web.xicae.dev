@@ -1,0 +1,37 @@
+{
+  "name": "Compress • Media Studio",
+  "short_name": "Compress",
+  "description": "In-Browser Media Compression & Transcoding Studio by Xicae.",
+  "theme_color": "#0e0407",
+  "background_color": "#0e0407",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "/",
+  "start_url": "/",
+  "lang": "en",
+  "categories": [
+    "multimedia",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

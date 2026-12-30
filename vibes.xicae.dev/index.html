@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Vibes — Agentic Harness | xicae.dev</title>
+    <meta name="description" content="Run coding tasks in a browser workspace. Review file changes, preview HTML and recover earlier versions." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://vibes.xicae.dev/" />
+    <script type="module" crossorigin src="/assets/index-QGaKWY1R.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BrUUVG0A.css">
+  </head>
+  <body inert>
+    
+<header><svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="#bbf99b" stroke-width="2.8" stroke-linecap="round"><path d="M3 13v4m6-10v16m6-20v24m6-18v12m6-15v18m5-11v4"/></svg><strong>Vibes</strong><button id="projects">Sketch</button><button id="model">Model</button></header>
+<nav><button data-tab="Task">Task</button><button data-tab="Files">Files</button><button data-tab="Preview">Preview</button><button data-tab="Runs">Runs</button></nav>
+<p id="saveError" role="alert" hidden></p><main>
+<section id="Task">
+<textarea id="prompt" maxlength="12000" placeholder="What should change?" aria-label="Task"></textarea>
+<div class="row"><button id="demo">Try sample</button><button id="start" class="accent">Run task ↗</button></div>
+<div id="notice" role="status"></div><div id="meter"></div><div id="activity"></div><div id="review"></div>
+</section>
+<section id="Files" hidden><div class="row"><select id="paths" aria-label="File"></select><button id="add">+ File</button><button id="save">Save</button></div><textarea id="editor" aria-label="File contents" autocapitalize="off" spellcheck="false"></textarea></section>
+<section id="Preview" hidden><div class="row"><button id="pageMode">Page</button><button id="jsMode">JavaScript</button><button id="zip">Save ZIP</button></div>
+<div id="lab" hidden><div class="row"><select id="scriptFile" aria-label="JavaScript file"></select><button class="accent" id="runCode">Run JS</button></div>
+<p>Local JS modules · 3 seconds · No page access. Run only code you trust.</p>
+<pre id="console" aria-live="polite"></pre><button id="attach" hidden>Use output in task</button></div>
+<p id="mode"></p><iframe title="Static preview" sandbox referrerpolicy="no-referrer"></iframe></section>
+<section id="Runs" hidden><div id="runs"></div></section>
+</main>
+<dialog id="config"><form method="dialog"><h2>Model</h2><label>Chat completions URL<input type="url" id="endpoint" placeholder="https://…/v1/chat/completions" required></label><label>Model ID<input id="id" required></label><label>Session key<input type="password" autocomplete="off" id="key"></label><p>Run sends your task, file names and requested project content to this endpoint. Up to 8 paid requests. The key stays in this tab until reload. Use a trusted browser-compatible gateway.</p><div class="row"><button id="forget" formnovalidate>Disconnect</button><button class="accent" id="connect">Use model</button></div></form></dialog>
+<dialog id="picker"><h2>Projects</h2><div id="choices"></div><div class="row"><button id="restore">Import JSON</button><button id="upload">Open files</button><button id="folder">Folder</button><input type="file" hidden id="directory" webkitdirectory multiple></div>
+<input type="file" accept=".json" hidden id="jsonFile"><input type="file" multiple hidden id="textFiles">
+<div class="row"><button id="create">+ Project</button><button id="backup">Export JSON</button><button id="close">Close</button></div></dialog>
+
+  </body>
+</html>

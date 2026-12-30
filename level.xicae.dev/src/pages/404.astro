@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "404 - Page Not Found • level.xicae.dev";
+const description = "The requested page could not be located on level.xicae.dev. Return to the homepage to access the precision bubble level.";
+---
+
+<Layout title={title} description={description} canonicalPath="/404">
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-16 flex flex-col items-center justify-center text-center space-y-6">
+    <div class="relative w-24 h-24 rounded-3xl bg-[#12161F] border border-white/10 flex items-center justify-center text-4xl shadow-2xl">
+      ⚠️
+      <div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 animate-ping"></div>
+    </div>
+
+    <div class="space-y-2">
+      <span class="text-xs font-mono text-emerald-400 tracking-wider uppercase font-bold">ERROR 404 &bull; OFF LEVEL</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Angle Out of Bounds
+      </h1>
+      <p class="text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
+        The measurement trajectory or page URL you requested does not exist on this server. Return to the main level instrument below.
+      </p>
+    </div>
+
+    <div class="pt-2">
+      <a
+        href="/"
+        class="btn-control px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-xl shadow-emerald-500/20 transition-all active:scale-95 inline-flex items-center gap-2"
+      >
+        <span>🎯</span>
+        <span>Return to Precision Bubble Level</span>
+      </a>
+    </div>
+  </main>
+</Layout>

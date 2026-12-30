@@ -1,0 +1,31 @@
+# Cloudflare Pages Headers for compress.xicae.dev
+# Enforces COOP/COEP for SharedArrayBuffer and WASM multithreading
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Long-term immutable caching for hashed Astro assets
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Resource-Policy: cross-origin
+
+# PDF.js worker immutable caching
+/pdfjs/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+# Service worker must revalidate
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Prevent staging domains (*.pages.dev) from duplicate indexing
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Contact & Feedback • level.xicae.dev";
+const description = "Contact level.xicae.dev team: feedback, sensor troubleshooting, partnership inquiries, and technical support.";
+---
+
+<Layout title={title} description={description} canonicalPath="/contact">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <nav class="text-xs text-slate-400 flex items-center gap-2 font-mono">
+      <a href="/" class="hover:text-emerald-400">Level</a>
+      <span>/</span>
+      <span class="text-white font-bold">Contact</span>
+    </nav>
+
+    <div class="tool-card p-6 sm:p-10 space-y-6 text-white">
+      <div class="space-y-2 border-b border-white/10 pb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Contact &amp; Support</h1>
+        <p class="text-sm text-slate-400">We welcome community feedback, device sensor bug reports, and partnership inquiries.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <!-- Direct Email Card -->
+        <div class="tool-inset p-5 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-lg text-emerald-400">
+            ✉️
+          </div>
+          <h3 class="font-bold text-white text-base">Direct Editorial Team</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            For technical feedback, sensor compatibility reports across specific Android or iOS hardware, and general inquiries:
+          </p>
+          <a
+            href="mailto:care@xicae.org"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
+          >
+            <span>care@xicae.org</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- Advertising & Network Card -->
+        <div class="tool-inset p-5 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-lg text-cyan-400">
+            🤝
+          </div>
+          <h3 class="font-bold text-white text-base">Xicae Network Partnerships</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Interested in partnering, sponsoring verified utility tools, or integrating our open mathematical engines?
+          </p>
+          <a
+            href="https://xicae.org"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold border border-cyan-500/30 hover:bg-cyan-500/30 transition-colors"
+          >
+            <span>Visit xicae.org</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Feedback Message Box -->
+      <div class="p-6 rounded-2xl bg-[#090C10]/80 border border-white/5 space-y-4">
+        <h3 class="font-bold text-white text-base">Send Quick Feedback</h3>
+        <form class="space-y-4" onsubmit="event.preventDefault(); window.location.href = 'mailto:care@xicae.org?subject=' + encodeURIComponent('Level Tool Feedback') + '&body=' + encodeURIComponent(document.getElementById('feedback-msg').value);">
+          <div>
+            <label for="feedback-msg" class="block text-xs font-mono text-slate-400 mb-1.5">
+              YOUR MESSAGE OR HARDWARE COMPATIBILITY NOTE:
+            </label>
+            <textarea
+              id="feedback-msg"
+              rows="4"
+              required
+              class="w-full rounded-xl bg-[#12161F] border border-white/10 p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50"
+              placeholder="Tell us what phone/browser you tested with, or suggest a new feature..."
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="btn-control px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition-all active:scale-95"
+          >
+            Compose Email to Team
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+</Layout>

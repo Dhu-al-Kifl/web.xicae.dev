@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Obsidian Instrument Black & Precision Leveling Emerald */
+  --color-canvas-bg: #090C10;
+  --color-surface-card: #12161F;
+  --color-surface-subtle: #181E2B;
+  --color-border-warm: rgba(255, 255, 255, 0.08);
+  --color-border-subtle: rgba(255, 255, 255, 0.05);
+
+  /* Tactical Level Colors */
+  --color-level-emerald: #10B981;
+  --color-level-emerald-light: #34D399;
+  --color-level-emerald-dark: #059669;
+  --color-level-emerald-glow: rgba(16, 185, 129, 0.25);
+
+  --color-level-amber: #F59E0B;
+  --color-level-amber-light: #FCD34D;
+  --color-level-amber-dark: #D97706;
+  --color-level-amber-glow: rgba(245, 158, 11, 0.25);
+
+  --color-level-cyan: #06B6D4;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Space Mono', monospace, 'Courier New';
+  --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+}
+
+/* Base Body Styles */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #090C10;
+  color: #F8FAFC;
+  touch-action: manipulation;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #090C10;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Instrument Cards & Bevels */
+.tool-card {
+  background: #12161F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.tool-inset {
+  background: #090C10;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* Glass Vial Reflections */
+.vial-glass {
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0.15) 0%, 
+    rgba(255, 255, 255, 0.02) 40%, 
+    rgba(0, 0, 0, 0.3) 60%, 
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+/* Liquid Neon Bubble Styling */
+.bubble-liquid {
+  box-shadow: 
+    0 0 20px var(--color-level-emerald-glow),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 3px 6px rgba(255, 255, 255, 0.8);
+  transition: transform 0.06s cubic-bezier(0.1, 0.7, 0.1, 1), background-color 0.2s ease;
+}
+
+.bubble-off-level {
+  box-shadow: 
+    0 0 15px var(--color-level-amber-glow),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+/* Glow Pulses */
+@keyframes levelPulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4), 0 0 60px rgba(16, 185, 129, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.65), 0 0 90px rgba(16, 185, 129, 0.25);
+  }
+}
+
+.glow-true-level {
+  animation: levelPulse 2s infinite ease-in-out;
+}
+
+/* Big thumb button */
+.btn-control {
+  min-height: 48px;
+  min-width: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-weight: 600;
+  transition: all 0.15s ease-out;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.btn-control:active {
+  transform: scale(0.96);
+}
+
+/* Accordion Smooth Transition */
+details summary::-webkit-details-marker {
+  display: none;
+}

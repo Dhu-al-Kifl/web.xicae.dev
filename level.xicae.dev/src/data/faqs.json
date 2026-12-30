@@ -1,0 +1,58 @@
+{
+  "en": [
+    {
+      "q": "How accurate is this online bubble level compared to a physical spirit level?",
+      "a": "Modern smartphones are equipped with high-precision micro-electro-mechanical (MEMS) accelerometers and gyroscopes capable of measuring tilt with ±0.1° angular resolution. When properly calibrated against a flat reference surface using our 'Set Zero' feature, this digital level matches or exceeds the precision of standard 200mm hardware spirit levels."
+    },
+    {
+      "q": "How do I calibrate the bubble level to account for my phone's camera bump?",
+      "a": "Because modern smartphone camera modules protrude from the rear case, resting your phone flat on its back can introduce a 1° to 2.5° false tilt. To eliminate this: place your phone on a known flat surface, tap the 'Set Zero' (Calibrate) button, and the app will offset the bump angle automatically. Alternatively, rest your phone on its flat edge in tubular spirit or plumb clinometer mode."
+    },
+    {
+      "q": "Why does iOS / iPhone ask for permission to access motion sensors?",
+      "a": "Starting with iOS 13 and Safari 13, Apple requires explicit user gesture approval via DeviceOrientationEvent.requestPermission() before any website can read gyroscope and accelerometer telemetry. This security policy protects user privacy. Simply tap 'Enable Gyroscope' when prompted to activate real-time leveling."
+    },
+    {
+      "q": "Can I use this online spirit level offline without an internet connection?",
+      "a": "Yes. Once the page is loaded into your browser, all mathematical physics calculations, dampening filters, audio feedback synthesis, and visual rendering run 100% client-side in your device's memory. You can use it in remote locations, construction sites, and off-grid RV campgrounds without cellular service."
+    },
+    {
+      "q": "How do I convert degrees into slope percentage or roof pitch?",
+      "a": "Slope percentage (grade) is calculated using the formula: Slope % = tan(Angle in Degrees) × 100. For example, a 2.86° tilt equals a 5.0% slope. Roof pitch (inches of rise per foot of run) is calculated as: Rise = 12 × tan(Angle). For instance, a 18.43° angle represents a 4/12 roof pitch."
+    },
+    {
+      "q": "What is the difference between Pitch (X) and Roll (Y)?",
+      "a": "Pitch represents front-to-back tilt (beta angle) along the phone's horizontal axis, like nodding your head forward or backward. Roll represents side-to-side tilt (gamma angle) along the phone's vertical axis, like tilting your head toward your shoulder. The 360° bullseye level combines both simultaneously."
+    },
+    {
+      "q": "Is my sensor data private and secure?",
+      "a": "Completely. Your device's motion sensor data, gyroscope readings, and calibration offsets are processed exclusively inside your local web browser session. We never transmit, store, or log any sensor telemetry or user data to external servers."
+    },
+    {
+      "q": "What is the 'Hold Angle' feature used for?",
+      "a": "The 'Hold Angle' button freezes the live measurement on your screen. This is essential when checking the level of high shelves, tight under-counter pipes, or awkward corners where you cannot comfortably read the screen while positioning the phone."
+    }
+  ],
+  "es": [
+    {
+      "q": "¿Qué tan preciso es este nivel de burbuja online comparado con uno físico?",
+      "a": "Los smartphones modernos cuentan con acelerómetros y giroscopios MEMS capaces de medir inclinaciones con una resolución de ±0.1°. Al calibrarse con el botón 'Calibrar Cero', iguala o supera la exactitud de un nivel de burbuja tradicional de ferretería."
+    },
+    {
+      "q": "¿Cómo calibro el nivel si la cámara de mi móvil sobresale?",
+      "a": "Las cámaras que sobresalen pueden crear un desnivel de 1° a 2°. Simplemente apoya el móvil sobre una superficie plana de referencia, pulsa 'Calibrar Cero' y el sistema compensará el desnivel de la lente al instante. También puedes apoyar el teléfono sobre uno de sus bordes planos."
+    },
+    {
+      "q": "¿Por qué iPhone / iOS solicita permiso para acceder a los sensores?",
+      "a": "Desde iOS 13, Apple exige que el usuario conceda permiso explícito mediante un toque para acceder al giroscopio y acelerómetro por motivos de privacidad. Solo debes pulsar 'Activar Sensores' cuando aparezca el aviso."
+    },
+    {
+      "q": "¿Funciona sin conexión a internet?",
+      "a": "Sí. Una vez cargada la página, todos los cálculos de inclinación, física del fluido y sonidos se ejecutan 100% de forma local en el procesador de tu móvil sin consumir datos."
+    },
+    {
+      "q": "¿Para qué sirve el botón 'Bloquear Ángulo' (Hold)?",
+      "a": "Te permite congelar la lectura en pantalla para medir lugares difíciles (como estantes altos o debajo de muebles) y leer el valor con comodidad al retirar el móvil."
+    }
+  ]
+}

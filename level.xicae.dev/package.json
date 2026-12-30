@@ -1,0 +1,16 @@
+{
+  "name": "level-xicae-dev",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Precision Online Bubble Level, Spirit Level & Digital Inclinometer - Free, high-accuracy leveling tool with 360° bullseye, tubular vials, and sensor calibration.",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "astro": "^5.4.1",
+    "tailwindcss": "^4.0.9"
+  }
+}

@@ -1,0 +1,32 @@
+# WebCode IDE
+
+> WebCode is an instant, client-side web IDE and multi-language execution engine running in the browser via WebAssembly (WASM), Web Workers, and sandboxed iframes. Zero installation, zero cloud compute, private and offline-capable.
+
+## Core Pages
+
+- [WebCode Home](https://webcode.xicae.dev/): Overview and launcher for all 14 standalone language IDEs.
+- [WebCode IDE Workspace](https://webcode.xicae.dev/editor/): Full multi-tab IDE with file explorer, terminal, live preview, and OPFS storage.
+- [Projects Dashboard](https://webcode.xicae.dev/projects/): Local browser workspace projects manager.
+
+## Standalone Language IDE Subdomains
+
+- [Python IDE](https://python.xicae.dev/): Python 3.12 via Pyodide with micropip package support.
+- [SQLite IDE](https://sqlite.xicae.dev/): SQLite 3 in WebAssembly.
+- [C++ IDE](https://cpp.xicae.dev/): C++ WebAssembly compiler & runtime.
+- [C IDE](https://c.xicae.dev/): C WebAssembly compiler & runtime.
+- [JavaScript IDE](https://javascript.xicae.dev/): Isolated Web Worker execution with ESM imports.
+- [TypeScript IDE](https://typescript.xicae.dev/): Instant client-side TypeScript transpilation & runner.
+- [Bash / Shell IDE](https://bash.xicae.dev/): In-browser shell emulation.
+- [Go IDE](https://go.xicae.dev/): Go runtime via Yaegi WebAssembly.
+- [Rust IDE](https://rust.xicae.dev/): Rust compiler & execution runner.
+- [HTML/CSS/JS Live Editor](https://html.xicae.dev/): Real-time sandboxed web preview.
+- [Lua IDE](https://lua.xicae.dev/): Lua 5.4 in-browser VM.
+- [Ruby IDE](https://ruby.xicae.dev/): Ruby 3.3 WebAssembly engine.
+- [PHP IDE](https://php.xicae.dev/): PHP WebAssembly runtime.
+- [Markdown Live Editor](https://markdown.xicae.dev/): Real-time Markdown editor & preview.
+
+## Ecosystem & Discovery
+
+- [Xicae Hub](https://xicae.dev/): Master developer tools directory & WebMCP hub.
+- [WebCode Overview](https://xicae.dev/overview/webcode/): Specifications and native app info.
+- [api.xicae.dev](https://api.xicae.dev/llms.txt): WebMCP & PIN bridge documentation.

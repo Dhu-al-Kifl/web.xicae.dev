@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="REA Guide - Xicae IDE"
+  description="How to use REA (Reverse Engineer Anything) inside Xicae IDE for static APK inspection, Hermes decompilation, and native library analysis."
+>
+  <header class="border-b border-border bg-surface px-4 py-3 flex items-center justify-between">
+    <a href="/" class="font-mono font-bold text-sm tracking-wider text-primary">XICAE IDE</a>
+    <nav class="flex items-center gap-4 text-xs text-zinc-400">
+      <a href="/docs/architecture" class="hover:text-zinc-200 transition-colors">Architecture</a>
+      <a href="/" class="hover:text-zinc-200 transition-colors">Overview</a>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-zinc-100 mb-4">REA · Reverse Engineering Guide</h1>
+    
+    <section class="space-y-6 text-xs text-zinc-300 leading-relaxed">
+      <div class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-2">1. What REA Does</h2>
+        <p>
+          REA (Reverse Engineer Anything) provides static analysis for Android applications, binaries, and runtime signatures without executing untrusted code. It detects whether an application is built with React Native (Hermes bytecode), Flutter, Unity, or native Kotlin/C++.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-2">2. Chat Command: /plu:rea:rea</h2>
+        <p class="mb-2">
+          You can trigger REA analysis directly inside the chat interface by prefixing your prompt with <code>/plu:rea:rea</code>:
+        </p>
+        <pre class="p-2.5 bg-background rounded border border-border text-[11px] font-mono text-zinc-300">
+/plu:rea:rea find the APK of com.example.app and summarize its permissions
+/plu:rea:rea verify if app uses Hermes bytecode or Flutter native libraries
+        </pre>
+        <p class="mt-2 text-zinc-400">
+          The IDE automatically loads the full REA skill instruction set from <code>.agents/skills/reverse-engineer-anything/SKILL.md</code> into the prompt.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-lg bg-surface border border-border">
+        <h2 class="text-sm font-semibold text-zinc-100 mb-2">3. REA GUI Inspector</h2>
+        <p>
+          Switch to the <strong>REA</strong> tab in the navigation bar to inspect any local APK file with zero setup. The native Rust engine reads the APK structure in milliseconds, extracting package names, security flags, permissions, and native CPU architectures (ARM64, ARMv7, x86_64).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border bg-surface px-4 py-4 text-center text-xs text-zinc-500 mt-12">
+    <p>© 2026 Xicae. All processing remains on device.</p>
+  </footer>
+</Layout>

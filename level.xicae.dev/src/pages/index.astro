@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BubbleLevelHero from '../components/BubbleLevelHero.astro';
+import LevelControls from '../components/LevelControls.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import MonetizationSlot from '../components/MonetizationSlot.astro';
+import translations from '../data/translations.json';
+import faqsData from '../data/faqs.json';
+
+const t = translations['en'];
+const faqs = faqsData['en'];
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  canonicalPath="/"
+  lang="en"
+  isRtl={false}
+  faqList={faqs}
+>
+  <!-- ZONE 1: INTERACTIVE BUBBLE LEVEL HERO -->
+  <BubbleLevelHero t={t} currentLang="en" isRtl={false} />
+
+  <!-- ZONE 2: PRIMARY UTILITIES & CONTROLS -->
+  <LevelControls t={t} currentLang="en" isRtl={false} />
+
+  <!-- Google AdSense / Sponsor Placement -->
+  <MonetizationSlot slotId="home-level-top" />
+
+  <!-- ZONE 3: COMPREHENSIVE SEO CONTENT & MATHEMATICAL GUIDES -->
+  <SeoContentSection currentLang="en" isRtl={false} />
+
+  <!-- ZONE 3: COLLAPSIBLE FAQ ACCORDION (100% CRAWLABLE) -->
+  <FaqAccordion faqs={faqs} heading="Frequently Asked Questions (FAQ)" isRtl={false} />
+
+  <!-- Secondary Ad Placement -->
+  <MonetizationSlot slotId="home-level-bottom" />
+</Layout>

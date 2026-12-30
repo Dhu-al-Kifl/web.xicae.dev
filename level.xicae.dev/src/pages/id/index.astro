@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BubbleLevelHero from '../../components/BubbleLevelHero.astro';
+import LevelControls from '../../components/LevelControls.astro';
+import SeoContentSection from '../../components/SeoContentSection.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import MonetizationSlot from '../../components/MonetizationSlot.astro';
+import translations from '../../data/translations.json';
+import faqsData from '../../data/faqs.json';
+
+const t = translations['id'];
+const faqs = faqsData['id'] || faqsData['en'];
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  canonicalPath="/id"
+  lang="id"
+  isRtl={false}
+  faqList={faqs}
+>
+  <BubbleLevelHero t={t} currentLang="id" isRtl={false} />
+  <LevelControls t={t} currentLang="id" isRtl={false} />
+  <MonetizationSlot slotId="home-level-id-top" />
+  <SeoContentSection currentLang="id" isRtl={false} />
+  <FaqAccordion faqs={faqs} heading="Pertanyaan Umum (FAQ)" isRtl={false} />
+  <MonetizationSlot slotId="home-level-id-bottom" />
+</Layout>

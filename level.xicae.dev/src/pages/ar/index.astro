@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BubbleLevelHero from '../../components/BubbleLevelHero.astro';
+import LevelControls from '../../components/LevelControls.astro';
+import SeoContentSection from '../../components/SeoContentSection.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import MonetizationSlot from '../../components/MonetizationSlot.astro';
+import translations from '../../data/translations.json';
+import faqsData from '../../data/faqs.json';
+
+const t = translations['ar'];
+const faqs = faqsData['ar'] || faqsData['en'];
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  canonicalPath="/ar"
+  lang="ar"
+  isRtl={true}
+  faqList={faqs}
+>
+  <div dir="rtl">
+    <BubbleLevelHero t={t} currentLang="ar" isRtl={true} />
+    <LevelControls t={t} currentLang="ar" isRtl={true} />
+    <MonetizationSlot slotId="home-level-ar-top" />
+    <SeoContentSection currentLang="ar" isRtl={true} />
+    <FaqAccordion faqs={faqs} heading="الأسئلة الشائعة (FAQ)" isRtl={true} />
+    <MonetizationSlot slotId="home-level-ar-bottom" />
+  </div>
+</Layout>

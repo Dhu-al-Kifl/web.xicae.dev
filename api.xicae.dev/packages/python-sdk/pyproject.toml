@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xicae"
+version = "1.0.0"
+description = "Zero-token edge computational engine for AI agents (LangChain, CrewAI, LlamaIndex)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Xicae", email = "engineering@xicae.dev" }]
+keywords = ["mcp", "ai-agents", "langchain", "crewai", "weboffice", "edge-compute"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.urls]
+Homepage = "https://xicae.dev"
+Repository = "https://github.com/Dhu-al-Kifl/api.xicae.dev"
+Documentation = "https://xicae.dev/gateway"

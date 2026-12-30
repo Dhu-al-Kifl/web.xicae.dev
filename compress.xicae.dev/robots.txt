@@ -1,0 +1,7 @@
+# robots.txt for compress.xicae.dev
+User-agent: *
+Allow: /
+
+# Canonical XML Sitemaps
+
+Sitemap: https://compress.xicae.dev/sitemap.xml

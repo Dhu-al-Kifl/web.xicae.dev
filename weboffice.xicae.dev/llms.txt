@@ -1,0 +1,11 @@
+# WebOffice by Xicae
+
+> Unified productivity suite — Docs, Sheets, Slides, PDF, and Vault, integrated with Stylus.
+
+## Modules
+- https://weboffice.xicae.dev/docs/ — Rich word processor with fonts, tables, embedded images, headers/footers, comments, version history, and DOCX, ODT, PDF, RTF, LaTeX, HTML, MD, and OPML export.
+- https://weboffice.xicae.dev/sheets/ — Multi-sheet spreadsheet with 50+ formulas, cross-sheet refs, conditional formatting, charts, sorting, filtering, freeze panes, tax/EMI calculator, and styled XLSX/CSV/TSV/JSON/YAML/MD export.
+- https://weboffice.xicae.dev/slides/ — Presentation studio with 6 themes, 6 layouts, embedded images, presenter mode with speaker notes & laser pointer, and PPTX/HTML/MD export.
+- https://weboffice.xicae.dev/pdf/ — PDF merge, split/burst, rotate, watermark (text/image), sign (draw/type/upload), images-to-PDF, header/footer, page numbers, flatten, and metadata tools.
+- https://stylus.xicae.dev/ — Structured notes, blocks, math, checklists, and outlines.
+- https://weboffice.xicae.dev/vault/ — Unified document archive with search, filtering, backup, and restore.

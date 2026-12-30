@@ -1,0 +1,210 @@
+---
+interface Props {
+  currentLang?: string;
+  isRtl?: boolean;
+}
+
+const { currentLang = 'en', isRtl = false } = Astro.props;
+---
+
+<section class="w-full max-w-4xl mx-auto mt-12 space-y-10 text-slate-300">
+  <!-- Section Divider with Tech Badging -->
+  <div class="flex items-center gap-4 my-8">
+    <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+    <span class="px-3 py-1 rounded-full bg-slate-900 border border-white/10 text-xs font-mono text-emerald-400">
+      FIELD MANUAL &amp; TECHNICAL GUIDE
+    </span>
+    <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+  </div>
+
+  <!-- ARTICLE 1: How to Turn Your Smartphone into a Professional Spirit Level -->
+  <article class="tool-card p-6 sm:p-8 space-y-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-lg text-emerald-400">
+        📐
+      </div>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          How to Calibrate &amp; Use Your Smartphone as a Precision Spirit Level
+        </h2>
+        <p class="text-xs font-mono text-slate-400">PRACTICAL CALIBRATION WORKFLOW</p>
+      </div>
+    </div>
+
+    <p class="text-sm sm:text-base leading-relaxed text-slate-300">
+      Every modern smartphone contains a micro-electro-mechanical system (<strong class="text-white">MEMS</strong>) trio: a 3-axis accelerometer, a 3-axis gyroscope, and a magnetometer. When combined through browser-level sensor fusion algorithms, these sensors calculate your device's physical orientation relative to Earth's gravitational vector with an angular accuracy of up to <strong class="text-emerald-400">&plusmn;0.1&deg;</strong>.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+      <div class="tool-inset p-4 rounded-2xl space-y-2">
+        <div class="text-emerald-400 font-bold text-sm font-mono flex items-center gap-1.5">
+          <span>01.</span> FLAT SURFACE SETUP
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Place your device flat on a table or counter you know to be relatively level. Ensure no grit, cables, or debris sit under the phone casing.
+        </p>
+      </div>
+
+      <div class="tool-inset p-4 rounded-2xl space-y-2">
+        <div class="text-emerald-400 font-bold text-sm font-mono flex items-center gap-1.5">
+          <span>02.</span> ZERO CAMERA BUMP
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Protruding smartphone camera lenses often add an unwanted 1.0&deg;&ndash;2.5&deg; tilt. Tap the <strong class="text-white">&ldquo;Set Zero&rdquo;</strong> button to calibrate out this lens offset into local storage.
+        </p>
+      </div>
+
+      <div class="tool-inset p-4 rounded-2xl space-y-2">
+        <div class="text-emerald-400 font-bold text-sm font-mono flex items-center gap-1.5">
+          <span>03.</span> VERIFY IN REVERSE
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Rotate your phone 180 degrees on the same surface. If the angle readout remains within &plusmn;0.2&deg;, your device is perfectly calibrated for true horizontal reference.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ARTICLE 2: Real-World Use Cases & Applications -->
+  <article class="tool-card p-6 sm:p-8 space-y-6">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-lg text-cyan-400">
+        🛠️
+      </div>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Practical Everyday DIY &amp; Professional Applications
+        </h2>
+        <p class="text-xs font-mono text-slate-400">FROM HOME IMPROVEMENT TO ADVENTURE CAMPING</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Card: Picture Frames & Wall Art -->
+      <div class="p-4 rounded-2xl bg-[#090C10]/80 border border-white/5 space-y-2">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span>🖼️</span> Hanging Picture Frames &amp; TV Mounts
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Switch to <strong class="text-emerald-400">Horizontal Tubular</strong> mode. Rest the flat top or bottom edge of your phone directly atop the picture frame or wall bracket. Adjust until the bubble rests between the two center goal marks and the audio beep sounds.
+        </p>
+      </div>
+
+      <!-- Card: RV & Campervan Leveling -->
+      <div class="p-4 rounded-2xl bg-[#090C10]/80 border border-white/5 space-y-2">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span>🚐</span> RV, Campervan &amp; Caravan Leveling
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Uneven motorhomes cause refrigerator cooling failures and uncomfortable sleeping. Place your phone on the center floor or kitchen counter in <strong class="text-emerald-400">360&deg; Bullseye</strong> mode to simultaneously monitor pitch and roll while driving onto leveling ramps.
+        </p>
+      </div>
+
+      <!-- Card: 3D Printer Bed & Turntable -->
+      <div class="p-4 rounded-2xl bg-[#090C10]/80 border border-white/5 space-y-2">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span>🖨️</span> 3D Printer Bed &amp; Audiophile Turntables
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          3D printing first-layer adhesion and vinyl record cartridge tracking require extreme flatness. The 360&deg; circular level reveals micro-tilts down to 0.1&deg; across all four leveling thumb-screws.
+        </p>
+      </div>
+
+      <!-- Card: Washing Machine Vibration Damping -->
+      <div class="p-4 rounded-2xl bg-[#090C10]/80 border border-white/5 space-y-2">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span>🧺</span> Washing Machine &amp; Appliance Leveling
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Washing machines that "walk" across the laundry room during spin cycles are almost always out of level. Place your phone across diagonal corners and adjust the threaded rubber feet until the total tilt reads 0.0&deg;.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ARTICLE 3: Mathematics of Slope, Grade, and Rise/Run -->
+  <article class="tool-card p-6 sm:p-8 space-y-5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-lg text-amber-400">
+        📊
+      </div>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Slope &amp; Gradient Mathematical Formulas
+        </h2>
+        <p class="text-xs font-mono text-slate-400">ENGINEERING CONVERSIONS FOR CARPENTERS &amp; BUILDERS</p>
+      </div>
+    </div>
+
+    <p class="text-sm text-slate-300 leading-relaxed">
+      In construction, plumbing, and civil engineering, inclination is often expressed as a percentage grade or rise over run rather than simple degrees. Here is how our live calculator converts measurements instantly:
+    </p>
+
+    <!-- Calculation Formulas Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs sm:text-sm font-mono border-collapse">
+        <thead>
+          <tr class="border-b border-white/10 text-emerald-400">
+            <th class="py-2.5 px-3">Unit Name</th>
+            <th class="py-2.5 px-3">Mathematical Formula</th>
+            <th class="py-2.5 px-3">Example at 4.76&deg;</th>
+            <th class="py-2.5 px-3">Common Application</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5 text-slate-300">
+          <tr>
+            <td class="py-3 px-3 font-bold text-white">Slope Percentage (%)</td>
+            <td class="py-3 px-3 text-slate-400">Slope % = tan(&theta;) &times; 100</td>
+            <td class="py-3 px-3 text-emerald-400 font-bold">8.33%</td>
+            <td class="py-3 px-3 text-slate-400">ADA Wheelchair Ramps (1:12)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-3 font-bold text-white">Roof Pitch (in/ft)</td>
+            <td class="py-3 px-3 text-slate-400">Pitch = 12 &times; tan(&theta;)</td>
+            <td class="py-3 px-3 text-emerald-400 font-bold">1.0 in/ft (1/12)</td>
+            <td class="py-3 px-3 text-slate-400">Shed roofs &amp; rafters</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-3 font-bold text-white">Fall Rate (mm/m)</td>
+            <td class="py-3 px-3 text-slate-400">Fall = 1000 &times; tan(&theta;)</td>
+            <td class="py-3 px-3 text-emerald-400 font-bold">83 mm/m</td>
+            <td class="py-3 px-3 text-slate-400">Plumbing pipes &amp; gutter slope</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-3 font-bold text-white">Angle from Rise/Run</td>
+            <td class="py-3 px-3 text-slate-400">&theta; = arctan(Rise / Run)</td>
+            <td class="py-3 px-3 text-emerald-400 font-bold">arctan(1 / 12) = 4.76&deg;</td>
+            <td class="py-3 px-3 text-slate-400">Staircase &amp; deck framing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200/90 leading-relaxed">
+      <strong class="font-bold text-amber-300">Plumbing Rule of Thumb:</strong> Drainage waste piping typically mandates a minimum slope of <strong class="text-white">1/4 inch per foot</strong> (equivalent to roughly <strong>1.19&deg;</strong> or a <strong>2.08% grade</strong>) to ensure wastewater flows freely without leaving solids behind.
+    </div>
+  </article>
+
+  <!-- ARTICLE 4: The Physics Behind MEMS Accelerometer Telemetry -->
+  <article class="tool-card p-6 sm:p-8 space-y-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-lg text-purple-400">
+        🔬
+      </div>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          MEMS Physics: How Your Browser Measures Gravitational Vectors
+        </h2>
+        <p class="text-xs font-mono text-slate-400">INTERNAL SENSOR ARCHITECTURE</p>
+      </div>
+    </div>
+
+    <p class="text-sm leading-relaxed text-slate-300">
+      Inside your smartphone's silicone chassis sits a microscopic microscopic comb structure called a <strong class="text-white">proof mass</strong> suspended by silicon springs. When you tilt your device, Earth's gravity (<em class="text-emerald-400">g &approx; 9.80665 m/s&sup2;</em>) deflects this proof mass, altering the electrical capacitance between adjacent interdigitated fingers.
+    </p>
+
+    <p class="text-sm leading-relaxed text-slate-300">
+      An application-specific integrated circuit (ASIC) reads this change in picofarads, digitizes the signal, and feeds it into the browser's <code class="px-1.5 py-0.5 rounded bg-white/10 text-emerald-300 font-mono text-xs">DeviceOrientationEvent</code>. Because raw sensor reads suffer from environmental thermal drift and hand tremor, our engine incorporates an <strong class="text-white">Exponential Moving Average (EMA) low-pass filter</strong> to damp high-frequency jitter while preserving instantaneous physical response.
+    </p>
+  </article>
+</section>

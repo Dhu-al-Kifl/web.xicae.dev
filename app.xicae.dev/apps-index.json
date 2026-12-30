@@ -1,0 +1,669 @@
+{
+  "schema": "xicae.app.store/v1",
+  "site": "https://app.xicae.dev",
+  "generatedAt": "2026-12-26T10:32:30.552Z",
+  "totals": {
+    "apps": 27,
+    "mediaRoutes": 74,
+    "tags": 79
+  },
+  "categories": [
+    "media",
+    "security",
+    "visual",
+    "audio",
+    "hardware",
+    "utility"
+  ],
+  "tags": [
+    "aes-gcm",
+    "binary",
+    "binaural",
+    "boolean",
+    "camera",
+    "canvas",
+    "cinema",
+    "circuits",
+    "code",
+    "color",
+    "compression",
+    "contrast",
+    "cron",
+    "crypto",
+    "csv",
+    "data",
+    "diff",
+    "display",
+    "dither",
+    "documents",
+    "dsp",
+    "encoder",
+    "entropy",
+    "exif",
+    "ffmpeg",
+    "fft",
+    "focus",
+    "forensics",
+    "fps",
+    "gates",
+    "gf256",
+    "glsl",
+    "gpu",
+    "halftone",
+    "hardware",
+    "hex",
+    "hmac",
+    "ico",
+    "icons",
+    "image",
+    "jwt",
+    "keys",
+    "lut",
+    "minify",
+    "noise",
+    "offline",
+    "oklch",
+    "oled",
+    "optics",
+    "oscilloscope",
+    "parser",
+    "patch",
+    "pdf",
+    "png",
+    "privacy",
+    "qr",
+    "raster",
+    "redaction",
+    "regex",
+    "retro",
+    "schedule",
+    "sensor",
+    "sequencer",
+    "shader",
+    "stego",
+    "svg",
+    "synth",
+    "table",
+    "text",
+    "threshold",
+    "trim",
+    "utc",
+    "vector",
+    "video",
+    "wasm",
+    "wav",
+    "wcag",
+    "webaudio",
+    "webgl"
+  ],
+  "apps": [
+    {
+      "slug": "compress",
+      "name": "Compress Studio",
+      "category": "media",
+      "href": "/compress/",
+      "blurb": "Video, image, audio, and PDF size control with exact bitrate and DPI precision.",
+      "mechanic": "FFmpeg WASM (<=16MB shards) + jSquash + pdf-lib",
+      "tags": [
+        "wasm",
+        "ffmpeg",
+        "video",
+        "image",
+        "compression"
+      ],
+      "featured": true,
+      "badge": "FLAGSHIP",
+      "source": {
+        "manifest": "src/data/apps/compress.json",
+        "page": "src/pages/compress/index.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "compress-pdf",
+      "name": "PDF Downsampler",
+      "category": "media",
+      "href": "/compress/pdf/",
+      "blurb": "Shrink heavy scanned PDFs to 72, 150, or 200 DPI without uploading a byte.",
+      "mechanic": "pdfjs-dist rasterize + pdf-lib rebuild",
+      "tags": [
+        "pdf",
+        "raster",
+        "compression",
+        "documents"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/compress-pdf.json",
+        "page": "src/pages/compress/pdf.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "audio-studio",
+      "name": "Audio DSP Studio",
+      "category": "audio",
+      "href": "/studio/audio/",
+      "blurb": "Trim waveforms, normalize loudness to -0.17 dBFS, and export clean streams.",
+      "mechanic": "WebAudio + FFmpeg audio encoder",
+      "tags": [
+        "webaudio",
+        "ffmpeg",
+        "dsp",
+        "trim"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/audio-studio.json",
+        "page": "src/pages/studio/audio.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "pixel-redactor",
+      "name": "True Pixel Redactor",
+      "category": "security",
+      "href": "/pixel-redactor/",
+      "blurb": "Censor sensitive regions cleanly by destroying underlying RGBA pixel buffers.",
+      "mechanic": "Irreversible canvas pixel overwrite + sterile export",
+      "tags": [
+        "privacy",
+        "redaction",
+        "canvas",
+        "image"
+      ],
+      "featured": true,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/pixel-redactor.json",
+        "page": "src/pages/pixel-redactor/index.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "exif-stripper",
+      "name": "Metadata Forensic Stripper",
+      "category": "security",
+      "href": "/exif-stripper/",
+      "blurb": "Inspect EXIF, GPS, camera serial tags, and PNG text chunks, then wipe cleanly.",
+      "mechanic": "Binary JPEG APPn / PNG chunk parser + stripper",
+      "tags": [
+        "forensics",
+        "exif",
+        "binary",
+        "privacy"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/exif-stripper.json",
+        "page": "src/pages/exif-stripper/index.astro",
+        "engine": "src/lib/metadata.ts"
+      }
+    },
+    {
+      "slug": "png-stego",
+      "name": "PNG Steganography Vault",
+      "category": "security",
+      "href": "/png-stego/",
+      "blurb": "Seal AES-256-GCM encrypted notes inside carrier PNG LSB channels invisibly.",
+      "mechanic": "PBKDF2 + AES-GCM + RGB LSB steganography",
+      "tags": [
+        "crypto",
+        "stego",
+        "aes-gcm",
+        "png"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/png-stego.json",
+        "page": "src/pages/png-stego/index.astro",
+        "engine": "src/lib/stego.ts"
+      }
+    },
+    {
+      "slug": "shamir-split",
+      "name": "Shamir Secret Splitter",
+      "category": "security",
+      "href": "/shamir-split/",
+      "blurb": "Split secrets into N shares over GF(256) so any M shares reconstruct the key.",
+      "mechanic": "Finite-field GF(256) Lagrange threshold cryptography",
+      "tags": [
+        "crypto",
+        "keys",
+        "gf256",
+        "threshold"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/shamir-split.json",
+        "page": "src/pages/shamir-split/index.astro",
+        "engine": "src/lib/shamir.ts"
+      }
+    },
+    {
+      "slug": "hex-entropy",
+      "name": "Binary Hex & Entropy",
+      "category": "security",
+      "href": "/hex-entropy/",
+      "blurb": "Inspect file signatures, offset hex dumps, and Shannon byte entropy heatmaps.",
+      "mechanic": "Sliding-window Shannon entropy + magic-byte detector",
+      "tags": [
+        "forensics",
+        "binary",
+        "hex",
+        "entropy"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/hex-entropy.json",
+        "page": "src/pages/hex-entropy/index.astro",
+        "engine": "src/lib/entropy.ts"
+      }
+    },
+    {
+      "slug": "dither-lab",
+      "name": "Dither & Halftone Lab",
+      "category": "visual",
+      "href": "/dither-lab/",
+      "blurb": "Process photos through Floyd-Steinberg, Atkinson, and Bayer dithering matrices.",
+      "mechanic": "Custom error-diffusion kernels + ordered threshold arrays",
+      "tags": [
+        "canvas",
+        "dither",
+        "halftone",
+        "retro"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/dither-lab.json",
+        "page": "src/pages/dither-lab/index.astro",
+        "engine": "src/lib/dither.ts"
+      }
+    },
+    {
+      "slug": "shader-bench",
+      "name": "GLSL Shader Bench",
+      "category": "visual",
+      "href": "/shader-bench/",
+      "blurb": "Write live WebGL2 fragment shaders with time/mouse uniforms and frame export.",
+      "mechanic": "Real-time WebGL2 GLSL ES 3.00 compiler & profiler",
+      "tags": [
+        "webgl",
+        "glsl",
+        "shader",
+        "gpu"
+      ],
+      "featured": true,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/shader-bench.json",
+        "page": "src/pages/shader-bench/index.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "drum-forge",
+      "name": "808 Step Drum Forge",
+      "category": "audio",
+      "href": "/drum-forge/",
+      "blurb": "Synthesize 16-step percussive grooves with swing and render crisp WAV stems.",
+      "mechanic": "WebAudio analog synth + OfflineAudioContext WAV bounce",
+      "tags": [
+        "webaudio",
+        "synth",
+        "wav",
+        "sequencer"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/drum-forge.json",
+        "page": "src/pages/drum-forge/index.astro",
+        "engine": "src/lib/drum-wav.ts"
+      }
+    },
+    {
+      "slug": "qr-forge",
+      "name": "Matrix & QR Forge",
+      "category": "visual",
+      "href": "/qr-forge/",
+      "blurb": "Generate crisp deterministic SVG/PNG QR symbols for URLs, Wi-Fi, and vCards.",
+      "mechanic": "Reed-Solomon QR encoder + clean vector SVG output",
+      "tags": [
+        "svg",
+        "qr",
+        "encoder",
+        "offline"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/qr-forge.json",
+        "page": "src/pages/qr-forge/index.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "display-lab",
+      "name": "Display & Hz Profiler",
+      "category": "hardware",
+      "href": "/display-lab/",
+      "blurb": "Audit dead pixels, OLED black levels, gradient banding, and real refresh pacing.",
+      "mechanic": "Fullscreen pattern generator + rAF jitter telemetry",
+      "tags": [
+        "oled",
+        "display",
+        "fps",
+        "hardware"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/display-lab.json",
+        "page": "src/pages/display-lab/index.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "diff-lab",
+      "name": "LCS Diff & Patch Lab",
+      "category": "utility",
+      "href": "/diff-lab/",
+      "blurb": "Compare two payloads line by line and export clean unified diffs locally.",
+      "mechanic": "Dynamic LCS matrix + unified hunk formatter",
+      "tags": [
+        "diff",
+        "text",
+        "patch",
+        "code"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/diff-lab.json",
+        "page": "src/pages/diff-lab/index.astro",
+        "engine": "src/lib/diff.ts"
+      }
+    },
+    {
+      "slug": "logic-sim",
+      "name": "Digital Logic Workbench",
+      "category": "hardware",
+      "href": "/logic-sim/",
+      "blurb": "Toggle input bits across interactive combinational logic circuits and traces.",
+      "mechanic": "Iterative multi-gate boolean propagation graph",
+      "tags": [
+        "gates",
+        "boolean",
+        "circuits",
+        "svg"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/logic-sim.json",
+        "page": "src/pages/logic-sim/index.astro",
+        "engine": "src/lib/logic.ts"
+      }
+    },
+    {
+      "slug": "cron-xray",
+      "name": "Cron Schedule X-Ray",
+      "category": "utility",
+      "href": "/cron-xray/",
+      "blurb": "Parse 5-field cron expressions deterministically and compute next 15 UTC runs.",
+      "mechanic": "Set-step cron field evaluator",
+      "tags": [
+        "cron",
+        "schedule",
+        "utc",
+        "parser"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/cron-xray.json",
+        "page": "src/pages/cron-xray/index.astro",
+        "engine": "src/lib/cron.ts"
+      }
+    },
+    {
+      "slug": "color-contrast",
+      "name": "OKLCH & WCAG Contrast",
+      "category": "visual",
+      "href": "/color-contrast/",
+      "blurb": "Convert sRGB colors into perceptual OKLCH space and grade WCAG AA/AAA ratios.",
+      "mechanic": "Cube-root LMS/OKLCH transform + relative luminance",
+      "tags": [
+        "oklch",
+        "wcag",
+        "color",
+        "contrast"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/color-contrast.json",
+        "page": "src/pages/color-contrast/index.astro",
+        "engine": "src/lib/color.ts"
+      }
+    },
+    {
+      "slug": "cam-dof",
+      "name": "Optics & Depth-of-Field",
+      "category": "hardware",
+      "href": "/cam-dof/",
+      "blurb": "Calculate hyperfocal distances, near/far sharp boundaries, and sensor FOVs.",
+      "mechanic": "Thin-lens optical formulas across 4 sensor crops",
+      "tags": [
+        "optics",
+        "camera",
+        "sensor",
+        "cinema"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/cam-dof.json",
+        "page": "src/pages/cam-dof/index.astro",
+        "engine": "src/lib/optics.ts"
+      }
+    },
+    {
+      "slug": "binaural-desk",
+      "name": "Acoustic & Binaural Desk",
+      "category": "audio",
+      "href": "/binaural-desk/",
+      "blurb": "Real-time brown, pink, and white noise synthesis paired with binaural offsets.",
+      "mechanic": "Procedural DSP noise filters + stereo beat carrier",
+      "tags": [
+        "webaudio",
+        "noise",
+        "binaural",
+        "focus"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/binaural-desk.json",
+        "page": "src/pages/binaural-desk/index.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "favicon-forge",
+      "name": "Favicon & Icon Matrix",
+      "category": "visual",
+      "href": "/favicon-forge/",
+      "blurb": "Rasterize SVG/PNG art into multi-size PNG icons and a valid 32x32 .ico file.",
+      "mechanic": "Multi-pass canvas sampler + binary ICONDIR encoder",
+      "tags": [
+        "ico",
+        "svg",
+        "icons",
+        "canvas"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/favicon-forge.json",
+        "page": "src/pages/favicon-forge/index.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "audio-scope",
+      "name": "Spectrum Oscilloscope",
+      "category": "audio",
+      "href": "/audio-scope/",
+      "blurb": "Inspect live time-domain waveforms and FFT frequency bins via AnalyserNode.",
+      "mechanic": "2048-point FFT analyzer + live test sweep generator",
+      "tags": [
+        "webaudio",
+        "fft",
+        "oscilloscope",
+        "dsp"
+      ],
+      "featured": false,
+      "badge": "CORE",
+      "source": {
+        "manifest": "src/data/apps/audio-scope.json",
+        "page": "src/pages/audio-scope/index.astro",
+        "engine": null
+      }
+    },
+    {
+      "slug": "lut-grader",
+      "name": "3D LUT Color Grader",
+      "category": "visual",
+      "href": "/lut-grader/",
+      "blurb": "Apply 3D .cube cinema LUTs in trilinear RGB space and export graded PNG or .cube files.",
+      "mechanic": ".cube 3D parser + trilinear RGBA color interpolator",
+      "tags": [
+        "lut",
+        "cinema",
+        "canvas",
+        "color"
+      ],
+      "featured": true,
+      "badge": "NEW",
+      "source": {
+        "manifest": "src/data/apps/lut-grader.json",
+        "page": "src/pages/lut-grader/index.astro",
+        "engine": "src/lib/lut3d.ts"
+      }
+    },
+    {
+      "slug": "svg-tracer",
+      "name": "SVG Optimizer & Tracer",
+      "category": "visual",
+      "href": "/svg-tracer/",
+      "blurb": "Minify SVG paths and vectorize monochrome raster masks into crisp run-length SVGs.",
+      "mechanic": "Path coordinate precision reducer + greedy RLE vectorizer",
+      "tags": [
+        "svg",
+        "vector",
+        "minify",
+        "canvas"
+      ],
+      "featured": false,
+      "badge": "NEW",
+      "source": {
+        "manifest": "src/data/apps/svg-tracer.json",
+        "page": "src/pages/svg-tracer/index.astro",
+        "engine": "src/lib/svg-opt.ts"
+      }
+    },
+    {
+      "slug": "csv-lens",
+      "name": "CSV / TSV Schema Lens",
+      "category": "utility",
+      "href": "/csv-lens/",
+      "blurb": "Parse huge delimited tables locally, profile column types/bounds, filter, sort, and export.",
+      "mechanic": "RFC-4180 parser + column inference profiler",
+      "tags": [
+        "csv",
+        "data",
+        "parser",
+        "table"
+      ],
+      "featured": false,
+      "badge": "NEW",
+      "source": {
+        "manifest": "src/data/apps/csv-lens.json",
+        "page": "src/pages/csv-lens/index.astro",
+        "engine": "src/lib/csv-lens.ts"
+      }
+    },
+    {
+      "slug": "pass-entropy",
+      "name": "Entropy & Keyphrase Lab",
+      "category": "security",
+      "href": "/pass-entropy/",
+      "blurb": "Audit structural password entropy against GPU rigs and mint CSPRNG passphrases.",
+      "mechanic": "WebCrypto CSPRNG generator + sequence/repeat bit analyzer",
+      "tags": [
+        "crypto",
+        "entropy",
+        "keys",
+        "privacy"
+      ],
+      "featured": false,
+      "badge": "NEW",
+      "source": {
+        "manifest": "src/data/apps/pass-entropy.json",
+        "page": "src/pages/pass-entropy/index.astro",
+        "engine": "src/lib/pass-entropy.ts"
+      }
+    },
+    {
+      "slug": "jwt-inspect",
+      "name": "JWT & HS256 Inspector",
+      "category": "security",
+      "href": "/jwt-inspect/",
+      "blurb": "Decode JWT claims, inspect expiration timestamps, and sign/verify HS256 locally.",
+      "mechanic": "Base64URL codec + WebCrypto HMAC-SHA256 signer/verifier",
+      "tags": [
+        "jwt",
+        "crypto",
+        "hmac",
+        "parser"
+      ],
+      "featured": false,
+      "badge": "NEW",
+      "source": {
+        "manifest": "src/data/apps/jwt-inspect.json",
+        "page": "src/pages/jwt-inspect/index.astro",
+        "engine": "src/lib/jwt-codec.ts"
+      }
+    },
+    {
+      "slug": "regex-xray",
+      "name": "Regex Match X-Ray",
+      "category": "utility",
+      "href": "/regex-xray/",
+      "blurb": "Trace live regular expression spans, index bounds, and capture groups without backtracking traps.",
+      "mechanic": "Loop-guarded RegExp span & named-group extractor",
+      "tags": [
+        "regex",
+        "parser",
+        "code",
+        "text"
+      ],
+      "featured": false,
+      "badge": "NEW",
+      "source": {
+        "manifest": "src/data/apps/regex-xray.json",
+        "page": "src/pages/regex-xray/index.astro",
+        "engine": "src/lib/regex-trace.ts"
+      }
+    }
+  ]
+}

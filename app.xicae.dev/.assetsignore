@@ -1,0 +1,7 @@
+.git
+.git/**
+.assetsignore
+wrangler.json
+README.md
+AGENTS.md
+.DS_Store

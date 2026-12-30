@@ -1,0 +1,14 @@
+# Xicae App Store — https://app.xicae.dev
+> Client-side computational instruments, media compression studios, forensic tools, and hardware benches.
+
+## Machine-Readable Index
+- Full interactive app registry JSON: https://app.xicae.dev/apps-index.json
+- Sitemap index: https://app.xicae.dev/sitemap-index.xml
+
+## Categories
+- Media (`/compress/`, `/compress/pdf/`, `/convert/*`, `/for/*`)
+- Security (`/pixel-redactor/`, `/exif-stripper/`, `/png-stego/`, `/shamir-split/`, `/hex-entropy/`, `/pass-entropy/`, `/jwt-inspect/`)
+- Visual (`/dither-lab/`, `/shader-bench/`, `/qr-forge/`, `/color-contrast/`, `/favicon-forge/`, `/lut-grader/`, `/svg-tracer/`)
+- Audio (`/studio/audio/`, `/drum-forge/`, `/binaural-desk/`, `/audio-scope/`)
+- Hardware (`/display-lab/`, `/logic-sim/`, `/cam-dof/`)
+- Utility (`/diff-lab/`, `/cron-xray/`, `/csv-lens/`, `/regex-xray/`)

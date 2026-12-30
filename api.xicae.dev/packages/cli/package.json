@@ -1,0 +1,38 @@
+{
+  "name": "xicae-mcp",
+  "version": "1.0.0",
+  "description": "Universal MCP stdio runner and 1-click auto-installer for Claude Desktop, Cursor, and Zed with 37 zero-token edge computational tools.",
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "xicae-mcp": "./dist/bin.js",
+    "xicae": "./dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/bin.js",
+    "test": "node dist/bin.js test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude-desktop",
+    "cursor",
+    "ai-agent",
+    "weboffice",
+    "ffmpeg",
+    "tools"
+  ],
+  "author": "Xicae",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

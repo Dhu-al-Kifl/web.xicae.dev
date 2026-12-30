@@ -1,0 +1,32 @@
+# Node dependencies
+node_modules/
+.pnpm-store/
+
+# Vite / Frontend build
+dist/
+dist-ssr/
+*.local
+
+# Tauri / Rust build
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/local.properties
+src-tauri/gen/android/app/tauri.properties
+
+# Astro build
+astro-site/node_modules/
+astro-site/dist/
+.astro/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Android binaries
+apk/*.apk
+

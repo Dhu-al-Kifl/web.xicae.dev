@@ -1,0 +1,105 @@
+---
+interface Props {
+  currentLang?: string;
+  isRtl?: boolean;
+}
+
+const { currentLang = 'en', isRtl = false } = Astro.props;
+
+const languages = [
+  { code: 'en', name: 'English (US/UK)', path: '/' },
+  { code: 'es', name: 'Español (Nivel de Burbuja)', path: '/es' },
+  { code: 'pt', name: 'Português (Nível de Bolha)', path: '/pt' },
+  { code: 'de', name: 'Deutsch (Wasserwaage Online)', path: '/de' },
+  { code: 'fr', name: 'Français (Niveau à Bulle)', path: '/fr' },
+  { code: 'it', name: 'Italiano (Livella a Bolla)', path: '/it' },
+  { code: 'id', name: 'Bahasa Indonesia (Waterpass)', path: '/id' },
+  { code: 'tr', name: 'Türkçe (Su Terazisi)', path: '/tr' },
+  { code: 'ru', name: 'Русский (Строительный Уровень)', path: '/ru' },
+  { code: 'ar', name: 'العربية (ميزان ماء إلكتروني)', path: '/ar' },
+  { code: 'hi', name: 'हिन्दी (ऑनलाइन बबल लेवल)', path: '/hi' }
+];
+---
+
+<footer class="w-full border-t border-white/10 bg-[#070A0E] mt-16 pt-12 pb-8 text-slate-400">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+    
+    <!-- Top Footer Brand + Sensor Privacy Guarantee -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-8 border-b border-white/5 items-center">
+      <div>
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-xs text-emerald-400 font-bold">
+            📐
+          </span>
+          <span class="text-white font-mono-tech font-extrabold tracking-wider text-base">LEVEL.XICAE.DEV</span>
+        </div>
+        <p class="text-xs text-slate-400 max-w-md leading-relaxed">
+          High-precision digital spirit level, 360° bullseye surface level, and real-time clinometer. Engineered for carpenters, DIY builders, RV travelers, and homeowners worldwide.
+        </p>
+      </div>
+
+      <!-- Sensor Privacy Security Guarantee Badge -->
+      <div class="p-4 rounded-2xl bg-[#12161F]/70 border border-emerald-500/20 flex items-center gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center text-lg text-emerald-400 shrink-0">
+          🔒
+        </div>
+        <div>
+          <h4 class="text-xs font-bold text-white font-mono uppercase tracking-wider">100% Client-Side Privacy</h4>
+          <p class="text-[11px] text-slate-400 leading-tight mt-0.5">
+            Motion sensor and gyroscope telemetry is computed exclusively in volatile device memory. Zero sensor data is ever recorded, logged, or sent to servers.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- International Language Directory Grid -->
+    <div>
+      <div class="text-xs font-mono text-slate-500 uppercase tracking-wider mb-3">
+        🌍 INTERNATIONAL EDITIONS / REGIONAL LOCALES
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+        {languages.map(l => (
+          <a
+            href={l.path}
+            class={`px-3 py-2 rounded-xl text-xs transition-colors flex items-center justify-between border ${
+              l.code === currentLang
+                ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300 font-bold'
+                : 'bg-[#12161F]/40 border-white/5 hover:border-white/20 text-slate-300 hover:text-white'
+            }`}
+          >
+            <span class="truncate">{l.name}</span>
+            <span class="font-mono text-[10px] uppercase text-slate-500 ml-1">{l.code}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Mandatory Legal Compliance Links (Zone 4) -->
+    <div class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+      <div class="flex flex-wrap items-center justify-center gap-4 text-slate-400">
+        <a href="/about" class="hover:text-emerald-400 transition-colors">About Us</a>
+        <span>•</span>
+        <a href="/privacy" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
+        <span>•</span>
+        <a href="/terms" class="hover:text-emerald-400 transition-colors">Terms of Service</a>
+        <span>•</span>
+        <a href="/contact" class="hover:text-emerald-400 transition-colors">Contact &amp; Support</a>
+      </div>
+
+      <div class="flex items-center gap-3 text-[11px] text-slate-500">
+        <a href="https://xicae.org" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">
+          Xicae Ecosystem
+        </a>
+        <span>•</span>
+        <a href="https://miqat.xicae.dev" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">
+          Miqat Celestial
+        </a>
+      </div>
+    </div>
+
+    <!-- Copyright & Disclaimer -->
+    <div class="text-center text-[11px] font-mono text-slate-600">
+      &copy; {new Date().getFullYear()} LEVEL.XICAE.DEV &bull; All Rights Reserved. Built for zero-cost edge distribution on Cloudflare Pages.
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+{
+  "name": "WebOffice by Xicae",
+  "short_name": "WebOffice",
+  "description": "Documents, spreadsheets, presentations, PDF tools, notes, and workspace archive by Xicae.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

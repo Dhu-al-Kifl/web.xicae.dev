@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BubbleLevelHero from '../../components/BubbleLevelHero.astro';
+import LevelControls from '../../components/LevelControls.astro';
+import SeoContentSection from '../../components/SeoContentSection.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import MonetizationSlot from '../../components/MonetizationSlot.astro';
+import translations from '../../data/translations.json';
+import faqsData from '../../data/faqs.json';
+
+const t = translations['hi'];
+const faqs = faqsData['hi'] || faqsData['en'];
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  canonicalPath="/hi"
+  lang="hi"
+  isRtl={false}
+  faqList={faqs}
+>
+  <BubbleLevelHero t={t} currentLang="hi" isRtl={false} />
+  <LevelControls t={t} currentLang="hi" isRtl={false} />
+  <MonetizationSlot slotId="home-level-hi-top" />
+  <SeoContentSection currentLang="hi" isRtl={false} />
+  <FaqAccordion faqs={faqs} heading="अक्सर पूछे जाने वाले सवाल (FAQ)" isRtl={false} />
+  <MonetizationSlot slotId="home-level-hi-bottom" />
+</Layout>

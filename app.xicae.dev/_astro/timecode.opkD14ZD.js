@@ -1,0 +1,1 @@
+function f(t){if(!Number.isFinite(t)||t<0)return"00:00.0";const r=Math.floor(t/3600),i=Math.floor(t%3600/60),a=Math.floor(t%60),e=Math.floor(t%1*10),o=i.toString().padStart(2,"0"),n=a.toString().padStart(2,"0"),s=e.toString();return r>0?`${r.toString().padStart(2,"0")}:${o}:${n}.${s}`:`${o}:${n}.${s}`}var c=f;export{f as n,c as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./audio-synthesizer.CEKymNXn.js";document.getElementById("video-abort-btn")?.addEventListener("click",()=>{e.playPop(),window.dispatchEvent(new CustomEvent("video-studio:abort-compression",{bubbles:!0}))});

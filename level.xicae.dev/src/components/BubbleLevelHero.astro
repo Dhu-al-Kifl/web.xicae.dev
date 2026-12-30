@@ -1,0 +1,744 @@
+---
+interface Props {
+  t: Record<string, any>;
+  currentLang?: string;
+  isRtl?: boolean;
+}
+
+const { t, currentLang = 'en', isRtl = false } = Astro.props;
+---
+
+<section class="w-full flex flex-col items-center">
+  <!-- Title & Subtitle Badge -->
+  <div class="text-center max-w-2xl mx-auto mb-6">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono-tech uppercase tracking-wider mb-3">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>0.1° High-Precision Sensor Telemetry</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+      {t.h1}
+    </h1>
+    <p class="mt-2.5 text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl mx-auto">
+      {t.subtitle}
+    </p>
+  </div>
+
+  <!-- Main Instrument Console Card -->
+  <div class="w-full max-w-2xl tool-card p-4 sm:p-6 relative overflow-hidden">
+    <!-- iOS / Permission Request Overlay Banner -->
+    <div id="sensor-permission-banner" class="hidden mb-4 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 backdrop-blur-md">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div>
+          <div class="text-sm font-bold text-emerald-300 flex items-center justify-center sm:justify-start gap-2">
+            <span>📱</span> {t.sensorPrompt}
+          </div>
+          <div class="text-xs text-slate-300 mt-0.5">
+            {t.sensorSubPrompt}
+          </div>
+        </div>
+        <button
+          id="btn-request-permission"
+          type="button"
+          class="btn-control px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-emerald-500/20 whitespace-nowrap transition-all active:scale-95"
+        >
+          {t.btnEnableSensors}
+        </button>
+      </div>
+    </div>
+
+    <!-- Mode Selector Tabs (Zone 1 Control) -->
+    <div class="flex items-center justify-center gap-1.5 p-1 rounded-2xl bg-[#090C10] border border-white/5 mb-5 overflow-x-auto">
+      <button
+        type="button"
+        data-mode="bullseye"
+        class="mode-tab-btn flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all active:scale-95 flex items-center justify-center gap-1.5 bg-[#181E2B] text-emerald-400 border border-white/10"
+      >
+        <span>🎯</span>
+        <span class="whitespace-nowrap">{t.modes.bullseye}</span>
+      </button>
+      <button
+        type="button"
+        data-mode="dual"
+        class="mode-tab-btn flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all active:scale-95 flex items-center justify-center gap-1.5"
+      >
+        <span>📏</span>
+        <span class="whitespace-nowrap">{t.modes.dual}</span>
+      </button>
+      <button
+        type="button"
+        data-mode="horizontal"
+        class="mode-tab-btn flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all active:scale-95 flex items-center justify-center gap-1.5"
+      >
+        <span>↔️</span>
+        <span class="whitespace-nowrap">{t.modes.horizontal}</span>
+      </button>
+      <button
+        type="button"
+        data-mode="vertical"
+        class="mode-tab-btn flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all active:scale-95 flex items-center justify-center gap-1.5"
+      >
+        <span>↕️</span>
+        <span class="whitespace-nowrap">{t.modes.vertical}</span>
+      </button>
+    </div>
+
+    <!-- Level Status Badge Display -->
+    <div class="flex items-center justify-between mb-4 px-1">
+      <div class="flex items-center gap-2">
+        <span id="level-badge" class="px-3 py-1 rounded-full text-xs font-mono-tech font-bold tracking-wider transition-all bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          {t.lblTilted}
+        </span>
+        <span id="hold-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-mono-tech font-bold tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+          LOCKED
+        </span>
+        <span id="cal-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-mono-tech font-bold tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/30">
+          CALIBRATED
+        </span>
+      </div>
+
+      <!-- Unit Selector Pill -->
+      <div class="flex items-center rounded-xl bg-[#090C10] p-0.5 border border-white/5 text-[11px] font-mono-tech">
+        <button type="button" class="unit-btn px-2.5 py-1 rounded-lg text-emerald-400 font-bold bg-white/10" data-unit="deg">DEG (°)</button>
+        <button type="button" class="unit-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white" data-unit="percent">SLOPE (%)</button>
+        <button type="button" class="unit-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white" data-unit="inft">IN/FT</button>
+        <button type="button" class="unit-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white" data-unit="mmm">MM/M</button>
+      </div>
+    </div>
+
+    <!-- VISUALIZER STAGE 1: Bullseye 360° Circular Level -->
+    <div id="stage-bullseye" class="w-full flex flex-col items-center py-4">
+      <div 
+        id="bullseye-target-box"
+        class="relative w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] rounded-full tool-inset flex items-center justify-center cursor-crosshair select-none shadow-2xl transition-shadow duration-300"
+        title="Tap or drag to simulate angle"
+      >
+        <!-- Outer Concentric Reference Rings -->
+        <div class="absolute w-[92%] h-[92%] rounded-full border border-white/5 pointer-events-none"></div>
+        <div class="absolute w-[75%] h-[75%] rounded-full border border-white/10 pointer-events-none"></div>
+        <div class="absolute w-[50%] h-[50%] rounded-full border border-emerald-500/15 pointer-events-none"></div>
+        <div class="absolute w-[28%] h-[28%] rounded-full border border-emerald-500/25 pointer-events-none"></div>
+
+        <!-- Center 0.2° Bullseye Target -->
+        <div id="bullseye-center-ring" class="absolute w-[46px] h-[46px] rounded-full border-2 border-emerald-500/50 flex items-center justify-center pointer-events-none transition-colors duration-200">
+          <div class="w-1 h-1 rounded-full bg-emerald-400/80"></div>
+        </div>
+
+        <!-- Crosshair Axes -->
+        <div class="absolute w-full h-[1px] bg-white/10 pointer-events-none"></div>
+        <div class="absolute h-full w-[1px] bg-white/10 pointer-events-none"></div>
+
+        <!-- Degree Ring Tick Labels -->
+        <span class="absolute top-2 text-[10px] font-mono text-slate-600 pointer-events-none">10°</span>
+        <span class="absolute bottom-2 text-[10px] font-mono text-slate-600 pointer-events-none">10°</span>
+        <span class="absolute left-2 text-[10px] font-mono text-slate-600 pointer-events-none">10°</span>
+        <span class="absolute right-2 text-[10px] font-mono text-slate-600 pointer-events-none">10°</span>
+
+        <!-- Concentric Angle Labels -->
+        <span class="absolute top-[24%] text-[9px] font-mono text-emerald-500/40 pointer-events-none">5°</span>
+        <span class="absolute top-[36%] text-[9px] font-mono text-emerald-500/40 pointer-events-none">2°</span>
+
+        <!-- The Animated Neon Liquid Bubble -->
+        <div
+          id="bubble-disc"
+          class="absolute w-[44px] h-[44px] rounded-full bg-gradient-to-br from-emerald-300 via-emerald-500 to-emerald-700 bubble-liquid pointer-events-none z-20 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
+          style="top: 50%; left: 50%;"
+        >
+          <!-- Bubble internal refraction reflection -->
+          <div class="w-3.5 h-3.5 rounded-full bg-white/80 filter blur-[0.5px] -translate-x-1 -translate-y-1"></div>
+        </div>
+
+        <!-- Glass Bevel Reflection Layer -->
+        <div class="absolute inset-0 rounded-full vial-glass pointer-events-none z-30"></div>
+      </div>
+    </div>
+
+    <!-- VISUALIZER STAGE 2: Dual Tubular Level (Horizontal + Vertical in one) -->
+    <div id="stage-dual" class="hidden w-full flex flex-col gap-5 py-4">
+      <!-- Horizontal Tubular Tube -->
+      <div class="w-full">
+        <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5 px-1">
+          <span>{t.modes.horizontal} (Pitch X)</span>
+          <span id="tube-h-val" class="text-emerald-400 font-bold">0.0°</span>
+        </div>
+        <div class="relative w-full h-14 rounded-2xl tool-inset overflow-hidden flex items-center justify-center">
+          <!-- Measurement ticks -->
+          <div class="absolute inset-x-0 h-full flex justify-between px-6 pointer-events-none opacity-30">
+            <div class="w-[1px] h-full bg-white"></div>
+            <div class="w-[1px] h-full bg-white"></div>
+            <div class="w-[1px] h-full bg-white"></div>
+            <div class="w-[1px] h-full bg-white"></div>
+            <div class="w-[1px] h-full bg-white"></div>
+          </div>
+          <!-- Center Goal Marks -->
+          <div class="absolute h-full w-12 border-x-2 border-emerald-500/60 z-10 flex items-center justify-center pointer-events-none bg-emerald-500/5"></div>
+          <!-- Horizontal Bubble -->
+          <div
+            id="tube-h-bubble"
+            class="absolute w-12 h-9 rounded-xl bg-gradient-to-b from-emerald-300 via-emerald-500 to-emerald-700 bubble-liquid z-20 transition-transform duration-75"
+            style="left: calc(50% - 24px);"
+          >
+            <div class="w-3 h-2 rounded-full bg-white/80 mx-auto mt-1"></div>
+          </div>
+          <div class="absolute inset-0 vial-glass pointer-events-none z-30"></div>
+        </div>
+      </div>
+
+      <!-- Vertical Tubular Tube -->
+      <div class="w-full">
+        <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5 px-1">
+          <span>{t.modes.vertical} (Roll Y)</span>
+          <span id="tube-v-val" class="text-emerald-400 font-bold">0.0°</span>
+        </div>
+        <div class="relative w-full h-14 rounded-2xl tool-inset overflow-hidden flex items-center justify-center">
+          <!-- Measurement ticks -->
+          <div class="absolute inset-x-0 h-full flex justify-between px-6 pointer-events-none opacity-30">
+            <div class="w-[1px] h-full bg-white"></div>
+            <div class="w-[1px] h-full bg-white"></div>
+            <div class="w-[1px] h-full bg-white"></div>
+            <div class="w-[1px] h-full bg-white"></div>
+            <div class="w-[1px] h-full bg-white"></div>
+          </div>
+          <!-- Center Goal Marks -->
+          <div class="absolute h-full w-12 border-x-2 border-emerald-500/60 z-10 flex items-center justify-center pointer-events-none bg-emerald-500/5"></div>
+          <!-- Vertical/Roll Bubble (sliding horizontally across axis) -->
+          <div
+            id="tube-v-bubble"
+            class="absolute w-12 h-9 rounded-xl bg-gradient-to-b from-emerald-300 via-emerald-500 to-emerald-700 bubble-liquid z-20 transition-transform duration-75"
+            style="left: calc(50% - 24px);"
+          >
+            <div class="w-3 h-2 rounded-full bg-white/80 mx-auto mt-1"></div>
+          </div>
+          <div class="absolute inset-0 vial-glass pointer-events-none z-30"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUALIZER STAGE 3: Large Single Horizontal Spirit Vial -->
+    <div id="stage-horizontal" class="hidden w-full py-6 flex flex-col items-center">
+      <div class="relative w-full max-w-lg h-20 rounded-3xl tool-inset overflow-hidden flex items-center justify-center shadow-inner">
+        <!-- Reference lines -->
+        <div class="absolute inset-0 flex justify-evenly pointer-events-none opacity-20">
+          <div class="w-[1px] h-full bg-white"></div>
+          <div class="w-[1px] h-full bg-white"></div>
+          <div class="w-[1px] h-full bg-white"></div>
+          <div class="w-[1px] h-full bg-white"></div>
+          <div class="w-[1px] h-full bg-white"></div>
+          <div class="w-[1px] h-full bg-white"></div>
+        </div>
+        <!-- Center True Level Target Zone -->
+        <div class="absolute h-full w-16 border-x-2 border-emerald-400 z-10 flex items-center justify-center pointer-events-none bg-emerald-500/10">
+          <div class="w-[1px] h-full bg-emerald-400/40"></div>
+        </div>
+        <!-- Huge Bubble -->
+        <div
+          id="single-h-bubble"
+          class="absolute w-16 h-14 rounded-2xl bg-gradient-to-b from-emerald-300 via-emerald-500 to-emerald-700 bubble-liquid z-20"
+          style="left: calc(50% - 32px);"
+        >
+          <div class="w-4 h-3 rounded-full bg-white/80 mx-auto mt-1.5"></div>
+        </div>
+        <div class="absolute inset-0 vial-glass pointer-events-none z-30"></div>
+      </div>
+    </div>
+
+    <!-- VISUALIZER STAGE 4: Large Single Vertical Plumb Clinometer -->
+    <div id="stage-vertical" class="hidden w-full py-6 flex flex-col items-center">
+      <div class="relative w-24 h-72 rounded-3xl tool-inset overflow-hidden flex flex-col items-center justify-center shadow-inner">
+        <!-- Reference lines -->
+        <div class="absolute inset-0 flex flex-col justify-evenly pointer-events-none opacity-20">
+          <div class="w-full h-[1px] bg-white"></div>
+          <div class="w-full h-[1px] bg-white"></div>
+          <div class="w-full h-[1px] bg-white"></div>
+          <div class="w-full h-[1px] bg-white"></div>
+        </div>
+        <!-- Center Target Zone -->
+        <div class="absolute w-full h-16 border-y-2 border-emerald-400 z-10 flex items-center justify-center pointer-events-none bg-emerald-500/10">
+          <div class="w-full h-[1px] bg-emerald-400/40"></div>
+        </div>
+        <!-- Vertical Bubble -->
+        <div
+          id="single-v-bubble"
+          class="absolute w-16 h-14 rounded-2xl bg-gradient-to-b from-emerald-300 via-emerald-500 to-emerald-700 bubble-liquid z-20"
+          style="top: calc(50% - 28px);"
+        >
+          <div class="w-4 h-3 rounded-full bg-white/80 mx-auto mt-1.5"></div>
+        </div>
+        <div class="absolute inset-0 vial-glass pointer-events-none z-30"></div>
+      </div>
+    </div>
+
+    <!-- TELEMETRY NUMERICAL READOUTS (Zone 1 HUD) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
+      <!-- Pitch Box -->
+      <div class="tool-inset rounded-2xl p-3 flex flex-col items-center text-center">
+        <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">{t.lblPitch}</span>
+        <span id="readout-pitch" class="text-xl sm:text-2xl font-extrabold text-white font-mono-tech mt-1">0.0°</span>
+        <span id="sub-pitch" class="text-[10px] font-mono text-slate-500 mt-0.5">0.0%</span>
+      </div>
+
+      <!-- Roll Box -->
+      <div class="tool-inset rounded-2xl p-3 flex flex-col items-center text-center">
+        <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">{t.lblRoll}</span>
+        <span id="readout-roll" class="text-xl sm:text-2xl font-extrabold text-white font-mono-tech mt-1">0.0°</span>
+        <span id="sub-roll" class="text-[10px] font-mono text-slate-500 mt-0.5">0.0%</span>
+      </div>
+
+      <!-- Total Tilt Box -->
+      <div class="tool-inset rounded-2xl p-3 flex flex-col items-center text-center">
+        <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">{t.lblTotalAngle}</span>
+        <span id="readout-total" class="text-xl sm:text-2xl font-extrabold text-emerald-400 font-mono-tech mt-1">0.0°</span>
+        <span id="sub-total" class="text-[10px] font-mono text-slate-500 mt-0.5">LEVEL</span>
+      </div>
+
+      <!-- Slope / Pitch Unit Output Box -->
+      <div class="tool-inset rounded-2xl p-3 flex flex-col items-center text-center">
+        <span id="readout-unit-label" class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">{t.lblSlope}</span>
+        <span id="readout-unit-val" class="text-xl sm:text-2xl font-extrabold text-white font-mono-tech mt-1">0.00%</span>
+        <span id="readout-unit-sub" class="text-[10px] font-mono text-slate-500 mt-0.5">0 mm/m</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Client Sensor, Physics & Telemetry Script -->
+<script is:inline>
+  // State variables
+  let currentMode = 'bullseye';
+  let currentUnit = 'deg';
+  let isHolding = false;
+  let isCalibrated = false;
+  let calOffsetBeta = 0;
+  let calOffsetGamma = 0;
+  let soundEnabled = true;
+  let hapticEnabled = true;
+  let wakeLockActive = false;
+  let wakeLockSentinel = null;
+
+  // Smoothing filters (Low-pass EMA)
+  let rawBeta = 0;
+  let rawGamma = 0;
+  let smoothBeta = 0;
+  let smoothGamma = 0;
+  const smoothingAlpha = 0.22; // 0.22 for responsive liquid damping
+
+  // Audio Context (Synthesized beep)
+  let audioCtx = null;
+  let lastAudioTime = 0;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+  }
+
+  function playLevelChime() {
+    if (!soundEnabled) return;
+    const now = Date.now();
+    if (now - lastAudioTime < 1200) return; // limit repeat
+    lastAudioTime = now;
+
+    try {
+      initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
+      osc.frequency.exponentialRampToValueAtTime(1760, audioCtx.currentTime + 0.12); // A6 note
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.26);
+    } catch (e) {
+      console.warn('Audio chime error:', e);
+    }
+  }
+
+  function triggerHaptic() {
+    if (!hapticEnabled) return;
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate([35]);
+      } catch (e) {}
+    }
+  }
+
+  // Load Saved Calibration
+  try {
+    const savedCal = localStorage.getItem('xicae_level_cal');
+    if (savedCal) {
+      const parsed = JSON.parse(savedCal);
+      calOffsetBeta = parsed.beta || 0;
+      calOffsetGamma = parsed.gamma || 0;
+      isCalibrated = true;
+      const calBadge = document.getElementById('cal-badge');
+      if (calBadge) calBadge.classList.remove('hidden');
+    }
+  } catch (e) {}
+
+  // Mode Tabs Switching
+  document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode;
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab-btn').forEach(b => {
+        b.classList.remove('bg-[#181E2B]', 'text-emerald-400', 'border', 'border-white/10');
+        b.classList.add('text-slate-400');
+      });
+      btn.classList.add('bg-[#181E2B]', 'text-emerald-400', 'border', 'border-white/10');
+      btn.classList.remove('text-slate-400');
+
+      document.getElementById('stage-bullseye')?.classList.toggle('hidden', mode !== 'bullseye');
+      document.getElementById('stage-dual')?.classList.toggle('hidden', mode !== 'dual');
+      document.getElementById('stage-horizontal')?.classList.toggle('hidden', mode !== 'horizontal');
+      document.getElementById('stage-vertical')?.classList.toggle('hidden', mode !== 'vertical');
+    });
+  });
+
+  // Unit Tabs Switching
+  document.querySelectorAll('.unit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentUnit = btn.dataset.unit;
+      document.querySelectorAll('.unit-btn').forEach(b => {
+        b.classList.remove('text-emerald-400', 'font-bold', 'bg-white/10');
+        b.classList.add('text-slate-400');
+      });
+      btn.classList.add('text-emerald-400', 'font-bold', 'bg-white/10');
+      btn.classList.remove('text-slate-400');
+      updateUI();
+    });
+  });
+
+  // Sensor Permission Handler
+  const permBanner = document.getElementById('sensor-permission-banner');
+  const permBtn = document.getElementById('btn-request-permission');
+
+  function checkSensors() {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      // iOS 13+ device
+      if (permBanner) permBanner.classList.remove('hidden');
+    } else if (window.DeviceOrientationEvent) {
+      // Android / Standard Browser
+      window.addEventListener('deviceorientation', handleOrientation, true);
+      updateSensorBadge('ACTIVE', true);
+    } else {
+      updateSensorBadge('SIMULATION', false);
+    }
+  }
+
+  if (permBtn) {
+    permBtn.addEventListener('click', async () => {
+      initAudio();
+      try {
+        const res = await DeviceOrientationEvent.requestPermission();
+        if (res === 'granted') {
+          window.addEventListener('deviceorientation', handleOrientation, true);
+          if (permBanner) permBanner.classList.add('hidden');
+          updateSensorBadge('ACTIVE', true);
+        } else {
+          alert('Sensor permission was denied. You can still test angles via presets.');
+        }
+      } catch (err) {
+        console.error('Permission error:', err);
+      }
+    });
+  }
+
+  function updateSensorBadge(text, isActive) {
+    const badge = document.getElementById('sensor-status-badge');
+    const dot = document.getElementById('sensor-indicator-dot');
+    const label = document.getElementById('sensor-status-text');
+    if (badge && dot && label) {
+      label.textContent = text;
+      if (isActive) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-tech bg-emerald-950/60 border border-emerald-500/30 text-emerald-300';
+      }
+    }
+  }
+
+  // Raw Orientation Handler
+  function handleOrientation(e) {
+    if (isHolding) return;
+    if (e.beta === null && e.gamma === null) return;
+
+    // Normalizing angles:
+    // Pitch (Beta): Phone tilted forward/backward (-180 to 180)
+    // Roll (Gamma): Phone tilted left/right (-90 to 90)
+    rawBeta = e.beta || 0;
+    rawGamma = e.gamma || 0;
+  }
+
+  // Animation Frame Loop for 60fps Liquid Physics
+  let wasLevel = false;
+
+  function physicsLoop() {
+    if (!isHolding) {
+      // Apply calibration offsets
+      const targetBeta = rawBeta - calOffsetBeta;
+      const targetGamma = rawGamma - calOffsetGamma;
+
+      // Exponential Low-Pass Filtering
+      smoothBeta += (targetBeta - smoothBeta) * smoothingAlpha;
+      smoothGamma += (targetGamma - smoothGamma) * smoothingAlpha;
+
+      updateUI();
+    }
+    requestAnimationFrame(physicsLoop);
+  }
+
+  function updateUI() {
+    const pitch = smoothBeta;
+    const roll = smoothGamma;
+    const totalTilt = Math.sqrt(pitch * pitch + roll * roll);
+    const isTrueLevel = totalTilt <= 0.25; // within 0.25 degrees is true level
+
+    // Audio / Haptic alert when entering level
+    if (isTrueLevel && !wasLevel) {
+      playLevelChime();
+      triggerHaptic();
+    }
+    wasLevel = isTrueLevel;
+
+    // Status Badge
+    const levelBadge = document.getElementById('level-badge');
+    if (levelBadge) {
+      if (isTrueLevel) {
+        levelBadge.textContent = 'TRUE LEVEL (0.0°)';
+        levelBadge.className = 'px-3 py-1 rounded-full text-xs font-mono-tech font-bold tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 glow-true-level';
+      } else {
+        levelBadge.textContent = 'SURFACE TILTED';
+        levelBadge.className = 'px-3 py-1 rounded-full text-xs font-mono-tech font-bold tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20';
+      }
+    }
+
+    // Numerical Readouts
+    const elPitch = document.getElementById('readout-pitch');
+    const elRoll = document.getElementById('readout-roll');
+    const elTotal = document.getElementById('readout-total');
+    const subPitch = document.getElementById('sub-pitch');
+    const subRoll = document.getElementById('sub-roll');
+    const subTotal = document.getElementById('sub-total');
+
+    if (elPitch) elPitch.textContent = `${(pitch >= 0 ? '+' : '')}${pitch.toFixed(1)}°`;
+    if (elRoll) elRoll.textContent = `${(roll >= 0 ? '+' : '')}${roll.toFixed(1)}°`;
+    if (elTotal) elTotal.textContent = `${totalTilt.toFixed(1)}°`;
+
+    // Slopes
+    const slopePitch = Math.tan(Math.abs(pitch) * Math.PI / 180) * 100;
+    const slopeRoll = Math.tan(Math.abs(roll) * Math.PI / 180) * 100;
+    const slopeTotal = Math.tan(totalTilt * Math.PI / 180) * 100;
+
+    if (subPitch) subPitch.textContent = `${slopePitch.toFixed(1)}%`;
+    if (subRoll) subRoll.textContent = `${slopeRoll.toFixed(1)}%`;
+    if (subTotal) subTotal.textContent = isTrueLevel ? 'PERFECT' : `${(Math.tan(totalTilt * Math.PI / 180) * 1000).toFixed(0)} mm/m`;
+
+    // Unit Output Box
+    const uLabel = document.getElementById('readout-unit-label');
+    const uVal = document.getElementById('readout-unit-val');
+    const uSub = document.getElementById('readout-unit-sub');
+
+    if (uLabel && uVal && uSub) {
+      if (currentUnit === 'deg') {
+        uLabel.textContent = 'TOTAL TILT';
+        uVal.textContent = `${totalTilt.toFixed(2)}°`;
+        uSub.textContent = `${slopeTotal.toFixed(1)}% grade`;
+      } else if (currentUnit === 'percent') {
+        uLabel.textContent = 'SLOPE GRADE';
+        uVal.textContent = `${slopeTotal.toFixed(2)}%`;
+        uSub.textContent = `tan(${totalTilt.toFixed(1)}°)`;
+      } else if (currentUnit === 'inft') {
+        uLabel.textContent = 'ROOF PITCH';
+        const inft = Math.tan(totalTilt * Math.PI / 180) * 12;
+        uVal.textContent = `${inft.toFixed(2)} in/ft`;
+        uSub.textContent = `${(inft).toFixed(1)}/12 rise`;
+      } else if (currentUnit === 'mmm') {
+        uLabel.textContent = 'FALL RATE';
+        const mmm = Math.tan(totalTilt * Math.PI / 180) * 1000;
+        uVal.textContent = `${mmm.toFixed(0)} mm/m`;
+        uSub.textContent = `${(mmm / 10).toFixed(1)} mm/10cm`;
+      }
+    }
+
+    // Visual Stage 1: Bullseye Bubble Movement
+    const bubbleDisc = document.getElementById('bubble-disc');
+    const targetBox = document.getElementById('bullseye-target-box');
+    if (bubbleDisc && targetBox) {
+      const boxSize = targetBox.clientWidth || 280;
+      const maxRadius = (boxSize / 2) - 26; // max travel radius
+      // Scale: 10 degrees tilt = maximum boundary
+      const maxDeg = 10;
+      let dx = (roll / maxDeg) * maxRadius;
+      let dy = (pitch / maxDeg) * maxRadius;
+
+      // Distance clamp to circular boundary
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist > maxRadius) {
+        dx = (dx / dist) * maxRadius;
+        dy = (dy / dist) * maxRadius;
+      }
+
+      // Magnetic snap effect inside 0.25°
+      if (isTrueLevel) {
+        dx *= 0.15;
+        dy *= 0.15;
+        bubbleDisc.className = 'absolute w-[44px] h-[44px] rounded-full bg-gradient-to-br from-emerald-200 via-emerald-400 to-emerald-600 bubble-liquid pointer-events-none z-20 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2 glow-true-level';
+      } else {
+        bubbleDisc.className = 'absolute w-[44px] h-[44px] rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 bubble-off-level pointer-events-none z-20 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2';
+      }
+
+      bubbleDisc.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    }
+
+    // Visual Stage 2: Dual Tubular
+    const tubeHBubble = document.getElementById('tube-h-bubble');
+    const tubeVBubble = document.getElementById('tube-v-bubble');
+    const tubeHVal = document.getElementById('tube-h-val');
+    const tubeVVal = document.getElementById('tube-v-val');
+
+    if (tubeHBubble) {
+      const maxShift = 120; // px
+      const shiftX = Math.max(-maxShift, Math.min(maxShift, (pitch / 15) * maxShift));
+      tubeHBubble.style.transform = `translateX(${shiftX}px)`;
+      if (tubeHVal) tubeHVal.textContent = `${pitch.toFixed(1)}°`;
+    }
+    if (tubeVBubble) {
+      const maxShift = 120; // px
+      const shiftY = Math.max(-maxShift, Math.min(maxShift, (roll / 15) * maxShift));
+      tubeVBubble.style.transform = `translateX(${shiftY}px)`;
+      if (tubeVVal) tubeVVal.textContent = `${roll.toFixed(1)}°`;
+    }
+
+    // Visual Stage 3: Large Single Horizontal
+    const singleHBubble = document.getElementById('single-h-bubble');
+    if (singleHBubble) {
+      const maxShift = 180;
+      const shiftX = Math.max(-maxShift, Math.min(maxShift, (pitch / 15) * maxShift));
+      singleHBubble.style.transform = `translateX(${shiftX}px)`;
+    }
+
+    // Visual Stage 4: Large Single Vertical
+    const singleVBubble = document.getElementById('single-v-bubble');
+    if (singleVBubble) {
+      const maxShift = 90;
+      const shiftY = Math.max(-maxShift, Math.min(maxShift, (roll / 15) * maxShift));
+      singleVBubble.style.transform = `translateY(${shiftY}px)`;
+    }
+  }
+
+  // Interactive Desktop Drag / Touch Simulation on Bullseye
+  const targetBox = document.getElementById('bullseye-target-box');
+  let isDragging = false;
+
+  if (targetBox) {
+    function handlePointerMove(clientX, clientY) {
+      const rect = targetBox.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const offsetX = clientX - centerX;
+      const offsetY = clientY - centerY;
+      const radius = rect.width / 2;
+
+      // Convert pointer offset to angles (-10 to 10 deg)
+      rawGamma = (offsetX / radius) * 10;
+      rawBeta = (offsetY / radius) * 10;
+      initAudio();
+    }
+
+    targetBox.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      targetBox.setPointerCapture(e.pointerId);
+      handlePointerMove(e.clientX, e.clientY);
+    });
+
+    targetBox.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      handlePointerMove(e.clientX, e.clientY);
+    });
+
+    targetBox.addEventListener('pointerup', (e) => {
+      isDragging = false;
+      try { targetBox.releasePointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    targetBox.addEventListener('pointercancel', () => {
+      isDragging = false;
+    });
+  }
+
+  // Export functions to global window for Controls component
+  window.xicaeLevel = {
+    setZero: () => {
+      calOffsetBeta = rawBeta;
+      calOffsetGamma = rawGamma;
+      isCalibrated = true;
+      try {
+        localStorage.setItem('xicae_level_cal', JSON.stringify({ beta: calOffsetBeta, gamma: calOffsetGamma }));
+      } catch (e) {}
+      const badge = document.getElementById('cal-badge');
+      if (badge) badge.classList.remove('hidden');
+    },
+    resetZero: () => {
+      calOffsetBeta = 0;
+      calOffsetGamma = 0;
+      isCalibrated = false;
+      try {
+        localStorage.removeItem('xicae_level_cal');
+      } catch (e) {}
+      const badge = document.getElementById('cal-badge');
+      if (badge) badge.classList.add('hidden');
+    },
+    toggleHold: () => {
+      isHolding = !isHolding;
+      const badge = document.getElementById('hold-badge');
+      if (badge) badge.classList.toggle('hidden', !isHolding);
+      return isHolding;
+    },
+    toggleSound: () => {
+      soundEnabled = !soundEnabled;
+      initAudio();
+      return soundEnabled;
+    },
+    toggleHaptic: () => {
+      hapticEnabled = !hapticEnabled;
+      return hapticEnabled;
+    },
+    toggleWakeLock: async () => {
+      if (!('wakeLock' in navigator)) return false;
+      if (wakeLockActive && wakeLockSentinel) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+        wakeLockActive = false;
+        return false;
+      } else {
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockActive = true;
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockActive = false;
+          });
+          return true;
+        } catch (e) {
+          console.warn('Wake Lock request error:', e);
+          return false;
+        }
+      }
+    },
+    setSimAngle: (beta, gamma) => {
+      rawBeta = beta;
+      rawGamma = gamma;
+      initAudio();
+    }
+  };
+
+  // Start checking sensors and loop
+  checkSensors();
+  requestAnimationFrame(physicsLoop);
+</script>

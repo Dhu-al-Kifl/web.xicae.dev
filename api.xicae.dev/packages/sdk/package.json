@@ -1,0 +1,42 @@
+{
+  "name": "@xicae/sdk",
+  "version": "1.0.0",
+  "description": "Official TypeScript & Node.js SDK for Xicae: zero-token edge computational engine for AI agents (OpenAI, Vercel AI SDK, LangChain).",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./ai": {
+      "import": "./dist/adapters/ai.js",
+      "types": "./dist/adapters/ai.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test"
+  },
+  "keywords": [
+    "xicae",
+    "ai-agent",
+    "mcp",
+    "tools",
+    "openai",
+    "vercel-ai",
+    "weboffice",
+    "compress",
+    "edge-compute"
+  ],
+  "author": "Xicae",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

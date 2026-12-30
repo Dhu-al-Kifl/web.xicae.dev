@@ -1,0 +1,260 @@
+---
+interface Props {
+  t: Record<string, any>;
+  currentLang?: string;
+  isRtl?: boolean;
+}
+
+const { t, currentLang = 'en', isRtl = false } = Astro.props;
+---
+
+<section class="w-full max-w-2xl mx-auto mt-4 px-2">
+  <!-- ZONE 2: PRIMARY UTILITIES & CONTROLS GRID -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+    <!-- Set Zero / Calibrate Button -->
+    <div class="flex items-center gap-1.5 col-span-1">
+      <button
+        id="btn-ctrl-zero"
+        type="button"
+        class="btn-control flex-1 py-3 px-3 rounded-2xl bg-[#12161F] hover:bg-[#181E2B] border border-white/10 hover:border-emerald-500/40 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95"
+        title="Zero out camera bump or surface slope"
+      >
+        <span class="text-base text-emerald-400">⚖️</span>
+        <span id="txt-ctrl-zero">{t.controls.calibrate}</span>
+      </button>
+      <button
+        id="btn-ctrl-reset-zero"
+        type="button"
+        class="btn-control w-11 h-12 rounded-2xl bg-[#12161F] hover:bg-[#181E2B] border border-white/10 text-slate-400 hover:text-white flex items-center justify-center text-xs transition-all active:scale-95"
+        title="Reset calibration to true hardware sensor"
+      >
+        ↺
+      </button>
+    </div>
+
+    <!-- Hold / Freeze Reading Button -->
+    <button
+      id="btn-ctrl-hold"
+      type="button"
+      class="btn-control py-3 px-3 rounded-2xl bg-[#12161F] hover:bg-[#181E2B] border border-white/10 hover:border-cyan-500/40 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95"
+      title="Freeze live reading to view away from surface"
+    >
+      <span class="text-base text-cyan-400">🔒</span>
+      <span id="txt-ctrl-hold">{t.controls.hold}</span>
+    </button>
+
+    <!-- Audio Beep Toggle Button -->
+    <button
+      id="btn-ctrl-sound"
+      type="button"
+      class="btn-control py-3 px-3 rounded-2xl bg-[#12161F] hover:bg-[#181E2B] border border-white/10 hover:border-emerald-500/40 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95"
+    >
+      <span id="ico-ctrl-sound" class="text-base text-emerald-400">🔊</span>
+      <span id="txt-ctrl-sound">{t.controls.soundOn}</span>
+    </button>
+
+    <!-- Haptic Vibration Toggle Button -->
+    <button
+      id="btn-ctrl-haptic"
+      type="button"
+      class="btn-control py-3 px-3 rounded-2xl bg-[#12161F] hover:bg-[#181E2B] border border-white/10 hover:border-emerald-500/40 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95"
+    >
+      <span id="ico-ctrl-haptic" class="text-base text-emerald-400">📳</span>
+      <span id="txt-ctrl-haptic">{t.controls.hapticsOn}</span>
+    </button>
+
+    <!-- Screen Wake Lock Toggle Button -->
+    <button
+      id="btn-ctrl-wakelock"
+      type="button"
+      class="btn-control py-3 px-3 rounded-2xl bg-[#12161F] hover:bg-[#181E2B] border border-white/10 hover:border-amber-500/40 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95"
+      title="Prevent phone screen from sleeping while measuring"
+    >
+      <span id="ico-ctrl-wakelock" class="text-base text-amber-400">💡</span>
+      <span id="txt-ctrl-wakelock">{t.controls.wakeLockOff}</span>
+    </button>
+
+    <!-- Fullscreen / Share Combined -->
+    <div class="flex items-center gap-2">
+      <button
+        id="btn-ctrl-fullscreen"
+        type="button"
+        class="btn-control flex-1 py-3 px-3 rounded-2xl bg-[#12161F] hover:bg-[#181E2B] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-lg transition-all active:scale-95"
+        title="Toggle Fullscreen Mode"
+      >
+        <span>⛶</span>
+        <span>{t.controls.fullscreen}</span>
+      </button>
+
+      <button
+        id="btn-ctrl-share"
+        type="button"
+        class="btn-control w-12 py-3 rounded-2xl bg-[#12161F] hover:bg-[#181E2B] border border-white/10 text-white flex items-center justify-center text-sm shadow-lg transition-all active:scale-95"
+        title="Share or copy tool link"
+      >
+        🔗
+      </button>
+    </div>
+  </div>
+
+  <!-- Test Angle Simulation Presets (for desktop and quick verification) -->
+  <div class="mt-4 p-3.5 rounded-2xl bg-[#12161F]/60 border border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-2 text-xs text-slate-400 font-mono">
+      <span class="text-emerald-400 font-bold">⚡ PRESETS:</span>
+      <span class="hidden sm:inline">Simulate calibration & angles</span>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-1.5">
+      <button
+        type="button"
+        class="btn-preset px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-[11px] font-mono-tech text-slate-300 hover:text-white transition-all active:scale-95"
+        data-beta="0"
+        data-gamma="0"
+      >
+        0.0° Level
+      </button>
+      <button
+        type="button"
+        class="btn-preset px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-[11px] font-mono-tech text-slate-300 hover:text-white transition-all active:scale-95"
+        data-beta="1.5"
+        data-gamma="0.0"
+      >
+        1.5° Run
+      </button>
+      <button
+        type="button"
+        class="btn-preset px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-[11px] font-mono-tech text-slate-300 hover:text-white transition-all active:scale-95"
+        data-beta="45"
+        data-gamma="0"
+      >
+        45.0° Mitre
+      </button>
+      <button
+        type="button"
+        class="btn-preset px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-[11px] font-mono-tech text-slate-300 hover:text-white transition-all active:scale-95"
+        data-beta="90"
+        data-gamma="0"
+      >
+        90.0° Plumb
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="tool-toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs font-mono shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-3"
+  >
+    Link copied to clipboard!
+  </div>
+</section>
+
+<script is:inline>
+  function showToast(msg) {
+    const toast = document.getElementById('tool-toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 2200);
+  }
+
+  // Set Zero
+  document.getElementById('btn-ctrl-zero')?.addEventListener('click', () => {
+    if (window.xicaeLevel) {
+      window.xicaeLevel.setZero();
+      showToast('Calibrated! Reference zero offset saved.');
+    }
+  });
+
+  // Reset Zero
+  document.getElementById('btn-ctrl-reset-zero')?.addEventListener('click', () => {
+    if (window.xicaeLevel) {
+      window.xicaeLevel.resetZero();
+      showToast('Calibration reset to hardware true.');
+    }
+  });
+
+  // Hold Angle
+  document.getElementById('btn-ctrl-hold')?.addEventListener('click', () => {
+    if (window.xicaeLevel) {
+      const isLocked = window.xicaeLevel.toggleHold();
+      const txt = document.getElementById('txt-ctrl-hold');
+      if (txt) txt.textContent = isLocked ? 'Release' : 'Hold Angle';
+      showToast(isLocked ? 'Angle locked on screen!' : 'Resumed live telemetry.');
+    }
+  });
+
+  // Toggle Sound
+  document.getElementById('btn-ctrl-sound')?.addEventListener('click', () => {
+    if (window.xicaeLevel) {
+      const active = window.xicaeLevel.toggleSound();
+      const txt = document.getElementById('txt-ctrl-sound');
+      const ico = document.getElementById('ico-ctrl-sound');
+      if (txt) txt.textContent = active ? 'Sound: On' : 'Sound: Off';
+      if (ico) ico.textContent = active ? '🔊' : '🔇';
+      showToast(active ? 'Audio level chime enabled' : 'Audio muted');
+    }
+  });
+
+  // Toggle Haptics
+  document.getElementById('btn-ctrl-haptic')?.addEventListener('click', () => {
+    if (window.xicaeLevel) {
+      const active = window.xicaeLevel.toggleHaptic();
+      const txt = document.getElementById('txt-ctrl-haptic');
+      if (txt) txt.textContent = active ? 'Haptic: On' : 'Haptic: Off';
+      showToast(active ? 'Haptic vibration enabled' : 'Haptics disabled');
+    }
+  });
+
+  // Toggle Wake Lock
+  document.getElementById('btn-ctrl-wakelock')?.addEventListener('click', async () => {
+    if (window.xicaeLevel) {
+      const active = await window.xicaeLevel.toggleWakeLock();
+      const txt = document.getElementById('txt-ctrl-wakelock');
+      if (txt) txt.textContent = active ? 'Keep Awake: On' : 'Keep Awake: Off';
+      showToast(active ? 'Display lock enabled (won\'t sleep)' : 'Display sleep normal');
+    }
+  });
+
+  // Fullscreen
+  document.getElementById('btn-ctrl-fullscreen')?.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  // Share
+  document.getElementById('btn-ctrl-share')?.addEventListener('click', async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: document.title,
+          url: window.location.href
+        });
+      } catch (e) {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Link copied to clipboard!');
+      } catch (e) {
+        showToast('Share URL: ' + window.location.href);
+      }
+    }
+  });
+
+  // Presets
+  document.querySelectorAll('.btn-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const b = parseFloat(btn.dataset.beta || '0');
+      const g = parseFloat(btn.dataset.gamma || '0');
+      if (window.xicaeLevel) {
+        window.xicaeLevel.setSimAngle(b, g);
+      }
+    });
+  });
+</script>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="vialBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#182822" />
+      <stop offset="70%" stop-color="#0E1714" />
+      <stop offset="100%" stop-color="#070B09" />
+    </radialGradient>
+    <radialGradient id="bubbleGlow" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#A7F3D0" />
+      <stop offset="40%" stop-color="#10B981" />
+      <stop offset="85%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </radialGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Outer Ring (Metallic Bezel) -->
+  <circle cx="64" cy="64" r="60" fill="#12161F" stroke="#2A3245" stroke-width="3" />
+  
+  <!-- Inner Glass Cavity -->
+  <circle cx="64" cy="64" r="54" fill="url(#vialBg)" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.4" />
+  
+  <!-- Reference Concentric Circles -->
+  <circle cx="64" cy="64" r="38" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="2 2" />
+  <circle cx="64" cy="64" r="22" fill="none" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.6" />
+  
+  <!-- Crosshairs -->
+  <line x1="16" y1="64" x2="112" y2="64" stroke="#10B981" stroke-width="1.2" stroke-opacity="0.4" />
+  <line x1="64" y1="16" x2="64" y2="112" stroke="#10B981" stroke-width="1.2" stroke-opacity="0.4" />
+  
+  <!-- Center Bullseye Level Ring -->
+  <circle cx="64" cy="64" r="10" fill="none" stroke="#34D399" stroke-width="1.8" stroke-opacity="0.9" />
+
+  <!-- Liquid Level Bubble (slightly off-center or center with highlight) -->
+  <circle cx="64" cy="64" r="16" fill="url(#bubbleGlow)" filter="url(#neonGlow)" opacity="0.95" />
+  <circle cx="59" cy="59" r="4.5" fill="#FFFFFF" opacity="0.75" />
+</svg>
