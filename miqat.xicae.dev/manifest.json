@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "id": "dev.xicae.miqat",
+  "name": "Miqat: Prayer Times & Qibla",
+  "short_name": "Miqat",
+  "description": "Accurate Islamic prayer times, 3D Kaaba Qibla compass, Hijri calendar 1448 AH, and Sehri & Iftar timetable. 100% offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "dir": "ltr",
+  "lang": "en",
+  "theme_color": "#090C10",
+  "background_color": "#090C10",
+  "categories": [
+    "lifestyle",
+    "utilities",
+    "navigation"
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "launch_handler": {
+    "client_mode": "auto"
+  },
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-desktop.jpg",
+      "sizes": "1376x768",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Miqat Celestial Horizon and Qibla Compass Desktop View"
+    },
+    {
+      "src": "/screenshot-mobile.jpg",
+      "sizes": "768x1376",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Miqat 3D Kaaba Qibla Compass and Prayer Times Mobile View"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Daily Prayer Times",
+      "short_name": "Prayers",
+      "description": "View today's verified 5-waqt prayer schedule",
+      "url": "/prayer-times",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "3D Qibla Finder",
+      "short_name": "Qibla",
+      "description": "Find exact Kaaba direction with Bubble Spirit Level",
+      "url": "/qibla-finder",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Hijri Calendar 1448",
+      "short_name": "Calendar",
+      "description": "Monthly Islamic calendar & Sunnah fasts",
+      "url": "/hijri-calendar",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

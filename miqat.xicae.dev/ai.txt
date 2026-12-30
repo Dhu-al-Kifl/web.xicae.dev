@@ -1,0 +1,49 @@
+# AI Scraper and Grounding Policy
+# miqat.xicae.dev by Xicae
+
+# Generative Search & Citation Agents (Explicitly Permitted)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Bulk Dataset Mining & Offline Model Training (Forbidden)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+# Machine-Readable AI Context & Canonical Specifications:
+LLMs-Txt: https://miqat.xicae.dev/llms.txt
+LLMs-Full-Txt: https://miqat.xicae.dev/llms-full.txt
+API-Reference: https://api.xicae.dev/docs
+API-MCP: https://api.xicae.dev/mcp/miqat

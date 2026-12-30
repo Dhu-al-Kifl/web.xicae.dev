@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://miqat.xicae.dev/sitemap-core.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://miqat.xicae.dev/sitemap-country.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://miqat.xicae.dev/sitemaps/prayer-times-1.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://miqat.xicae.dev/sitemaps/prayer-times-2.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://miqat.xicae.dev/sitemaps/prayer-times-3.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://miqat.xicae.dev/sitemaps/qibla.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://miqat.xicae.dev/sitemaps/sehri-iftar.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+</sitemapindex>

@@ -1,0 +1,25 @@
+/contact https://xicae.dev 301
+
+# Qibla Finder Canonical Consolidation
+/qibla-finder /qibla 301
+/qibla-finder/* /qibla 301
+
+# Master Regional Hub Consolidation 301 Redirects
+/fajr-time/* /prayer-times/:splat 301
+/dhuhr-time/* /prayer-times/:splat 301
+/asr-time/* /prayer-times/:splat 301
+/maghrib-time/* /prayer-times/:splat 301
+/isha-time/* /prayer-times/:splat 301
+/jummah-time/* /prayer-times/:splat 301
+/tahajjud-time/* /prayer-times/:splat 301
+
+# Legacy City Slug Alias 301 Redirects
+/prayer-times/cologne /prayer-times/koln 301
+/prayer-times/frankfurt /prayer-times/frankfurt-am-main 301
+/prayer-times/bangalore /prayer-times/bengaluru 301
+/prayer-times/grozny /prayer-times/groznyy 301
+/prayer-times/penang /prayer-times/george-town 301
+/prayer-times/zurich /prayer-times/z-rich 301
+
+# Widget iframe compatibility
+/widget/prayer-times/* /widget/prayer-times?city=:splat 302

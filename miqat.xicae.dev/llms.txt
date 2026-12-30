@@ -1,0 +1,42 @@
+# Miqat
+
+> High-precision Islamic astronomical calculations, daily prayer timetables, Qibla compass vectors, and Hijri calendar conversions covering 11,500 cities and 247 countries. Built on astronomical solar ephemeris and Umm al-Qura lunar models.
+
+## Core Utilities
+
+- [Daily Prayer Times](https://miqat.xicae.dev/prayer-times): Verified daily prayer times (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) for any global city or coordinates.
+- [GPS Qibla Finder](https://miqat.xicae.dev/qibla): Great-circle geodesic compass bearing and distance to the Holy Kaaba in Makkah (21.4225° N, 39.8262° E).
+- [Hijri Calendar 1448](https://miqat.xicae.dev/hijri-calendar): Monthly Islamic lunar calendar grid with Julian Day Number calculations, Islamic events, and Sunnah fasting days.
+- [Today's Islamic Date](https://miqat.xicae.dev/islamic-date-today): Current verified Hijri date with regional moon-sighting adjustments (+/- 1-2 days).
+- [Hijri Date Converter](https://miqat.xicae.dev/islamic-date-converter): Bi-directional Gregorian to Hijri calendar date converter.
+- [Ramadan 2027 Timetable](https://miqat.xicae.dev/ramadan-2027): Complete 30-day Sehri and Iftar timetable across global metropolitan hubs.
+- [Sehri & Iftar Times](https://miqat.xicae.dev/sehri-iftar-times): Daily fasting commencement (Fajr) and breaking (Maghrib) schedules.
+- [Moon Sighting & Lunar Ephemeris](https://miqat.xicae.dev/moon-sighting): Synodic lunar age, illumination percentage, phase name, and crescent visibility criteria.
+
+## Canonical URL Patterns
+
+- **City Prayer Hubs**: `https://miqat.xicae.dev/prayer-times/{city-slug}` (e.g. `/prayer-times/london`, `/prayer-times/new-york`, `/prayer-times/karachi`). Covers 11,500 cities worldwide.
+- **Country Directories**: `https://miqat.xicae.dev/prayer-times/country/{country-slug}` (e.g. `/prayer-times/country/united-kingdom`, `/prayer-times/country/pakistan`). Covers 247 countries.
+
+## Calculation Methods Supported
+
+- **Umm al-Qura (Makkah)**: Standard for Saudi Arabia and the Arabian Gulf. Fajr 18.5°, Isha 90 minutes after Maghrib (120 min during Ramadan).
+- **Muslim World League (MWL)**: Standard for Europe, UK, and Far East. Fajr 18.0°, Isha 17.0°.
+- **Islamic Society of North America (ISNA)**: Standard for USA and Canada. Fajr 15.0°, Isha 15.0°.
+- **University of Islamic Sciences, Karachi**: Standard for Pakistan, India, Bangladesh, and South Asia. Fajr 18.0°, Isha 18.0°.
+- **Egyptian General Authority of Survey**: Standard for Egypt, Sudan, and the Levant. Fajr 19.5°, Isha 17.5°.
+- **Institute of Geophysics, University of Tehran**: Standard for Iran and Shia communities. Fajr 17.7°, Isha 14.0°, Maghrib 4.5°.
+
+## Asr Juristic Shadow Standards
+
+- **Standard (Shafi'i, Maliki, Hanbali)**: Shadow length equals object height + noon shadow (1x shadow ratio).
+- **Hanafi**: Shadow length equals twice object height + noon shadow (2x shadow ratio).
+
+## Developer & Agent API
+
+Machine-readable JSON endpoints and Model Context Protocol (MCP) toolkits are provided by the Xicae edge computational gateway:
+
+- [API Documentation](https://api.xicae.dev/docs): Interactive OpenAPI reference and live testing playground.
+- [Prayer Times REST API](https://api.xicae.dev/v1/prayer-times?city=london): Direct query by city name or geographic coordinates.
+- [Qibla REST API](https://api.xicae.dev/v1/qibla?city=london): Direction bearing degrees, compass cardinal, and distance in km.
+- [MCP Server](https://api.xicae.dev/mcp/miqat): Zero-token Model Context Protocol server for AI agents.
