@@ -1,0 +1,21 @@
+#project-switcher {background:#0b0b0d;color:#eee;margin:auto;border-radius:25px;padding:0;width:min(94vw,460px);border:1px solid #ffffff21;box-shadow:0 15px 60px #000b}
+#project-switcher::backdrop {background:#000a}
+#project-switcher .manager {height:min(64dvh,560px);padding:12px}
+.manager {display:flex;flex-direction:column;gap:9px;height:100%;font:13px system-ui;color:#e9e9ee;--tone:var(--ink,#d1dbff);padding-top:5px}
+.mgr-head,.mgr-controls {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.manager button {font:inherit;color:#ddd;cursor:pointer;border-radius:99px;background:#ffffff0c;height:36px;padding:0 12px}
+.manager button:active,.manager button.selected {background:#c9d7ff20;color:var(--tone)}
+.mgr-head .mgr-name {min-width:0;flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left;background:none;font-weight:600}
+.mgr-close {margin-left:auto}
+.mgr-controls input,.mgr-controls .mgr-up {width:100%;height:38px;color:#ddd;font-size:13px;background:#ffffff09;padding:0 14px;border-radius:24px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mgr-list {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+.mgr-list .mgr-row {width:100%;display:flex;align-items:center;gap:10px;min-height:42px;height:auto;padding:7px 12px;margin-bottom:3px;text-align:left}
+.mgr-row strong {font:12px ui-monospace,monospace;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mgr-row small,.mgr-list p {color:#aaaab5;font-size:11px}
+.mgr-row:before {content:'';width:15px;height:17px;border:1px solid #9797a4;border-radius:4px}
+.mgr-row.folder:before {width:18px;height:13px;background:var(--tone);clip-path:polygon(0 0,40% 0,55% 20%,100% 20%,100% 100%,0 100%);border:0;border-radius:3px}
+.mgr-row.result:before {border-radius:50%;width:8px;height:8px;background:var(--tone);border:0}
+.mgr-list pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#ffffff08;border-radius:14px;padding:12px;margin:10px 0;user-select:text;font:12px/1.6 monospace}
+.mgr-list>strong {overflow-wrap:anywhere}
+@media(max-width:410px){#desktop-workbench .is-open .nb-summary .nb-place{display:none!important}.manager button {padding-inline:10px}}
+@media(max-width:360px){#desktop-workbench .cell-header button.nb-browse{min-width:26px}.mgr-controls button{font-size:12px}}

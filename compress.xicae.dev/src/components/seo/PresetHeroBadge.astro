@@ -1,0 +1,47 @@
+---
+// PresetHeroBadge.astro - Semantic Quick Answer & Live Target Specs
+interface Props {
+  category: string;
+  mediaType: string;
+  sizeLabel?: string;
+  platformName?: string;
+  taskLabel?: string;
+  inputFormat: string;
+  outputFormat: string;
+}
+
+const { category, mediaType, sizeLabel, platformName, taskLabel, inputFormat, outputFormat } = Astro.props;
+---
+
+<div class="space-y-4 text-center max-w-3xl mx-auto">
+  <!-- Processing Engine Badge -->
+  <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono bg-rose-500/10 border border-rose-500/25 text-[#fecdd3] shadow-sm">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span class="font-bold text-white uppercase">{mediaType}</span>
+    <span class="text-rose-400/60">•</span>
+    <span>High Performance Media Engine</span>
+    <span class="text-rose-400/60">•</span>
+    <span class="text-emerald-300">Fast Processing Pipeline</span>
+  </div>
+
+  <!-- Direct Technical Specification Pills -->
+  <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-mono">
+    <span class="px-3 py-1 rounded-lg bg-[#1b0710] border border-rose-500/20 text-[#fecdd3]">
+      Input: <strong class="text-white uppercase">{inputFormat}</strong>
+    </span>
+    <span class="text-rose-500/40">→</span>
+    <span class="px-3 py-1 rounded-lg bg-[#1b0710] border border-rose-500/20 text-[#fecdd3]">
+      Output: <strong class="text-white uppercase">{outputFormat}</strong>
+    </span>
+    {sizeLabel && (
+      <span class="px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">
+        Target: {sizeLabel}
+      </span>
+    )}
+    {platformName && (
+      <span class="px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-200">
+        Preset: {platformName}
+      </span>
+    )}
+  </div>
+</div>

@@ -1,0 +1,248 @@
+---
+// GifOptimizerControls.astro - Two-Pass Palette GIF Optimization & Reverse MP4 Converter
+---
+
+<div
+  id="gif-optimizer-panel"
+  class="w-full rounded-2xl sm:rounded-3xl bg-[#09090b]/90 border border-white/5 p-4 sm:p-5 backdrop-blur-md shadow-lg transition-all duration-300 flex flex-col gap-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+>
+  <!-- Header Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 flex items-center justify-center text-[#10B981] font-mono font-bold text-xs">
+        GIF
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-xs sm:text-sm font-bold tracking-wider text-white font-mono uppercase">
+            GIF PALETTE & MOTION ENGINE
+          </h3>
+          <span
+            id="gif-active-pill"
+            class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#10B981]/20 text-[#ffffff] border border-[#10B981]/30"
+          >
+            TWO-PASS READY
+          </span>
+        </div>
+        <p class="text-[11px] text-[#a1a1aa] mt-0.5">
+          Two-pass 256-color palettegen with Bayer dithering for banding-free compact GIFs.
+        </p>
+      </div>
+    </div>
+
+    <!-- Quick Action: Convert GIF to MP4 -->
+    <button
+      type="button"
+      id="convert-gif-to-mp4-btn"
+      class="px-3.5 py-1.5 rounded-xl bg-[#10B981]/20 hover:bg-[#10B981]/30 text-[#ffffff] hover:text-white border border-[#10B981]/40 text-xs font-mono font-bold transition-all cursor-pointer active:scale-95 shadow-[0_0_15px_rgba(16,185,129,0.2)] flex items-center gap-1.5"
+      title="Convert bloated 20MB GIFs into modern 1.5MB H.264 MP4 videos"
+    >
+      <span>⚡</span>
+      <span>Convert GIF to MP4 (Save 90% size)</span>
+    </button>
+  </div>
+
+  <!-- Interactive Parameter Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <!-- Frame Rate (FPS) Selector -->
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs font-mono">
+        <label class="text-[#d4c4b8] font-medium">Frame Rate (FPS)</label>
+        <span id="gif-fps-label" class="text-[#10B981] font-bold">15 FPS</span>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5" role="group">
+        {[
+          { fps: 10, label: '10 FPS (Compact)' },
+          { fps: 15, label: '15 FPS (Smooth)' },
+          { fps: 24, label: '24 FPS (Crisp)' }
+        ].map((item) => (
+          <button
+            type="button"
+            data-fps={item.fps}
+            class={`gif-fps-btn py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-mono font-medium text-center transition-all cursor-pointer border ${item.fps === 15 ? 'bg-[#10B981]/20 border-[#10B981] text-[#ffffff]' : 'bg-white/[0.03] border-white/10 text-[#a1a1aa] hover:text-white hover:bg-white/[0.07]'}`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Dithering Algorithm Selector -->
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs font-mono">
+        <label class="text-[#d4c4b8] font-medium">Dithering Mode</label>
+        <span id="gif-dither-label" class="text-[#10B981] font-bold">Bayer (Scale 5)</span>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5" role="group">
+        {[
+          { mode: 'bayer', label: 'Bayer (Smallest)' },
+          { mode: 'floyd_steinberg', label: 'Floyd-Steinberg' },
+          { mode: 'none', label: 'None (Solid)' }
+        ].map((item) => (
+          <button
+            type="button"
+            data-dither={item.mode}
+            class={`gif-dither-btn py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-mono font-medium text-center transition-all cursor-pointer border ${item.mode === 'bayer' ? 'bg-[#10B981]/20 border-[#10B981] text-[#ffffff]' : 'bg-white/[0.03] border-white/10 text-[#a1a1aa] hover:text-white hover:bg-white/[0.07]'}`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Max Width Dimension Selector -->
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs font-mono">
+        <label class="text-[#d4c4b8] font-medium">Max Output Width</label>
+        <span id="gif-width-label" class="text-[#10B981] font-bold">480px</span>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5" role="group">
+        {[
+          { width: 320, label: '320px (Mobile)' },
+          { width: 480, label: '480px (Standard)' },
+          { width: 640, label: '640px (HD)' }
+        ].map((item) => (
+          <button
+            type="button"
+            data-width={item.width}
+            class={`gif-width-btn py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-mono font-medium text-center transition-all cursor-pointer border ${item.width === 480 ? 'bg-[#10B981]/20 border-[#10B981] text-[#ffffff]' : 'bg-white/[0.03] border-white/10 text-[#a1a1aa] hover:text-white hover:bg-white/[0.07]'}`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Telemetry Footnote -->
+  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/5 text-[11px] font-mono text-[#a1a1aa]">
+    <div class="flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+      <span>Pass 1: palettegen=stats_mode=diff • Pass 2: paletteuse=dither=bayer</span>
+    </div>
+    <span class="text-[#a1a1aa]">Est. Size Reduction: ~65% vs unoptimized GIF</span>
+  </div>
+</div>
+
+<script>
+  import { SoundSynthesizer } from '../utils/audio-synthesizer';
+
+  const fpsBtns = document.querySelectorAll<HTMLButtonElement>('.gif-fps-btn');
+  const ditherBtns = document.querySelectorAll<HTMLButtonElement>('.gif-dither-btn');
+  const widthBtns = document.querySelectorAll<HTMLButtonElement>('.gif-width-btn');
+  const convertMp4Btn = document.getElementById('convert-gif-to-mp4-btn');
+  const fpsLabel = document.getElementById('gif-fps-label');
+  const ditherLabel = document.getElementById('gif-dither-label');
+  const widthLabel = document.getElementById('gif-width-label');
+
+  let currentFps = 15;
+  let currentDither = 'bayer';
+  let currentWidth = 480;
+
+  function emitGifOptions() {
+    window.dispatchEvent(new CustomEvent('compress:gif-options-changed', {
+      detail: {
+        fps: currentFps,
+        dither: currentDither,
+        width: currentWidth
+      },
+      bubbles: true
+    }));
+  }
+
+  // FPS Selector
+  fpsBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = parseInt(btn.getAttribute('data-fps') || '15', 10);
+      currentFps = val;
+      SoundSynthesizer.playPop();
+      SoundSynthesizer.triggerHaptic('light');
+
+      fpsBtns.forEach((b) => {
+        b.classList.remove('bg-[#10B981]/20', 'border-[#10B981]', 'text-[#ffffff]');
+        b.classList.add('bg-white/[0.03]', 'border-white/10', 'text-[#a1a1aa]');
+      });
+      btn.classList.remove('bg-white/[0.03]', 'border-white/10', 'text-[#a1a1aa]');
+      btn.classList.add('bg-[#10B981]/20', 'border-[#10B981]', 'text-[#ffffff]');
+
+      if (fpsLabel) fpsLabel.textContent = `${val} FPS`;
+      emitGifOptions();
+    });
+  });
+
+  // Dither Selector
+  ditherBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-dither') || 'bayer';
+      currentDither = mode;
+      SoundSynthesizer.playPop();
+      SoundSynthesizer.triggerHaptic('light');
+
+      ditherBtns.forEach((b) => {
+        b.classList.remove('bg-[#10B981]/20', 'border-[#10B981]', 'text-[#ffffff]');
+        b.classList.add('bg-white/[0.03]', 'border-white/10', 'text-[#a1a1aa]');
+      });
+      btn.classList.remove('bg-white/[0.03]', 'border-white/10', 'text-[#a1a1aa]');
+      btn.classList.add('bg-[#10B981]/20', 'border-[#10B981]', 'text-[#ffffff]');
+
+      if (ditherLabel) {
+        ditherLabel.textContent = mode === 'bayer' ? 'Bayer (Scale 5)' : (mode === 'floyd_steinberg' ? 'Floyd-Steinberg' : 'None');
+      }
+      emitGifOptions();
+    });
+  });
+
+  // Width Selector
+  widthBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const widthVal = parseInt(btn.getAttribute('data-width') || '480', 10);
+      currentWidth = widthVal;
+      SoundSynthesizer.playPop();
+      SoundSynthesizer.triggerHaptic('light');
+
+      widthBtns.forEach((b) => {
+        b.classList.remove('bg-[#10B981]/20', 'border-[#10B981]', 'text-[#ffffff]');
+        b.classList.add('bg-white/[0.03]', 'border-white/10', 'text-[#a1a1aa]');
+      });
+      btn.classList.remove('bg-white/[0.03]', 'border-white/10', 'text-[#a1a1aa]');
+      btn.classList.add('bg-[#10B981]/20', 'border-[#10B981]', 'text-[#ffffff]');
+
+      if (widthLabel) widthLabel.textContent = `${widthVal}px`;
+      emitGifOptions();
+    });
+  });
+
+  // One-click action: Convert GIF to MP4
+  convertMp4Btn?.addEventListener('click', () => {
+    SoundSynthesizer.playSuccess();
+    SoundSynthesizer.triggerHaptic('success');
+
+    // Switch format to mp4 in UI
+    const mp4Btn = document.querySelector<HTMLButtonElement>('.format-choice-btn[data-format="mp4"]');
+    if (mp4Btn) {
+      mp4Btn.click();
+    } else {
+      window.dispatchEvent(new CustomEvent('compress:preset-selected', {
+        detail: { format: 'mp4', crf: 23 },
+        bubbles: true
+      }));
+    }
+
+    window.dispatchEvent(new CustomEvent('compress:toast', {
+      detail: {
+        message: 'Switched to MP4 High-Efficiency Mode (~90% smaller than GIF, universal playback)',
+        type: 'success'
+      },
+      bubbles: true
+    }));
+  });
+
+  // Emphasize when a .gif is loaded
+  window.addEventListener('compress:file-loaded', ((e: CustomEvent) => {
+    const ext = e.detail?.ext?.toLowerCase();
+    if (ext === 'gif' && convertMp4Btn) {
+      convertMp4Btn.classList.add('animate-pulse');
+      setTimeout(() => convertMp4Btn.classList.remove('animate-pulse'), 3000);
+    }
+  }) as EventListener);
+</script>

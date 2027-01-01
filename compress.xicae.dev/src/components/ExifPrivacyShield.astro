@@ -1,0 +1,110 @@
+---
+// ExifPrivacyShield.astro - Metadata Stripper
+---
+
+<div class="w-full rounded-2xl bg-[#09090b]/90 border border-white/5 p-4 sm:p-5 backdrop-blur-md shadow-lg transition-all duration-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- Left: Title & Explainer -->
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-[#48bb78]/10 border border-[#48bb78]/30 flex items-center justify-center text-[#48bb78] shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="exif-shield-toggle" class="text-xs sm:text-sm font-bold tracking-tight text-white font-mono cursor-pointer select-none">
+            🛡️ Strip EXIF & Geolocation Metadata
+          </label>
+          <span
+            id="shield-status-badge"
+            class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#48bb78]/20 text-[#9ae6b4] border border-[#48bb78]/30"
+          >
+            ACTIVE
+          </span>
+        </div>
+        <p class="text-xs text-[#a1a1aa]">
+          Removes GPS coordinates, device serial numbers, camera model, and timestamps from JPEG/PNG headers before compression.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Mechanical Switch Toggle -->
+    <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+      <label class="relative inline-flex items-center cursor-pointer select-none">
+        <input
+          type="checkbox"
+          id="exif-shield-toggle"
+          class="sr-only peer"
+          checked
+        />
+        <div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#a1a1aa] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#48bb78] shadow-inner border border-white/15"></div>
+      </label>
+    </div>
+  </div>
+
+  <!-- Reassuring Badge & Parameter Strips -->
+  <div class="mt-3 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+    <!-- Reassuring Badge -->
+    <div class="flex items-center gap-2 text-[#48bb78]/90 font-medium">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#48bb78] animate-pulse"></span>
+      <span>EXIF geolocation and hardware signatures sanitized</span>
+    </div>
+
+    <!-- Active Filter Tags -->
+    <div id="shield-tags-row" class="flex flex-wrap items-center gap-1.5">
+      <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-[#d4c4b8] text-[10px]">
+        ✕ GPS Coordinates
+      </span>
+      <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-[#d4c4b8] text-[10px]">
+        ✕ Device Serials
+      </span>
+      <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-[#d4c4b8] text-[10px]">
+        ✕ Camera Metadata
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { SoundSynthesizer } from '../utils/audio-synthesizer';
+
+  const toggle = document.getElementById('exif-shield-toggle') as HTMLInputElement;
+  const statusBadge = document.getElementById('shield-status-badge');
+  const tagsRow = document.getElementById('shield-tags-row');
+
+  let isShieldActive = true;
+
+  function updateShieldState(active: boolean) {
+    isShieldActive = active;
+
+    if (statusBadge) {
+      statusBadge.textContent = active ? 'ACTIVE' : 'DISABLED';
+      statusBadge.className = active
+        ? 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#48bb78]/20 text-[#9ae6b4] border border-[#48bb78]/30'
+        : 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-white/[0.06] text-[#a1a1aa] border border-white/10';
+    }
+
+    if (tagsRow) {
+      tagsRow.style.opacity = active ? '1' : '0.4';
+    }
+
+    window.dispatchEvent(new CustomEvent('compress:exif-shield-toggled', {
+      detail: { enabled: active },
+      bubbles: true
+    }));
+  }
+
+  toggle?.addEventListener('change', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    updateShieldState(toggle.checked);
+  });
+
+  // Export initial state on mount
+  window.dispatchEvent(new CustomEvent('compress:exif-shield-toggled', {
+    detail: { enabled: true },
+    bubbles: true
+  }));
+</script>

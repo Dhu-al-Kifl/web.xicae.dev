@@ -1,0 +1,104 @@
+---
+// CustomizePanel.astro — Live Editor & UI Customization (< 150 lines)
+---
+<div id="panel-customize" class="bottom-panel-content hidden w-full h-full flex flex-col overflow-y-auto overscroll-contain p-3 text-zinc-200 no-scrollbar space-y-2.5 select-none bg-[#07090e] touch-pan-y">
+
+  <!-- 1. Typography / Font Size -->
+  <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="text-xs font-semibold text-white">Editor Font Size</div>
+        <div class="text-[10px] text-zinc-400">Syncs notebook & code editor typography</div>
+      </div>
+      <div class="flex items-center gap-1 rounded-full bg-white/[0.05] border border-white/10 p-0.5">
+        <button type="button" id="customize-font-dec" class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all cursor-pointer">A-</button>
+        <span id="customize-font-val" class="px-1.5 font-mono text-[11px] font-bold text-emerald-400">13px</span>
+        <button type="button" id="customize-font-inc" class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all cursor-pointer">A+</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-4 gap-1.5">
+      <button type="button" data-font="12" class="customize-font-preset py-1 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10.5px] font-mono text-zinc-300 cursor-pointer active:scale-95 transition-all">12px</button>
+      <button type="button" data-font="13" class="customize-font-preset py-1 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10.5px] font-mono text-zinc-300 cursor-pointer active:scale-95 transition-all">13px</button>
+      <button type="button" data-font="15" class="customize-font-preset py-1 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10.5px] font-mono text-zinc-300 cursor-pointer active:scale-95 transition-all">15px</button>
+      <button type="button" data-font="18" class="customize-font-preset py-1 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10.5px] font-mono text-zinc-300 cursor-pointer active:scale-95 transition-all">18px</button>
+    </div>
+  </div>
+
+  <!-- 2. Syntax Palette -->
+  <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+    <div class="flex items-center justify-between">
+      <div class="text-xs font-semibold text-white">Syntax Theme</div>
+      <span id="customize-syntax-label" class="text-[10px] font-mono text-zinc-400">aura-dark</span>
+    </div>
+    <div class="grid grid-cols-3 gap-1.5" id="customize-syntax-grid">
+      <button type="button" data-syntax="aura-dark" class="customize-syntax-btn px-2 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10px] font-mono text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#58a6ff] shrink-0"></span><span class="truncate">Aura</span>
+      </button>
+      <button type="button" data-syntax="tokyo-night" class="customize-syntax-btn px-2 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10px] font-mono text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#7aa2f7] shrink-0"></span><span class="truncate">Tokyo</span>
+      </button>
+      <button type="button" data-syntax="one-dark" class="customize-syntax-btn px-2 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10px] font-mono text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#61afef] shrink-0"></span><span class="truncate">One Dark</span>
+      </button>
+      <button type="button" data-syntax="dracula" class="customize-syntax-btn px-2 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10px] font-mono text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#bd93f9] shrink-0"></span><span class="truncate">Dracula</span>
+      </button>
+      <button type="button" data-syntax="monokai" class="customize-syntax-btn px-2 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10px] font-mono text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#a6e22e] shrink-0"></span><span class="truncate">Monokai</span>
+      </button>
+      <button type="button" data-syntax="paper-light" class="customize-syntax-btn px-2 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-[10px] font-mono text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#e2e8f0] shrink-0"></span><span class="truncate">Paper</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. UI Accent Highlight -->
+  <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-2">
+    <div>
+      <div class="text-xs font-semibold text-white">UI Accent</div>
+      <div class="text-[10px] text-zinc-400">Active focus & ring glow</div>
+    </div>
+    <div class="flex items-center gap-1.5" id="customize-accent-grid">
+      <button type="button" data-accent="default" title="Moon Default" class="customize-accent-btn w-5 h-5 rounded-full bg-[#818cf8] border-2 border-white/40 cursor-pointer active:scale-90 transition-transform"></button>
+      <button type="button" data-accent="emerald" title="Emerald" class="customize-accent-btn w-5 h-5 rounded-full bg-[#10b981] border-2 border-transparent cursor-pointer active:scale-90 transition-transform"></button>
+      <button type="button" data-accent="amber" title="Amber Gold" class="customize-accent-btn w-5 h-5 rounded-full bg-[#f59e0b] border-2 border-transparent cursor-pointer active:scale-90 transition-transform"></button>
+      <button type="button" data-accent="cyan" title="Cyan" class="customize-accent-btn w-5 h-5 rounded-full bg-[#22d3ee] border-2 border-transparent cursor-pointer active:scale-90 transition-transform"></button>
+      <button type="button" data-accent="rose" title="Rose" class="customize-accent-btn w-5 h-5 rounded-full bg-[#fb7185] border-2 border-transparent cursor-pointer active:scale-90 transition-transform"></button>
+    </div>
+  </div>
+
+  <!-- 4. Editor Behavior Toggles -->
+  <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+    <div class="text-xs font-semibold text-white">Behavior & Interface</div>
+
+    <label class="flex items-center justify-between cursor-pointer">
+      <span class="text-[11px] text-zinc-300">Word Wrap</span>
+      <input type="checkbox" id="customize-toggle-wrap" class="accent-emerald-500 w-4 h-4 cursor-pointer" checked />
+    </label>
+
+    <label class="flex items-center justify-between cursor-pointer">
+      <span class="text-[11px] text-zinc-300">Line Numbers</span>
+      <input type="checkbox" id="customize-toggle-linenumbers" class="accent-emerald-500 w-4 h-4 cursor-pointer" checked />
+    </label>
+
+    <label class="flex items-center justify-between cursor-pointer">
+      <span class="text-[11px] text-zinc-300">Code Folding Gutter</span>
+      <input type="checkbox" id="customize-toggle-fold" class="accent-emerald-500 w-4 h-4 cursor-pointer" checked />
+    </label>
+
+    <label class="flex items-center justify-between cursor-pointer">
+      <span class="text-[11px] text-zinc-300">Active Line Highlight</span>
+      <input type="checkbox" id="customize-toggle-activeline" class="accent-emerald-500 w-4 h-4 cursor-pointer" checked />
+    </label>
+
+    <label class="flex items-center justify-between cursor-pointer">
+      <span class="text-[11px] text-zinc-300">Auto-Close Brackets</span>
+      <input type="checkbox" id="customize-toggle-brackets" class="accent-emerald-500 w-4 h-4 cursor-pointer" checked />
+    </label>
+
+    <label class="flex items-center justify-between cursor-pointer">
+      <span class="text-[11px] text-zinc-300">Smooth Spring Animations</span>
+      <input type="checkbox" id="customize-toggle-motion" class="accent-emerald-500 w-4 h-4 cursor-pointer" checked />
+    </label>
+  </div>
+</div>

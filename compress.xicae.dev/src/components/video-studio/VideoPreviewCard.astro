@@ -1,0 +1,118 @@
+---
+// VideoPreviewCard.astro - Live video preview player and telemetry inspector
+---
+
+<div
+  id="video-preview-card"
+  class="hidden w-full rounded-[32px] bg-[#09090b]/90 border border-rose-500/20 p-5 sm:p-6 flex flex-col gap-4 backdrop-blur-2xl shadow-[0_20px_50px_rgba(8,2,5,0.7)] transition-all duration-300"
+>
+  <!-- Card Header -->
+  <div class="flex items-center justify-between gap-2 pb-3 border-b border-rose-500/15 flex-wrap">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#f43f5e] shadow-[0_0_8px_#f43f5e] shrink-0"></span>
+      <h3 id="video-file-name" class="text-xs sm:text-sm font-bold font-mono text-white truncate max-w-[130px] xs:max-w-[200px] sm:max-w-md">
+        video.mp4
+      </h3>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button
+        type="button"
+        id="video-extract-audio-btn"
+        class="flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-[#a7f3d0] border border-emerald-500/30 text-xs font-mono font-medium transition-all cursor-pointer"
+        title="Extract audio track directly to MP3"
+      >
+        <span>🎵</span>
+        <span class="hidden xs:inline">Extract</span> Audio
+      </button>
+
+      <button
+        type="button"
+        id="video-open-trimmer-btn"
+        class="flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-[#ffe4e6] border border-rose-500/30 text-xs font-mono font-medium transition-all cursor-pointer"
+      >
+        <span>✂</span>
+        <span>Trim</span>
+      </button>
+
+      <button
+        type="button"
+        id="video-change-file-btn"
+        class="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-rose-200/70 hover:text-white border border-rose-500/15 text-xs font-mono transition-all cursor-pointer"
+        title="Choose a different video file"
+      >
+        Change
+      </button>
+    </div>
+  </div>
+
+  <!-- Live HTML5 Video Player -->
+  <div class="relative w-full rounded-2xl bg-[#090205] border border-rose-500/15 overflow-hidden flex items-center justify-center min-h-[160px] sm:min-h-[180px] max-h-[260px] sm:max-h-[340px]">
+    <video
+      id="video-player-element"
+      playsinline
+      controls
+      class="w-full max-h-[260px] sm:max-h-[340px] object-contain bg-black"
+    ></video>
+  </div>
+
+  <!-- Telemetry Badge Strip with Material 3 Capsules -->
+  <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-mono">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <!-- Original Size Badge -->
+      <span id="badge-original-size" class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-[#ffe4e6] font-bold text-[11px] sm:text-xs">
+        0.0 MB
+      </span>
+
+      <!-- Duration Badge -->
+      <span id="badge-duration" class="px-3 py-1 rounded-full bg-white/[0.03] border border-rose-500/15 text-rose-200 text-[11px] sm:text-xs">
+        00:00
+      </span>
+
+      <!-- Resolution Badge -->
+      <span id="badge-resolution" class="px-3 py-1 rounded-full bg-white/[0.03] border border-rose-500/15 text-rose-200 text-[11px] sm:text-xs">
+        1920×1080 (1080p)
+      </span>
+
+      <!-- Aspect Ratio Badge -->
+      <span id="badge-aspect" class="px-3 py-1 rounded-full bg-white/[0.03] border border-rose-500/15 text-rose-200/60 text-[11px] sm:text-xs">
+        16:9
+      </span>
+    </div>
+
+    <!-- Active Trim Indicator -->
+    <div id="badge-trim-status" class="hidden px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-medium flex items-center gap-1.5">
+      <span>✂</span>
+      <span id="badge-trim-text">Trimmed: 00:00 - 00:00</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { SoundSynthesizer } from '../../utils/audio-synthesizer';
+
+  const trimmerBtn = document.getElementById('video-open-trimmer-btn');
+  const changeBtn = document.getElementById('video-change-file-btn');
+  const extractAudioBtn = document.getElementById('video-extract-audio-btn');
+
+  extractAudioBtn?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    window.dispatchEvent(new CustomEvent('video-studio:start-compression', {
+      detail: { format: 'mp3' },
+      bubbles: true
+    }));
+  });
+
+  trimmerBtn?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    window.dispatchEvent(new CustomEvent('compress:open-trimmer', { bubbles: true }));
+  });
+
+  changeBtn?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    window.dispatchEvent(new CustomEvent('video-studio:request-reset', { bubbles: true }));
+  });
+</script>

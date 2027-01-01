@@ -1,0 +1,204 @@
+---
+import Sidebar from './Sidebar.astro';
+import CommandPalette from './CommandPalette.astro';
+---
+
+<div class="relative w-full min-h-[calc(100vh-3.5rem)] flex stylus-canvas-shell transition-colors">
+  <!-- Sidebar -->
+  <Sidebar />
+
+  <!-- Main Document Workspace -->
+  <main id="editorMainContainer" class="stylus-app-main transition-all">
+    <!-- Floating Mobile Page Switcher Pills (Zero Border Line) -->
+    <div id="mobilePageTabsStrip" class="md:hidden w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-1 text-xs font-mono"></div>
+
+    <!-- Inner Centered Document Page -->
+    <article id="documentArticle" class="w-full max-w-3xl transition-all flex flex-col min-h-[75vh]">
+      <!-- Cover Banner (Hidden when null) -->
+      <div id="pageCoverBanner" class="hidden relative h-20 sm:h-28 w-full rounded-xl overflow-hidden mb-3 group transition-all shrink-0 border" style="border-color: var(--stylus-border);">
+        <button
+          id="changeCoverBtn"
+          type="button"
+          aria-label="Change cover image"
+          class="opacity-0 group-hover:opacity-100 absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-black/80 hover:bg-black text-white text-xs font-medium transition-opacity"
+        >
+          Change Cover
+        </button>
+      </div>
+
+      <!-- Page Header: Cover trigger, Icon & Title -->
+      <div class="mb-4 group relative" style="border: none;">
+        <div class="flex items-center gap-3 mb-2">
+          <button
+            id="pageIconBtn"
+            type="button"
+            class="stylus-page-icon-slot select-none"
+            title="Choose page icon"
+            aria-label="Choose page icon"
+          >
+            📝
+          </button>
+
+          <h1
+            id="pageTitleInput"
+            contenteditable="true"
+            class="text-2xl sm:text-4xl font-extrabold tracking-tight outline-none leading-tight flex-1 min-w-0 min-h-[1.2em] empty:before:content-[attr(data-placeholder)] empty:before:text-ink-muted"
+            style="color: var(--stylus-ink);"
+            data-placeholder="Untitled Page"
+          >
+            Getting Started with Stylus
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pl-1">
+          <div id="pageStatsStrip" class="flex items-center gap-2 text-[11px] font-mono text-ink-muted select-none whitespace-nowrap">
+            <span id="pageStatWords">0 words</span>
+            <span>&bull;</span>
+            <span id="pageStatRead">1 min read</span>
+            <span>&bull;</span>
+            <span id="pageStatBlocks">0 blocks</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="appOutlineToggleBtn"
+              type="button"
+              class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-ink-muted hover:text-white transition-colors"
+              title="Toggle Section Outline"
+            >
+              Outline
+            </button>
+            <button
+              id="addCoverBtn"
+              type="button"
+              aria-label="Add cover image"
+              class="text-[11px] font-mono px-2 py-1 rounded-full text-ink-muted hover:bg-white/10 transition-colors"
+            >
+              + Cover
+            </button>
+            <button
+              id="appDeletePageBtn"
+              type="button"
+              aria-label="Move page to trash"
+              class="text-[11px] font-mono px-2 py-1 rounded-full text-ink-muted hover:text-red-400 hover:bg-white/10 transition-colors"
+              title="Move page to Trash"
+            >
+              Trash
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Section Outline Chips -->
+        <div id="appOutlineChips" class="hidden pt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-mono"></div>
+      </div>
+
+      <!-- Compact Starter Templates Row (Visible only when page has 1 blank block) -->
+      <div id="emptyPageTemplatePicker" class="hidden mb-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 text-xs font-mono">
+        <button data-tpl-card="rfc" type="button" class="min-h-[40px] sm:min-h-[32px] px-3 py-1.5 rounded-lg border shrink-0 transition-colors">📐 RFC</button>
+        <button data-tpl-card="taskboard" type="button" class="min-h-[40px] sm:min-h-[32px] px-3 py-1.5 rounded-lg border shrink-0 transition-colors">📋 Taskboard</button>
+        <button data-tpl-card="meeting" type="button" class="min-h-[40px] sm:min-h-[32px] px-3 py-1.5 rounded-lg border shrink-0 transition-colors">👥 Meeting</button>
+        <button data-tpl-card="research" type="button" class="min-h-[40px] sm:min-h-[32px] px-3 py-1.5 rounded-lg border shrink-0 transition-colors">🔬 Research</button>
+      </div>
+
+      <!-- Blocks Container -->
+      <section id="blocksContainer" class="flex-1 space-y-1 pb-12">
+        <!-- Dynamically populated by BlockEngine -->
+      </section>
+
+      <!-- Linked References (Backlinks) Container -->
+      <section id="backlinksContainer" class="hidden w-full transition-all pb-24"></section>
+    </article>
+  </main>
+
+  <!-- Desktop Split Reference Pane (Hidden unless Split mode toggled) -->
+  <aside id="splitReferencePane" class="hidden md:flex flex-col w-80 lg:w-96 shrink-0 border-l p-4 select-none" style="background: #050507; border-color: rgba(235, 227, 213, 0.08);">
+    <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b" style="border-color: rgba(235, 227, 213, 0.08);">
+      <select id="splitPageSelect" class="flex-1 text-xs font-mono rounded-lg px-2 py-1.5 outline-none" style="background: #111114; color: var(--stylus-ink); border: 1px solid rgba(235, 227, 213, 0.12);"></select>
+      <button id="closeSplitPaneBtn" type="button" class="px-2 py-1 rounded-lg text-xs font-mono text-ink-muted hover:text-white">×</button>
+    </div>
+    <div id="splitPaneContent" class="flex-1 overflow-y-auto space-y-2 text-xs leading-relaxed pr-1" style="color: var(--stylus-ink-secondary);"></div>
+  </aside>
+
+  <!-- Floating Pill Format & Block Dock (compact centered island) -->
+  <div id="mobileQuickDock" class="stylus-pill-bar no-scrollbar">
+    <!-- History & Active Block Delete -->
+    <button type="button" id="dockUndoBtn" class="stylus-pill-btn font-mono text-xs opacity-40" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+    <button type="button" id="dockRedoBtn" class="stylus-pill-btn font-mono text-xs opacity-40" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+    <button type="button" id="dockDeleteBlockBtn" class="stylus-pill-btn font-mono text-xs" style="color: #f87171;" title="Delete active block" aria-label="Delete active block">⌫</button>
+
+    <span class="w-px h-4 mx-0.5 shrink-0" style="background: var(--stylus-border-strong);"></span>
+
+    <!-- Inline Text Formatting -->
+    <button type="button" data-inline-fmt="bold" class="stylus-pill-btn font-bold text-xs" title="Bold">B</button>
+    <button type="button" data-inline-fmt="italic" class="stylus-pill-btn italic text-xs" title="Italic">I</button>
+    <button type="button" data-inline-fmt="underline" class="stylus-pill-btn underline text-xs" title="Underline">U</button>
+    <button type="button" data-inline-fmt="strikeThrough" class="stylus-pill-btn line-through text-xs" title="Strikethrough">S</button>
+    <button type="button" data-inline-fmt="highlight" class="stylus-pill-btn font-mono text-[11px]" style="color: var(--stylus-accent);" title="Highlight">HL</button>
+    <button type="button" data-inline-fmt="code" class="stylus-pill-btn font-mono text-[11px]" title="Inline Code">&lt;&gt;</button>
+
+    <span class="w-px h-4 mx-0.5 shrink-0" style="background: var(--stylus-border-strong);"></span>
+
+    <!-- Block Inserts -->
+    <button type="button" data-quick-type="paragraph" class="stylus-pill-btn text-xs font-bold" title="Text" aria-label="Paragraph text">¶</button>
+    <button type="button" data-quick-type="heading_1" class="stylus-pill-btn text-xs font-bold" title="Heading 1" aria-label="Heading 1">H1</button>
+    <button type="button" data-quick-type="heading_2" class="stylus-pill-btn text-xs font-bold" title="Heading 2" aria-label="Heading 2">H2</button>
+    <button type="button" data-quick-type="todo" class="stylus-pill-btn text-base" title="To-do" aria-label="To-do checkbox">☑</button>
+    <button type="button" data-quick-type="bullet_list" class="stylus-pill-btn text-lg" title="Bullet List" aria-label="Bullet list">•</button>
+    <button type="button" data-quick-type="numbered_list" class="stylus-pill-btn font-mono text-xs" title="Numbered List" aria-label="Numbered list">1.</button>
+    <button type="button" data-quick-type="toggle" class="stylus-pill-btn text-xs" title="Toggle" aria-label="Toggle list">▶</button>
+    <button type="button" data-quick-type="quote" class="stylus-pill-btn text-sm" title="Quote" aria-label="Quote">”</button>
+    <button type="button" data-quick-type="callout" class="stylus-pill-btn text-sm" title="Callout" aria-label="Callout">💡</button>
+    <button type="button" data-quick-type="code" class="stylus-pill-btn font-mono text-[11px]" title="Code" aria-label="Code block">&lt;/&gt;</button>
+    <button type="button" data-quick-type="math" class="stylus-pill-btn font-mono text-sm" title="Math" aria-label="Math equation">∑</button>
+    <button type="button" data-quick-type="diagram" class="stylus-pill-btn font-mono text-sm" title="Flow Diagram" aria-label="Flow Diagram">◇</button>
+    <button type="button" data-quick-type="image" class="stylus-pill-btn font-mono text-sm" title="Image" aria-label="Image block">▣</button>
+    <button type="button" data-quick-type="table" class="stylus-pill-btn text-sm" title="Table" aria-label="Table">⊞</button>
+    <button type="button" data-quick-type="database" class="stylus-pill-btn text-sm" title="Database" aria-label="Database">🗄</button>
+    <button type="button" data-quick-type="divider" class="stylus-pill-btn font-mono text-xs" title="Divider" aria-label="Divider">—</button>
+  </div>
+
+  <!-- Git-Style Revision History Drawer -->
+  <div id="historyDrawerModal" class="hidden fixed inset-0 z-50 flex justify-end bg-black/75">
+    <div class="w-full max-w-sm h-full flex flex-col p-4 stylus-panel border-l" style="background: #070709; border-color: rgba(235, 227, 213, 0.12);">
+      <div class="flex items-center justify-between pb-3 border-b" style="border-color: rgba(235, 227, 213, 0.08);">
+        <span class="font-bold text-sm" style="color: var(--stylus-ink);">Page Snapshots</span>
+        <button id="closeHistoryModalBtn" type="button" class="px-2 py-1 rounded-lg text-ink-muted hover:text-white text-sm">×</button>
+      </div>
+      <div class="py-3 flex gap-2">
+        <input id="commitMessageInput" type="text" placeholder="Checkpoint message (optional)..." class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-mono outline-none" style="background: #111114; color: var(--stylus-ink); border: 1px solid rgba(235, 227, 213, 0.12);" />
+        <button id="saveSnapshotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0" style="background: var(--stylus-accent); color: #000000;">Commit</button>
+      </div>
+      <div id="historyCommitsList" class="flex-1 overflow-y-auto space-y-2 py-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Trash Bin Modal -->
+  <div id="trashBinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3">
+    <div class="w-full max-w-md rounded-2xl p-4 stylus-panel border flex flex-col max-h-[75vh]" style="background: #070709; border-color: rgba(235, 227, 213, 0.12);">
+      <div class="flex items-center justify-between pb-3 border-b" style="border-color: rgba(235, 227, 213, 0.08);">
+        <span class="font-bold text-sm" style="color: var(--stylus-ink);">Trash Bin</span>
+        <button id="closeTrashModalBtn" type="button" class="px-2 py-1 rounded-lg text-ink-muted hover:text-white text-sm">×</button>
+      </div>
+      <div id="trashListContainer" class="flex-1 overflow-y-auto space-y-2 py-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Workspace Pages Graph Modal -->
+  <div id="workspaceGraphModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3">
+    <div class="w-full max-w-xl rounded-2xl p-4 stylus-panel border flex flex-col" style="background: #070709; border-color: rgba(235, 227, 213, 0.12);">
+      <div class="flex items-center justify-between pb-3 border-b" style="border-color: rgba(235, 227, 213, 0.08);">
+        <span class="font-bold text-sm" style="color: var(--stylus-ink);">Workspace Page Map</span>
+        <button id="closeGraphModalBtn" type="button" class="px-2 py-1 rounded-lg text-ink-muted hover:text-white text-sm">×</button>
+      </div>
+      <div id="workspaceGraphCanvas" class="py-3 w-full overflow-hidden"></div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <CommandPalette />
+</div>
+
+<script>
+  import { initWorkspaceController } from '../scripts/workspace/workspaceController';
+  initWorkspaceController();
+</script>

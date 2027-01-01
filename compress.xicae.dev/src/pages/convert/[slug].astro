@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ThreeBackground from '../../components/ThreeBackground.astro';
+import VideoStudio from '../../components/video-studio/VideoStudio.astro';
+import ImageStudio from '../../components/image-studio/ImageStudio.astro';
+import UniversalDropzone from '../../components/UniversalDropzone.astro';
+import AudioStudioView from '../../components/studio/AudioStudioView.astro';
+import ResultSection from '../../components/ResultSection.astro';
+import Footer from '../../components/Footer.astro';
+import { CONVERSION_PAIRS } from '../../data/seo-matrix';
+import { generateSoftwareAppSchema, generateFaqSchema } from '../../utils/schema-generator';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  return CONVERSION_PAIRS.map((pair) => ({
+    params: { slug: pair.slug },
+    props: { pair },
+  }));
+}
+
+interface Props {
+  pair: (typeof CONVERSION_PAIRS)[number];
+}
+
+const { pair } = Astro.props;
+const fromUpper = pair.from.toUpperCase();
+const toUpper = pair.to.toUpperCase();
+const currentUrl = `https://compress.xicae.dev/convert/${pair.slug}`;
+const title = `${fromUpper} to ${toUpper} Converter — compress.xicae.dev`;
+const description = `Convert ${fromUpper} to ${toUpper} instantly with sharp visual quality and exact output control. No sign-ups, no waiting.`;
+const faqs = [
+  {
+    q: `How do I convert ${fromUpper} to ${toUpper}?`,
+    a: `Drop your ${fromUpper} file above, adjust quality or size if needed, and download the ${toUpper} output.`,
+  },
+  {
+    q: `Will converting ${fromUpper} to ${toUpper} ruin quality?`,
+    a: `No. Clean bitrate and quality presets keep details sharp while cutting wasted file weight.`,
+  },
+];
+
+const appSchema = generateSoftwareAppSchema({ name: `${fromUpper} to ${toUpper} Converter`, url: currentUrl, description });
+const faqSchema = generateFaqSchema(faqs);
+---
+
+<Layout title={title} description={description} canonical={currentUrl}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <ThreeBackground />
+  <Header />
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 relative z-10">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <nav class="flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#10B981] uppercase font-bold">{fromUpper} → {toUpper}</span>
+        </nav>
+
+        <a href="/" class="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors">
+          <span>←</span>
+          <span>All formats</span>
+        </a>
+      </div>
+
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-headline">
+          Convert {fromUpper} to {toUpper}
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl leading-relaxed">
+          {description}
+        </p>
+      </div>
+    </div>
+
+    {pair.category === 'video' && <VideoStudio format={pair.to} />}
+    {pair.category === 'image' && <ImageStudio />}
+    {pair.category === 'audio' && (
+      <>
+        <UniversalDropzone isLaunchpad={false} />
+        <AudioStudioView />
+        <ResultSection />
+      </>
+    )}
+
+    <section class="pt-4 border-t border-white/10 space-y-3">
+      <h2 class="text-sm font-bold text-white tracking-tight">Quick Answers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {faqs.map((item) => (
+          <div class="p-4 rounded-2xl bg-[#09090b] border border-white/10 space-y-1.5">
+            <h3 class="text-xs font-bold text-white">{item.q}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer lang="en" />
+</Layout>

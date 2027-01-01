@@ -1,0 +1,162 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import CuteLandscape from '../components/cute/CuteLandscape.astro';
+import CuteNavbar from '../components/home/CuteNavbar.astro';
+import CuteFooter from '../components/home/CuteFooter.astro';
+import IdeStackedPills from '../components/home/IdeStackedPills.astro';
+---
+
+<RootLayout title="Projects — WebCode" forceTheme="light">
+  <!-- Landscape & Sky Theme -->
+  <CuteLandscape />
+
+  <!-- Navigation Pill -->
+  <CuteNavbar />
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-3xl mx-auto px-4 pt-24 sm:pt-28 pb-16 min-h-[calc(100vh-140px)] flex flex-col">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-5">
+      <div class="flex items-center gap-3">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">Projects</h1>
+        <span id="projects-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">1</span>
+      </div>
+    </div>
+
+    <!-- Create Project Form (Every project starts from root /) -->
+    <form id="form-create-project" class="flex flex-wrap sm:flex-nowrap items-center gap-2 mb-6 p-2 rounded-2xl bg-white/80 backdrop-blur-xl border-2 border-white/70 shadow-sm transition-all focus-within:ring-2 focus-within:ring-amber-500/30">
+      <input 
+        id="input-project-name" 
+        type="text" 
+        placeholder="New project name (starts at /)" 
+        autocomplete="off"
+        class="flex-1 min-w-[160px] px-4 py-2 bg-transparent text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none" 
+        required
+      />
+      <select id="select-project-template" aria-label="Starter template" class="h-10 px-3 rounded-xl bg-white/90 border border-slate-200 text-xs font-bold text-slate-700 outline-none cursor-pointer">
+        <option value="blank">Root (/)</option>
+        <option value="python">Python</option>
+        <option value="web">Web</option>
+        <option value="cpp">C++</option>
+        <option value="sqlite">SQLite</option>
+      </select>
+      <button 
+        type="submit" 
+        class="season-btn h-10 px-5 rounded-xl text-white font-extrabold text-xs active:scale-95 transition-all cursor-pointer shadow-sm ring-2 ring-white/50 shrink-0"
+      >
+        Create
+      </button>
+    </form>
+
+    <!-- Projects List -->
+    <div id="projects-list" class="flex-1 flex flex-col gap-3 transition-opacity duration-200">
+      <!-- Injected dynamically via client script -->
+    </div>
+
+    <!-- Stacked Pills Deck of Language IDEs -->
+    <div class="mt-12">
+      <IdeStackedPills 
+        title="Instruments" 
+        subtitle="The silicon executes instructions without understanding or pity." 
+      />
+    </div>
+  </main>
+
+  <CuteFooter />
+</RootLayout>
+
+<script>
+  import { projectManager } from '../engine/storage/projectManager';
+  import { clearRuns } from "../../../../packages/notebook/runs";
+
+  const escapeHtml = (v: unknown): string => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  function renderProjects(highlightId?: string) {
+    const list = projectManager.getProjects();
+    const activeId = projectManager.getActiveProjectId();
+    const container = document.getElementById('projects-list');
+    const countEl = document.getElementById('projects-count');
+    if (!container) return;
+
+    if (countEl) countEl.textContent = `${list.length}`;
+
+    container.innerHTML = list.map((p) => {
+      const isActive = p.id === activeId || (activeId === 'default' && p.id === 'default');
+      const isDefault = p.id === 'default';
+      const isNew = p.id === highlightId;
+      const timeStr = new Date(p.updatedAt).toLocaleDateString();
+
+      return `
+        <div class="project-card p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-xl border-2 border-white/70 shadow-sm flex items-center justify-between gap-4 transition-all duration-200 hover:bg-white/95 ${isNew ? 'ring-2 ring-amber-400' : ''}">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-1.5 py-0.5 rounded bg-slate-900 text-emerald-400 font-mono text-[10px] font-bold shrink-0">/</span>
+              <span class="font-extrabold text-base text-slate-800 truncate">${escapeHtml(p.name)}</span>
+              ${isActive ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">Active</span>' : ''}
+            </div>
+            <span class="text-xs font-medium text-slate-400">${escapeHtml(p.template)} · ${timeStr}</span>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            ${!isDefault ? `<button data-delete-id="${escapeHtml(p.id)}" class="btn-delete p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition-colors cursor-pointer" title="Delete">🗑️</button>` : ''}
+            <a 
+              href="/editor?project=${encodeURIComponent(String(p.id ?? ''))}" 
+              data-project-id="${escapeHtml(p.id)}"
+              data-astro-prefetch="hover"
+              class="btn-open-project px-4 py-2 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold active:scale-95 transition-all shadow-sm"
+            >
+              Open
+            </a>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Attach open click listener to set active project
+    container.querySelectorAll('.btn-open-project').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = (e.currentTarget as HTMLElement).getAttribute('data-project-id');
+        if (id) projectManager.setActiveProjectId(id);
+      });
+    });
+
+    // Attach smooth delete listeners
+    container.querySelectorAll('.btn-delete').forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        const id = (e.currentTarget as HTMLElement).getAttribute('data-delete-id');
+        if (!id || !confirm('Delete this project?')) return;
+        const card = (e.currentTarget as HTMLElement).closest('.project-card') as HTMLElement;
+        if (card) {
+          card.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.96)';
+          await new Promise((r) => setTimeout(r, 200));
+        }
+        if (await projectManager.deleteProject(id)) await clearRuns(id);
+        renderProjects();
+      });
+    });
+  }
+
+  // Create Project Form (No jarring page redirect)
+  const form = document.getElementById('form-create-project') as HTMLFormElement | null;
+  const input = document.getElementById('input-project-name') as HTMLInputElement | null;
+  const tplSelect = document.getElementById('select-project-template') as HTMLSelectElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = input?.value.trim();
+    if (!name) return;
+
+    const template = (tplSelect?.value as any) || 'blank';
+    const proj = await projectManager.createProject(name, template);
+    if (input) {
+      input.value = '';
+      input.blur();
+    }
+    // Smoothly re-render in place with highlight
+    renderProjects(proj.id);
+  });
+
+  renderProjects();
+  document.addEventListener('astro:page-load', () => renderProjects());
+</script>

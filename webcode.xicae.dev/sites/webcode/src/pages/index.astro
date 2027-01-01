@@ -1,0 +1,51 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import CuteLandscape from '../components/cute/CuteLandscape.astro';
+import CuteNavbar from '../components/home/CuteNavbar.astro';
+import CuteHero from '../components/home/CuteHero.astro';
+import CuteFooter from '../components/home/CuteFooter.astro';
+import IdeStackedPills from '../components/home/IdeStackedPills.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "WebCode IDE",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Code editor and runner for Python, SQLite, JavaScript, TypeScript, and web code."
+    }
+  ]
+};
+---
+
+<RootLayout 
+  title="WebCode — Code Editor & Runtime"
+  description="Write and run Python, SQLite, JavaScript, TypeScript, and systems code."
+  forceTheme="dark"
+>
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <!-- Animated Vector Meadow & Sky Landscape -->
+  <CuteLandscape />
+
+  <!-- Playful Rounded Navbar -->
+  <CuteNavbar />
+
+  <!-- Main Content Flow -->
+  <main class="relative z-10 w-full flex flex-col items-center overflow-x-hidden min-h-[calc(100vh-140px)]">
+    <CuteHero />
+    <!-- Stacked Pills Deck of Language IDEs -->
+    <IdeStackedPills />
+  </main>
+
+  <!-- Cozy Minimal Footer -->
+  <CuteFooter />
+</RootLayout>

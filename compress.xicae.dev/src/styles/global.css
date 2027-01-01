@@ -1,0 +1,116 @@
+@import "./compiled.css";
+
+:root {
+  --color-surface: #000000;
+  --color-surface-dim: #000000;
+  --color-surface-bright: #0a0a0a;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-low: #050505;
+  --color-surface-container: #080808;
+  --color-surface-container-high: #0d0d0d;
+  --color-surface-container-highest: #141414;
+
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #aaaaaa;
+  --color-outline: rgba(255, 255, 255, 0.12);
+  --color-outline-variant: rgba(255, 255, 255, 0.06);
+
+  --color-primary: #ffffff;
+  --color-primary-container: #1a1a1a;
+  --color-on-primary: #000000;
+  --color-on-primary-container: #ffffff;
+  --color-inverse-primary: #ffffff;
+
+  --color-secondary: #aaaaaa;
+  --color-secondary-container: #222222;
+  --color-secondary-fixed-dim: #888888;
+  --color-on-secondary: #000000;
+
+  --color-tertiary: #888888;
+  --color-tertiary-container: #1a1a1a;
+  --color-on-tertiary: #ffffff;
+
+  --color-error: #ef4444;
+  --color-error-container: #450a0a;
+
+  --font-headline: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono, [class*="font-mono"], .tabular-nums, .telemetry-tag {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.glass-panel {
+  background: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+  border-radius: 20px;
+}
+
+.glass-capsule {
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-gradient-primary {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.15s ease;
+}
+
+.btn-gradient-primary:hover {
+  background: #e5e5e5;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

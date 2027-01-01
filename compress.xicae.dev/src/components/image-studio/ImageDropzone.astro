@@ -1,0 +1,48 @@
+---
+// ImageDropzone.astro - High-density drag & drop surface for images with Material 3 styling
+---
+
+<div
+  id="image-studio-dropzone"
+  class="relative w-full rounded-[32px] sm:rounded-[38px] border-2 border-dashed border-rose-500/25 bg-gradient-to-b from-[#180610]/85 via-[#12040a]/90 to-[#0e0407]/95 p-8 sm:p-12 text-center transition-all duration-300 hover:border-rose-400/50 hover:bg-[#1b0711]/95 flex flex-col items-center justify-center gap-4 cursor-pointer shadow-[0_20px_50px_rgba(5,1,3,0.8),inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-2xl group"
+>
+  <input
+    type="file"
+    id="image-file-input"
+    accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif,.bmp,.ico"
+    class="hidden"
+  />
+
+  <!-- Pulsing Icon Halo with Luminous Glow -->
+  <div class="w-16 h-16 rounded-[24px] bg-gradient-to-b from-rose-500/15 via-rose-500/5 to-transparent border border-rose-500/30 flex items-center justify-center text-3xl shadow-[0_8px_28px_rgba(244,63,94,0.2)] group-hover:scale-105 group-hover:border-[#f43f5e]/60 group-hover:shadow-[0_0_36px_rgba(244,63,94,0.35)] transition-transform duration-300">
+    🖼️
+  </div>
+
+  <div class="space-y-1">
+    <h2 class="text-base sm:text-lg font-bold text-white tracking-tight">
+      Drop your photo here, or <span class="text-[#f43f5e] underline decoration-[#f43f5e]/40 underline-offset-4 group-hover:decoration-[#f43f5e]">browse files</span>
+    </h2>
+    <p class="text-xs text-rose-200/70 max-w-sm mx-auto">
+      Supports JPG, PNG, WebP, AVIF, HEIC, BMP, and ICO photos. High-performance photo compression.
+    </p>
+  </div>
+
+  <!-- Format Badges with Material 3 Capsules -->
+  <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+    <span class="px-3 py-1 rounded-full bg-white/[0.03] border border-rose-500/15 text-[11px] font-mono text-rose-200/70">
+      JPG / JPEG
+    </span>
+    <span class="px-3 py-1 rounded-full bg-white/[0.03] border border-rose-500/15 text-[11px] font-mono text-rose-200/70">
+      PNG
+    </span>
+    <span class="px-3 py-1 rounded-full bg-white/[0.03] border border-rose-500/15 text-[11px] font-mono text-rose-200/70">
+      WebP
+    </span>
+    <span class="px-3 py-1 rounded-full bg-white/[0.03] border border-rose-500/15 text-[11px] font-mono text-rose-200/70">
+      AVIF
+    </span>
+    <span class="px-3 py-1 rounded-full bg-[#f43f5e]/15 border border-[#f43f5e]/30 text-[11px] font-mono text-[#ffe4e6]">
+      iPhone HEIC
+    </span>
+  </div>
+</div>

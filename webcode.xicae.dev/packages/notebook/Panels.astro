@@ -1,0 +1,59 @@
+---
+const tools = [
+  ['desktop-new-file','New file','M5 3h9l5 5v13H5z M14 3v5h5 M9 14h6m-3-3v6'],
+  ['desktop-new-folder','New folder','M3 6h7l2 2h9v12H3z M12 11v6m-3-3h6'],
+  ['desktop-upload-btn','Upload files or ZIP','M12 16V4m-5 5 5-5 5 5 M4 16v4h16v-4'],
+  ['desktop-open-folder-btn','Link folder','M9 15l6-6 M7 11l-2 2a4 4 0 0 0 6 6l2-2 M11 7l2-2a4 4 0 0 1 6 6l-2 2'],
+  ['desktop-refresh-files','Refresh files','M4 5v6h6 M4 11a8 8 0 1 1 1 6']
+];
+---
+<div id="panel-projects" class="bottom-panel-content hidden"></div>
+<div id="panel-explorer" class="bottom-panel-content hidden">
+  <div id="explorer-drop-zone" class="hidden">Drop files here</div>
+  <div class="project-line"><button id="browse-projects">Projects</button>
+    <select id="explorer-project-select" aria-label="Switch project"><option value="default">default</option></select>
+    <button id="explorer-new-project-btn">+ Project</button>
+    <button class="hidden" id="explorer-fs-sync-btn">Sync</button>
+  </div>
+  <div class="file-tools">
+    {tools.map(([id,label,d]) => <button id={id} title={label} aria-label={label}>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d={d}/></svg>
+    </button>)}
+    <input type="file" id="desktop-file-upload-input" multiple hidden/>
+  </div>
+  <div id="explorer-scope-bar" class="hidden"><span id="explorer-scope-label"></span><button id="explorer-scope-reset">Show all</button></div>
+  <div id="new-project-inline-box" class="hidden">
+    <input id="new-project-inline-input" aria-label="Project name" placeholder="Project name" autocomplete="off"/>
+    <select id="new-project-template" aria-label="Template"></select>
+    <button id="new-project-confirm-btn">Create</button><button id="new-project-cancel-btn" aria-label="Cancel">×</button>
+  </div>
+  <div id="new-file-inline-box" data-mode="file" class="hidden">
+    <input id="new-file-inline-input" aria-label="File or folder path" autocomplete="off"/>
+    <button id="new-file-confirm-btn">Add</button>
+    <button id="nb-cancel-file" aria-label="Cancel">×</button>
+  </div>
+  <div id="desktop-file-list"></div>
+</div>
+
+<div id="panel-settings" class="bottom-panel-content hidden">
+  <div class="pref"><span>Indentation</span><div id="tab-size-buttons">
+    {[2,4].map(n=><button class="tab-size-btn" data-tab={n}>{n} spaces</button>)}
+    <select id="settings-tab-size" hidden><option>2</option><option>4</option></select>
+  </div></div>
+  <label class="pref">Wrap long lines<input type="checkbox" id="customize-toggle-wrap"/></label>
+  <label class="pref">Line numbers<input type="checkbox" id="customize-toggle-linenumbers"/></label>
+  <label class="pref">Motion<input type="checkbox" id="customize-toggle-motion"/></label>
+  <div class="pref">Sound<button id="settings-sound-toggle" aria-label="Sound" role="switch"><i id="sound-toggle-knob"></i></button></div>
+  <div class="pref">Text size<div class="stepper"><button id="customize-font-dec" aria-label="Smaller text">−</button><span id="customize-font-val">13px</span><button id="customize-font-inc" aria-label="Larger text">+</button></div></div>
+  <label class="pref">Close brackets<input type="checkbox" id="customize-toggle-brackets"/></label>
+  <div class="pref"><span>Workspace</span><button id="settings-reset-btn">Reset files…</button></div>
+</div>
+<div id="panel-github" class="bottom-panel-content hidden">
+  <form id="repo-form">
+    <input id="repo-path" required aria-label="Public GitHub repository" placeholder="owner/repository" autocapitalize="off" spellcheck="false" autocomplete="off"/>
+    <button>Browse</button>
+  </form>
+  <p id="repo-status" role="status">Open a file from a public repository.</p>
+  <input type="search" placeholder="Filter files" id="repo-filter" aria-label="Filter files" hidden/>
+  <div id="repo-list"></div>
+</div>

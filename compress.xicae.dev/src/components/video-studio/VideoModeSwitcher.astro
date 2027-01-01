@@ -1,0 +1,227 @@
+---
+// VideoModeSwitcher.astro - 3-Tier Mode Switcher (AUTO | BASIC | ADVANCED)
+import ModePanelAuto from './ModePanelAuto.astro';
+import ModePanelBasic from './ModePanelBasic.astro';
+import ModePanelAdvanced from './ModePanelAdvanced.astro';
+---
+
+<div
+  id="video-mode-switcher-container"
+  class="w-full rounded-[32px] bg-[#09090b]/90 border border-rose-500/20 p-5 sm:p-7 flex flex-col gap-6 backdrop-blur-2xl shadow-[0_20px_50px_rgba(8,2,5,0.7)] transition-all duration-300"
+>
+  <!-- Mode Tab Bar -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-rose-500/15 gap-3">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#f43f5e] shadow-[0_0_8px_#f43f5e]"></span>
+      <h3 class="text-xs sm:text-sm font-bold tracking-wide text-white uppercase font-mono">
+        Compression Engine
+      </h3>
+    </div>
+
+    <div class="grid grid-cols-3 gap-1 bg-[#0e0407] p-1 rounded-full border border-rose-500/20 w-full sm:w-auto" role="tablist">
+      <button
+        type="button"
+        data-mode="auto"
+        class="video-mode-tab min-h-[38px] flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase transition-all cursor-pointer bg-gradient-to-r from-[#10B981] to-[#f43f5e] text-white shadow-[0_2px_12px_rgba(244,63,94,0.35)]"
+      >
+        Auto
+      </button>
+      <button
+        type="button"
+        data-mode="basic"
+        class="video-mode-tab min-h-[38px] flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase transition-all cursor-pointer bg-transparent border border-transparent text-rose-200/60 hover:text-white"
+      >
+        Basic
+      </button>
+      <button
+        type="button"
+        data-mode="advanced"
+        class="video-mode-tab min-h-[38px] flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase transition-all cursor-pointer bg-transparent border border-transparent text-rose-200/60 hover:text-white"
+      >
+        Advanced
+      </button>
+    </div>
+  </div>
+
+  <!-- AUTO MODE PANEL -->
+  <ModePanelAuto />
+
+  <!-- BASIC MODE PANEL -->
+  <ModePanelBasic />
+
+  <!-- ADVANCED MODE PANEL -->
+  <ModePanelAdvanced />
+</div>
+
+<script>
+  import { SoundSynthesizer } from '../../utils/audio-synthesizer';
+  import { getCrfDescription, bindChoiceGroup } from '../../utils/controls-helper';
+
+  const modeTabs = document.querySelectorAll<HTMLButtonElement>('.video-mode-tab');
+  const panelAuto = document.getElementById('mode-panel-auto');
+  const panelBasic = document.getElementById('mode-panel-basic');
+  const panelAdv = document.getElementById('mode-panel-advanced');
+
+  // Basic Mode state
+  const basicCrfSlider = document.getElementById('basic-crf-slider') as HTMLInputElement;
+  const basicCrfLabel = document.getElementById('basic-crf-label');
+  const basicPresetBtns = document.querySelectorAll<HTMLButtonElement>('.basic-preset-btn');
+  const basicClearBtn = document.getElementById('basic-clear-target-btn');
+  const basicTargetBadge = document.getElementById('basic-active-target-badge');
+  const basicTargetText = document.getElementById('basic-target-text');
+  let basicTargetMb: number | null = null;
+
+  // Advanced Mode state
+  const advResBtns = document.querySelectorAll<HTMLButtonElement>('.adv-res-btn');
+  const advCodecBtns = document.querySelectorAll<HTMLButtonElement>('.adv-codec-btn');
+  const advFormatBtns = document.querySelectorAll<HTMLButtonElement>('.adv-video-format-btn');
+  const advFormatLabel = document.getElementById('adv-video-format-label');
+  const advAudioBtns = document.querySelectorAll<HTMLButtonElement>('.adv-audio-btn');
+  let advResolution = 'original';
+  let advCodec: 'h264' | 'vp9' | 'hevc' | 'vp8' | 'prores' | 'copy' = 'h264';
+  let advFormat = 'mp4';
+  let advAudio: 'keep' | 'normalize' | 'strip' = 'keep';
+
+  // Mode Tab Switcher
+  modeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const mode = tab.getAttribute('data-mode') as 'auto' | 'basic' | 'advanced';
+      if (!mode) return;
+      SoundSynthesizer.playPop();
+      SoundSynthesizer.triggerHaptic('light');
+
+      modeTabs.forEach((t) => {
+        t.className = 'video-mode-tab min-h-[38px] flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase transition-all cursor-pointer bg-transparent border border-transparent text-rose-200/60 hover:text-white';
+      });
+      tab.className = 'video-mode-tab min-h-[38px] flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase transition-all cursor-pointer bg-gradient-to-r from-[#10B981] to-[#f43f5e] text-white shadow-[0_2px_12px_rgba(244,63,94,0.35)]';
+
+      panelAuto?.classList.toggle('hidden', mode !== 'auto');
+      panelBasic?.classList.toggle('hidden', mode !== 'basic');
+      panelAdv?.classList.toggle('hidden', mode !== 'advanced');
+    });
+  });
+
+  // Basic Mode Handlers
+  basicCrfSlider?.addEventListener('input', () => {
+    const val = parseInt(basicCrfSlider.value, 10);
+    if (basicCrfLabel) basicCrfLabel.textContent = `CRF ${val} (${getCrfDescription(val)})`;
+  });
+
+  basicPresetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mb = parseInt(btn.getAttribute('data-basic-target') || '25', 10);
+      basicTargetMb = mb;
+      SoundSynthesizer.playPop();
+      basicPresetBtns.forEach((b) => b.classList.remove('border-rose-500', 'bg-rose-500/20', 'shadow-[0_0_12px_rgba(244,63,94,0.25)]'));
+      btn.classList.add('border-rose-500', 'bg-rose-500/20', 'shadow-[0_0_12px_rgba(244,63,94,0.25)]');
+      if (basicTargetBadge && basicTargetText) {
+        basicTargetText.textContent = `Target capped at ${mb}MB with 96.5% container safety margin`;
+        basicTargetBadge.classList.remove('hidden');
+      }
+    });
+  });
+
+  basicClearBtn?.addEventListener('click', () => {
+    basicTargetMb = null;
+    SoundSynthesizer.playPop();
+    basicPresetBtns.forEach((b) => b.classList.remove('border-rose-500', 'bg-rose-500/20', 'shadow-[0_0_12px_rgba(244,63,94,0.25)]'));
+    basicTargetBadge?.classList.add('hidden');
+  });
+
+  // Advanced Mode Handlers
+  bindChoiceGroup(advResBtns, 'data-adv-res', (res) => {
+    advResolution = res;
+    SoundSynthesizer.playPop();
+  });
+
+  function setFormatSelection(fmt: string) {
+    advFormat = fmt;
+    if (advFormatLabel) advFormatLabel.textContent = fmt.toUpperCase();
+    advFormatBtns.forEach((b) => {
+      const match = b.getAttribute('data-video-format') === fmt;
+      b.className = match
+        ? 'adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-rose-500/20 border-rose-500 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.3)]'
+        : 'adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40';
+    });
+  }
+
+  bindChoiceGroup(advCodecBtns, 'data-adv-codec', (codec) => {
+    advCodec = codec as 'h264' | 'vp9' | 'hevc' | 'vp8' | 'prores' | 'copy';
+    SoundSynthesizer.playPop();
+
+    // Auto-align default container format with codec
+    if (advCodec === 'vp9' || advCodec === 'vp8') {
+      setFormatSelection('webm');
+    } else if (advCodec === 'prores') {
+      setFormatSelection('mov');
+    } else if (advCodec === 'h264' || advCodec === 'hevc') {
+      if (advFormat === 'webm') setFormatSelection('mp4');
+    }
+  });
+
+  advFormatBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const fmt = btn.getAttribute('data-video-format') || 'mp4';
+      setFormatSelection(fmt);
+      SoundSynthesizer.playPop();
+    });
+  });
+
+  bindChoiceGroup(advAudioBtns, 'data-adv-audio', (audio) => {
+    advAudio = audio as 'keep' | 'normalize' | 'strip';
+    SoundSynthesizer.playPop();
+  });
+
+  // Start Triggers
+  document.getElementById('auto-start-btn')?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    window.dispatchEvent(new CustomEvent('video-studio:start-compression', {
+      detail: {
+        mode: 'auto',
+        crf: 23,
+        resolution: '1080p',
+        codec: 'h264',
+        format: 'mp4',
+        muteAudio: false,
+        normalizeAudio: false
+      },
+      bubbles: true
+    }));
+  });
+
+  document.getElementById('basic-start-btn')?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    window.dispatchEvent(new CustomEvent('video-studio:start-compression', {
+      detail: {
+        mode: 'basic',
+        crf: parseInt(basicCrfSlider?.value || '23', 10),
+        targetMb: basicTargetMb,
+        resolution: 'original',
+        codec: 'h264',
+        format: 'mp4',
+        muteAudio: false,
+        normalizeAudio: false
+      },
+      bubbles: true
+    }));
+  });
+
+  document.getElementById('adv-start-btn')?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    window.dispatchEvent(new CustomEvent('video-studio:start-compression', {
+      detail: {
+        mode: 'advanced',
+        crf: 23,
+        resolution: advResolution,
+        codec: advCodec,
+        format: advFormat || (advCodec === 'vp9' || advCodec === 'vp8' ? 'webm' : (advCodec === 'prores' ? 'mov' : 'mp4')),
+        muteAudio: advAudio === 'strip',
+        normalizeAudio: advAudio === 'normalize'
+      },
+      bubbles: true
+    }));
+  });
+</script>

@@ -1,0 +1,14 @@
+---
+const {home=false}=Astro.props;
+const links=[['files','Files'],['console','Console'],['preview','Preview'],['github','GitHub'],['settings','Settings']];
+---
+<nav class:list={['tool-links',{home}]} aria-label="Workspace pages">
+  {links.map(([slug,title])=><a href={'/editor/#'+slug}>{title}</a>)}
+</nav>
+<style>
+  .tool-links {display:flex;align-items:center;gap:2px;justify-content:space-between;min-width:0;overflow-x:auto;scrollbar-width:none;pointer-events:auto}
+  a {flex:none;color:#b6b6c1;text-decoration:none;font:500 clamp(11px,3vw,13px) system-ui;padding:9px clamp(6px,1.9vw,13px);border-radius:30px}
+  a[aria-current],a:hover {color:var(--ink,#eee);background:var(--shine,#ffffff0c)}
+  .home {margin:10px auto 0;max-width:367px}
+  @media(max-width:355px) {a {padding-inline:5px}}
+</style>

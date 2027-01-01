@@ -1,0 +1,109 @@
+---
+// BatchQueueDrawer.astro - High-density OLED Batch Queue Drawer & ZIP Streamer
+---
+
+<section
+  id="batch-queue-drawer"
+  class="w-full rounded-[32px] sm:rounded-[36px] bg-[#09090b]/90 border border-rose-500/20 backdrop-blur-2xl shadow-[0_20px_50px_rgba(8,2,5,0.7)] p-4 sm:p-6 flex flex-col gap-4 transition-all duration-300 hidden"
+  aria-label="Batch Processing Queue"
+>
+  <!-- Header Bar -->
+  <div class="flex items-center justify-between gap-2 pb-3 border-b border-rose-500/15 flex-wrap">
+    <div class="flex items-center gap-2.5 flex-wrap min-w-0">
+      <span id="batch-beacon-dot" class="w-2.5 h-2.5 rounded-full bg-[#f43f5e] shadow-[0_0_8px_#f43f5e] shrink-0"></span>
+      <h3 class="text-xs sm:text-sm font-bold tracking-wider text-white uppercase font-mono flex items-center gap-1.5 truncate">
+        <span>BATCH QUEUE</span>
+        <span id="batch-file-count" class="text-[#f43f5e] font-bold">(0 files)</span>
+      </h3>
+      <span
+        id="batch-overall-pill"
+        class="telemetry-tag px-3 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[#ffe4e6] font-mono text-[11px]"
+      >
+        Overall: <span id="batch-overall-pct">0%</span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span class="hidden sm:inline-block text-[11px] font-mono text-rose-200/60 border border-rose-500/20 px-3 py-0.5 rounded-full bg-white/[0.02]">
+        2 WORKERS
+      </span>
+      <button
+        type="button"
+        id="batch-collapse-toggle-btn"
+        class="flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-mono font-medium text-rose-200/70 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-rose-500/20 transition-all cursor-pointer"
+      >
+        <span id="batch-collapse-icon">▼</span>
+        <span id="batch-collapse-text">COLLAPSE</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Queue Items Scrollable Container -->
+  <div id="batch-items-container" class="flex flex-col gap-2 max-h-72 overflow-y-auto pr-1"></div>
+
+  <!-- Overall Batch Micro-Progress -->
+  <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+    <div id="batch-overall-bar" class="h-full bg-gradient-to-r from-[#10B981] via-[#f43f5e] to-[#be123c] w-0 transition-all duration-200"></div>
+  </div>
+
+  <!-- Action Footer -->
+  <div class="pt-2 border-t border-rose-500/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- Telemetry Stats -->
+    <div id="batch-footer-stats" class="text-xs font-mono text-rose-200/60 flex items-center gap-2 flex-wrap">
+      <span>TOTAL: <span id="batch-stats-orig" class="text-white font-bold">0 B</span></span>
+      <span>→</span>
+      <span>OUTPUT: <span id="batch-stats-comp" class="text-rose-100 font-bold">0 B</span></span>
+      <span id="batch-stats-saved" class="hidden text-[#48bb78] font-bold px-2 py-0.5 rounded-full bg-[#48bb78]/10 border border-[#48bb78]/30">
+        SAVED 0%
+      </span>
+    </div>
+
+    <!-- Action Buttons with Material Pills -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto justify-end">
+      <button
+        type="button"
+        id="batch-images-to-pdf-btn"
+        class="hidden min-h-[42px] px-5 py-2 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-[#fecdd3] hover:text-white border border-rose-500/30 text-xs font-mono font-medium transition-all cursor-pointer active:scale-95 text-center"
+      >
+        📄 Combine to PDF
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="batch-clear-btn"
+          class="flex-1 sm:flex-none min-h-[42px] px-5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-rose-200/70 hover:text-white border border-rose-500/20 text-xs font-mono font-medium transition-all cursor-pointer active:scale-95 text-center"
+        >
+          CLEAR
+        </button>
+
+        <button
+          type="button"
+          id="batch-process-btn"
+          class="flex-1 sm:flex-none min-h-[42px] px-6 py-2.5 rounded-full btn-gradient-primary text-white text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-2"
+        >
+          <svg class="w-3.5 h-3.5 animate-spin hidden" id="batch-spinner" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span id="batch-process-btn-text">PROCESS ALL</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="batch-download-zip-btn"
+        disabled
+        class="w-full sm:w-auto min-h-[42px] px-6 py-2.5 rounded-full bg-[#48bb78]/20 hover:bg-[#48bb78]/30 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#48bb78]/20 text-[#9ae6b4] border border-[#48bb78]/40 text-xs font-mono font-bold tracking-wider uppercase shadow-[0_0_16px_rgba(72,187,120,0.25)] transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-1.5"
+      >
+        <span>DOWNLOAD ALL (ZIP)</span>
+        <span>(↓)</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initBatchDrawer } from '../utils/batch-drawer-controller';
+  initBatchDrawer();
+</script>

@@ -1,0 +1,78 @@
+---
+import "./manager.css";
+import Panels from './Panels.astro';
+import './surfaces.css';
+import ToolLinks from './ToolLinks.astro';
+const menu = [
+  ['new-project','Project','M3 7h7l2 2h9v11H3z M12 12v5m-2.5-2.5h5'],
+  ['new-file','File','M14 3H6v18h13V8z M14 3v5h5 M9 14h7m-3.5-3v6'],
+  ['new-folder','Folder','M3 6h7l2 3h9v11H3z M4 10h16'],
+  ['save','Save & sync','M12 3v12m-4-4 4 4 4-4 M4 15v5h16v-5'],
+  ['open-folder','Link folder','M9 15l6-6 M7 11l-2 2a4 4 0 0 0 6 6l2-2 M11 7l2-2a4 4 0 0 1 6 6l-2 2'],
+  ['history','History','M4 5v5h5 M4 10a8 8 0 1 1 1 7 M12 8v5l3 2'],
+  ['format','Format','M7 6l-5 6 5 6m10-12 5 6-5 6M14 4l-4 16'],
+  ['export-zip','Export ZIP','M3 4h18v4H3z M5 8v12h14V8 M10 12h4']
+];
+---
+
+<div id="floating-ui-layer" class="fixed inset-0 pointer-events-none z-[100]">
+  <div id="top-bar-unit" class="absolute top-2.5 md:top-3.5 left-1/2 -translate-x-1/2 flex flex-col items-center transition-all duration-300 pointer-events-none max-w-[96vw] z-[100]">
+    <nav class="nb-top" aria-label="Notebook">
+      <button id="top-btn-file" class="w-7 h-7 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all cursor-pointer" title="Menu & Folders" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+      <span id="nb-count" aria-live="polite"></span>
+      <button id="top-btn-find" class="w-7 h-7 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 active:scale-95 transition-colors cursor-pointer" title="Quick Open & Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+      <button type="button" class="nb-screen" aria-label="Fullscreen" title="Fullscreen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10"/></svg>
+      </button>
+      <button id="nb-add-cell-btn" type="button" aria-label="Add cell">+</button>
+      <button id="top-btn-run" class="w-7 h-7 rounded-full flex items-center justify-center text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/15 active:scale-95 transition-all cursor-pointer" title="Run Code">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+    </nav>
+    <ToolLinks />
+    <section id="top-panel-window" aria-label="Project" class="opacity-0 pointer-events-none">
+      <header><strong id="top-menu-project-name">root</strong><span id="top-menu-fs-badge">Root</span></header>
+      <div class="project-actions">
+        {menu.map(([id,label,d],i) => <button id={'top-action-'+id} aria-label={i<3?'New '+label:label}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={d}/></svg>
+          {i<3?'New ':''}{label}
+        </button>)}
+        <button id="nb-clear-all-btn" hidden type="button">Clear all output</button>
+      </div>
+      <div id="bottom-file-tabs" class="hidden" aria-hidden="true"></div>
+    </section>
+  </div>
+  <section id="bottom-panel-window" class="hidden" aria-label="Workspace">
+    <header class="tool-header">
+      <button type="button" id="terminal-close-btn" aria-label="Back to cells"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <ToolLinks />
+    </header>
+        <div id="panel-terminal" class="bottom-panel-content hidden">
+          <div class="tool-line"><i></i><span id="terminal-cwd-badge">/</span><span id="desktop-status-badge">Idle</span>
+            <button id="terminal-clear-btn">Clear</button></div>
+          <div id="xterm-container"></div>
+        </div>
+        <div id="panel-preview" class="bottom-panel-content hidden">
+          <div class="tool-line"><i></i><span id="preview-url-label">/index.html</span>
+            <button id="preview-viewport-btn" title="Change viewport">Full</button>
+            <button id="preview-refresh-btn">Reload</button>
+            <button id="preview-external-btn" title="Open preview tab">Open</button>
+          </div>
+          <div id="preview-frame-stage" class="flex-1 w-full overflow-hidden flex items-center justify-center bg-[#050609]">
+            <iframe id="desktop-preview-frame" title="Live preview" sandbox="allow-scripts allow-modals" class="w-full h-full border-none bg-[#07080c] transition-all duration-200" srcdoc="<!DOCTYPE html><html><body style='margin:0;background:#07080c;color:#71717a;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;font-size:12px;'>Ready for live preview.</body></html>"></iframe>
+          </div>
+        </div>
+        <Panels />
+        <div class="hidden" aria-hidden="true">
+          <input type="text" id="terminal-cli-input" />
+          <div id="problems-container"></div>
+          <button id="desktop-clear-output" aria-hidden="true" tabindex="-1"></button>
+          <button id="sc-zip-btn" aria-hidden="true" tabindex="-1"></button>
+        </div>
+      </section>
+</div>
+<dialog id="project-switcher" aria-label="Project files"></dialog>

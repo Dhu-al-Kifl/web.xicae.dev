@@ -1,0 +1,18 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LandingScratchpad from '../components/LandingScratchpad.astro';
+---
+
+<RootLayout title="Stylus — Nobody is reading this." description="A silent manuscript for your thoughts. Stored where no remote server can reach.">
+  <Header />
+
+  <main class="flex-1">
+    <section class="stylus-landing-main text-left">
+      <LandingScratchpad />
+    </section>
+  </main>
+
+  <Footer />
+</RootLayout>

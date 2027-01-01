@@ -1,0 +1,32 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import IdeWorkbench from '../components/ide/IdeWorkbench.astro';
+import { getIdeById } from '../data/ideList';
+
+const ide = getIdeById('rust')!;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rust notebook — Xicae",
+  "url": "https://rust.xicae.dev/editor/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Modern Web Browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Write Rust and inspect compiler messages. Running a cell sends its source to Rust Playground after you confirm."
+};
+---
+
+<RootLayout title="Rust notebook editor | Xicae" description="Write Rust and inspect compiler messages. Running a cell sends its source to Rust Playground after you confirm." forceTheme="dark">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <div class="relative z-10 w-full h-screen overflow-hidden bg-black text-white">
+    <IdeWorkbench 
+      defaultLangId={ide.langId} 
+      defaultExtension={ide.ext} 
+      defaultCode={ide.defaultCode} 
+      projectId="rust"
+    />
+  </div>
+</RootLayout>

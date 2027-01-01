@@ -1,0 +1,270 @@
+@import "./compiled.css";
+
+:root {
+  --wd-bg: #000000;
+  --wd-surface: #070709;
+  --wd-surface-2: #0d0d11;
+  --wd-border: rgba(255, 255, 255, 0.09);
+  --wd-border-strong: rgba(255, 255, 255, 0.16);
+  --wd-text: #ebe3d5;
+  --wd-muted: #8c877e;
+  --wd-dim: #5c5852;
+  --wd-accent: #d97706;
+  --wd-accent-bright: #f59e0b;
+  --wd-accent-soft: rgba(217, 119, 6, 0.14);
+  --wd-ok: #10b981;
+  --wd-danger: #ef4444;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--wd-bg);
+    color: var(--wd-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--wd-bg);
+    color: var(--wd-text);
+    overflow-x: clip;
+    min-height: 100dvh;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: rgba(217, 119, 6, 0.3);
+    color: #ffffff;
+  }
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 6, 0.5);
+}
+
+/* Deterministic WebDrop Pitch-Black Component Primitives */
+.wd-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: #000000;
+  border-bottom: 1px solid var(--wd-border);
+}
+
+.wd-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--wd-muted);
+  transition: color 150ms ease, background-color 150ms ease;
+  white-space: nowrap;
+}
+
+.wd-nav-link:hover {
+  color: var(--wd-text);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.wd-nav-link.is-active {
+  color: #000000;
+  background-color: var(--wd-text);
+  font-weight: 600;
+}
+
+.wd-card {
+  background-color: var(--wd-surface);
+  border: 1px solid var(--wd-border);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .wd-card {
+    padding: 1.5rem;
+  }
+}
+
+.wd-subcard {
+  background-color: var(--wd-surface-2);
+  border: 1px solid var(--wd-border);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.wd-logo-badge {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background-color: var(--wd-accent);
+  color: #000000;
+  font-weight: 800;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wd-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.wd-page-section {
+  width: 100%;
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.wd-pin-text {
+  color: var(--wd-accent-bright);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.wd-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.75rem;
+  background-color: var(--wd-accent);
+  color: #000000;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: background-color 150ms ease, transform 120ms ease;
+  cursor: pointer;
+}
+
+.wd-btn-primary:hover {
+  background-color: var(--wd-accent-bright);
+}
+
+.wd-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.wd-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.75rem;
+  background-color: var(--wd-surface-2);
+  border: 1px solid var(--wd-border);
+  color: var(--wd-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease;
+  cursor: pointer;
+}
+
+.wd-btn-secondary:hover {
+  border-color: var(--wd-border-strong);
+  background-color: #141418;
+}
+
+.wd-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 0.75rem;
+  background-color: #000000;
+  border: 1px solid var(--wd-border);
+  color: var(--wd-text);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.wd-input:focus {
+  border-color: var(--wd-accent);
+}
+
+.wd-dropzone {
+  border: 1.5px dashed var(--wd-border-strong);
+  border-radius: 1rem;
+  background-color: #040406;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.wd-dropzone:hover,
+.wd-dropzone.is-dragover {
+  border-color: var(--wd-accent);
+  background-color: rgba(217, 119, 6, 0.05);
+}
+
+.wd-peer-card {
+  background-color: var(--wd-surface-2);
+  border: 1px solid var(--wd-border);
+  border-radius: 1rem;
+  padding: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.wd-peer-card:hover {
+  border-color: var(--wd-accent);
+  background-color: #121216;
+}
+
+.wd-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.wd-status-dot.is-connected {
+  background-color: var(--wd-ok);
+}
+
+.wd-status-dot.is-connecting {
+  background-color: var(--wd-accent-bright);
+  animation: wdPulse 1.4s ease-in-out infinite;
+}
+
+.wd-status-dot.is-offline {
+  background-color: var(--wd-danger);
+}
+
+@keyframes wdPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}

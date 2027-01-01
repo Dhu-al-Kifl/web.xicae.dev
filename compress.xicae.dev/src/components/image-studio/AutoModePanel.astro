@@ -1,0 +1,45 @@
+---
+// AutoModePanel.astro - 1-Click Automatic Optimization with Material 3 styling
+---
+
+<div id="panel-auto" class="space-y-4">
+  <div class="rounded-2xl bg-white/[0.02] border border-rose-500/15 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="space-y-1 text-center sm:text-left">
+      <div class="inline-flex items-center gap-2 text-xs font-mono text-[#f43f5e] font-semibold">
+        <span class="w-2 h-2 rounded-full bg-[#f43f5e] shadow-[0_0_8px_#f43f5e] animate-pulse"></span>
+        <span>Recommended One-Click Preset</span>
+      </div>
+      <h3 class="text-sm sm:text-base font-bold text-white">
+        Automatic WebP Optimization
+      </h3>
+      <p class="text-xs text-rose-200/70 max-w-md leading-relaxed">
+        Converts to modern WebP at 80% quality and strips EXIF metadata, preserving visual sharpness.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      id="btn-auto-optimize"
+      class="w-full sm:w-auto px-8 py-3 rounded-full btn-gradient-primary text-white font-semibold text-xs sm:text-sm tracking-wide transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2 min-h-[46px]"
+    >
+      <span class="text-base">⚡</span>
+      <span>Optimize Photo</span>
+    </button>
+  </div>
+
+  <!-- Specifications -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-rose-200/70">
+    <div class="flex items-center gap-2 p-3 rounded-2xl bg-white/[0.02] border border-rose-500/15">
+      <span class="text-emerald-400">✓</span>
+      <span>80% WebP Quality</span>
+    </div>
+    <div class="flex items-center gap-2 p-3 rounded-2xl bg-white/[0.02] border border-rose-500/15">
+      <span class="text-emerald-400">✓</span>
+      <span>GPS & EXIF Stripped</span>
+    </div>
+    <div class="flex items-center gap-2 p-3 rounded-2xl bg-white/[0.02] border border-rose-500/15">
+      <span class="text-emerald-400">✓</span>
+      <span>Fast Media Engine</span>
+    </div>
+  </div>
+</div>

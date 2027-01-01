@@ -1,0 +1,96 @@
+---
+// VideoResultCard.astro - Before/after size comparison, savings % badge (#48bb78), and download
+---
+
+<div
+  id="video-result-card"
+  class="hidden w-full rounded-[32px] bg-[#09090b]/90 border border-rose-500/20 p-5 sm:p-7 flex flex-col gap-6 backdrop-blur-2xl shadow-[0_20px_50px_rgba(8,2,5,0.7)] transition-all duration-300"
+  role="region"
+  aria-label="Compression Result"
+>
+  <!-- Card Header -->
+  <div class="flex items-center justify-between pb-3 border-b border-rose-500/15">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#48bb78]"></span>
+      <h3 class="text-xs sm:text-sm font-bold tracking-wide text-white uppercase font-mono">
+        Compression Complete
+      </h3>
+    </div>
+    <span id="result-engine-badge" class="px-3 py-1 rounded-full bg-white/[0.04] border border-rose-500/20 text-[10px] font-mono text-rose-200">
+      WebCodecs GPU
+    </span>
+  </div>
+
+  <!-- Before / After Size Comparison Block with Material 2xl Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+    <!-- Original Size -->
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-rose-500/15 flex flex-col gap-1">
+      <span class="text-[10px] font-mono uppercase text-rose-200/60">Original Size</span>
+      <span id="result-orig-size" class="text-base sm:text-lg font-mono font-bold text-white">0.0 MB</span>
+    </div>
+
+    <!-- Savings Badge in #48bb78 -->
+    <div class="p-4 rounded-2xl bg-[#48bb78]/10 border border-[#48bb78]/30 flex flex-col items-center justify-center text-center gap-0.5 shadow-[0_0_24px_rgba(72,187,120,0.15)]">
+      <span class="text-[10px] font-mono uppercase text-[#48bb78] font-bold">Reduction</span>
+      <span id="result-savings-percent" class="text-xl sm:text-2xl font-mono font-black text-[#48bb78]">
+        0% Smaller
+      </span>
+    </div>
+
+    <!-- Compressed Size -->
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-rose-500/15 flex flex-col gap-1">
+      <span class="text-[10px] font-mono uppercase text-rose-200/60">Compressed Size</span>
+      <span id="result-comp-size" class="text-base sm:text-lg font-mono font-bold text-rose-100">0.0 MB</span>
+    </div>
+  </div>
+
+  <!-- Primary Action & Secondary Actions with Material Pills -->
+  <div class="pt-2 border-t border-rose-500/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <button
+      type="button"
+      id="result-upload-another-btn"
+      class="text-xs font-mono text-rose-200/60 hover:text-white transition-colors cursor-pointer"
+    >
+      ← Upload another file
+    </button>
+
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+      <button
+        type="button"
+        id="result-vault-btn"
+        class="min-h-[46px] px-5 py-2.5 rounded-full bg-white/[0.04] hover:bg-rose-500/10 text-xs font-mono text-rose-200 border border-rose-500/20 transition-all cursor-pointer text-center"
+        title="Store locally in private offline vault"
+      >
+        Save to History
+      </button>
+
+      <button
+        type="button"
+        id="result-download-btn"
+        class="w-full sm:w-auto min-h-[46px] px-8 py-3 rounded-full bg-gradient-to-r from-[#48bb78] to-[#38a169] hover:scale-[1.02] active:scale-[0.98] text-white text-xs font-mono font-bold tracking-wider uppercase shadow-[0_4px_24px_rgba(72,187,120,0.35)] hover:shadow-[0_6px_32px_rgba(72,187,120,0.5)] transition-all cursor-pointer flex items-center justify-center gap-2"
+      >
+        <span>↓ Download Video</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { SoundSynthesizer } from '../../utils/audio-synthesizer';
+
+  document.getElementById('result-download-btn')?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('success');
+    window.dispatchEvent(new CustomEvent('video-studio:request-download', { bubbles: true }));
+  });
+
+  document.getElementById('result-vault-btn')?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    window.dispatchEvent(new CustomEvent('video-studio:save-vault', { bubbles: true }));
+  });
+
+  document.getElementById('result-upload-another-btn')?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    window.dispatchEvent(new CustomEvent('video-studio:request-reset', { bubbles: true }));
+  });
+</script>

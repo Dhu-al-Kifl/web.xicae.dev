@@ -1,0 +1,47 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import CuteLandscape from '../components/cute/CuteLandscape.astro';
+import CuteNavbar from '../components/home/CuteNavbar.astro';
+import CuteFooter from '../components/home/CuteFooter.astro';
+import LanguageHero from '../components/home/LanguageHero.astro';
+import IdeStackedPills from '../components/home/IdeStackedPills.astro';
+import { getIdeById } from '../data/ideList';
+
+const ide = getIdeById('lua')!;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": `${ide.name} — Xicae`,
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Write Lua scripts and run them in a browser notebook. Open a cell to see the code and its output."
+    }
+  ]
+};
+---
+
+<RootLayout title="Lua editor and playground | Xicae" description="Write Lua scripts and run them in a browser notebook. Open a cell to see the code and its output." forceTheme="dark">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <!-- Atmosphere -->
+  <CuteLandscape />
+
+  <!-- Navbar -->
+  <CuteNavbar />
+
+  <!-- Main Hero Flow -->
+  <main class="relative z-10 w-full flex flex-col items-center overflow-x-hidden min-h-[calc(100vh-140px)]">
+    <LanguageHero ide={ide} editorUrl="/editor/" />
+    <IdeStackedPills 
+      title="Instruments" 
+      subtitle="The silicon executes instructions without understanding or pity."
+      excludeId="lua" 
+    />
+  </main>
+
+  <CuteFooter />
+</RootLayout>

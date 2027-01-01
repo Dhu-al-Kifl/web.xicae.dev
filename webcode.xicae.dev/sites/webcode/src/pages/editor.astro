@@ -1,0 +1,39 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import IdeWorkbench from '../components/ide/IdeWorkbench.astro';
+
+// Structured Schema
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "WebCode Workspace",
+  "url": "https://webcode.xicae.dev/editor",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Modern Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "The WebCode Workspace. Write, run, and organize code directly in your browser."
+};
+---
+
+<RootLayout title="Code editor and notebook | WebCode" description="Edit files, run code and inspect output in WebCode. Rust execution uses Rust Playground with your permission." forceTheme="dark">
+  <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">WebCode IDE Workspace</h1>
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+
+
+  <!-- Single Full IDE View with Atmospheric Seasonal Aesthetic & OLED Toggle -->
+  <div class="relative z-10 w-full h-screen overflow-hidden bg-[var(--season-sky,#0b0f19)] text-white transition-colors duration-500">
+    <IdeWorkbench 
+      defaultLangId="javascript" 
+      defaultExtension=".js" 
+      defaultCode="// WebCode Multi-Language IDE\nconst runtime = 'WebCode Studio';\nconsole.log(`${runtime} online — JS, TS, Python, C/C++, Go, Rust, HTML, SQL`);" 
+      projectId="webcode"
+    />
+  </div>
+</RootLayout>

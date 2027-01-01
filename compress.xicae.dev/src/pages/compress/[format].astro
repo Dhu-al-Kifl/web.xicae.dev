@@ -1,0 +1,130 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ThreeBackground from '../../components/ThreeBackground.astro';
+import VideoStudio from '../../components/video-studio/VideoStudio.astro';
+import ImageStudio from '../../components/image-studio/ImageStudio.astro';
+import UniversalDropzone from '../../components/UniversalDropzone.astro';
+import AudioStudioView from '../../components/studio/AudioStudioView.astro';
+import ResultSection from '../../components/ResultSection.astro';
+import Footer from '../../components/Footer.astro';
+import { FORMAT_COMPRESSIONS } from '../../data/seo-matrix';
+import { generateSoftwareAppSchema, generateFaqSchema } from '../../utils/schema-generator';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  const EXTRA_FORMATS: Record<string, { name: string; category: 'video' | 'image' | 'audio'; description: string }> = {
+    webm: { name: 'WebM Video', category: 'video', description: 'Compress WebM clips with crisp frame quality and exact target size control.' },
+    avi: { name: 'AVI Video', category: 'video', description: 'Shrink legacy AVI video files into modern, share-ready sizes.' },
+    m4v: { name: 'M4V Video', category: 'video', description: 'Compress M4V video files while keeping audio and clarity intact.' },
+    gif: { name: 'Animated GIF', category: 'video', description: 'Optimize animated GIFs or shrink clip weight for fast loading.' },
+    jpg: { name: 'JPG Photo', category: 'image', description: 'Compress JPG photos cleanly with visual comparison and zero metadata leaks.' },
+    avif: { name: 'AVIF Image', category: 'image', description: 'Optimize next-gen AVIF photos with razor-sharp detail.' },
+    svg: { name: 'SVG Vector', category: 'image', description: 'Strip bloat and minify SVG graphics without altering a single curve.' },
+    m4a: { name: 'M4A Audio', category: 'audio', description: 'Compress and trim M4A voice and music files with loudness normalization.' },
+    flac: { name: 'FLAC Audio', category: 'audio', description: 'Compress or convert FLAC studio audio cleanly.' },
+    ogg: { name: 'OGG Audio', category: 'audio', description: 'Shrink OGG Vorbis audio tracks without losing punch.' },
+    aac: { name: 'AAC Audio', category: 'audio', description: 'Compress AAC audio streams to exact bitrate targets.' },
+  };
+
+  const matrixMap = new Map(FORMAT_COMPRESSIONS.map((f) => [f.format.toLowerCase(), f]));
+  const allFormats = Array.from(new Set([...matrixMap.keys(), ...Object.keys(EXTRA_FORMATS)]));
+
+  return allFormats.map((fmt) => {
+    const fromMatrix = matrixMap.get(fmt);
+    const extra = EXTRA_FORMATS[fmt];
+    const name = fromMatrix?.name || extra?.name || `${fmt.toUpperCase()} File`;
+    const category = fromMatrix?.category || extra?.category || 'video';
+    const description = fromMatrix?.description || extra?.description || `Compress ${fmt.toUpperCase()} files with exact size control and sharp quality.`;
+    const h1 = fromMatrix?.h1 || `${name} Compressor`;
+    const title = fromMatrix?.title || `${name} Compressor — compress.xicae.dev`;
+    const faqs = fromMatrix?.faqs || [
+      { q: `Does ${fmt.toUpperCase()} compression degrade quality?`, a: `Smart rate control strips invisible noise and metadata while preserving sharp visual fidelity.` },
+      { q: `Do I need an account or app install?`, a: `No accounts, no installs, no wait times. Drop your ${fmt.toUpperCase()} file and download the result.` },
+    ];
+    return {
+      params: { format: fmt },
+      props: { format: fmt, name, category, description, h1, title, faqs },
+    };
+  });
+}
+
+interface Props {
+  format: string;
+  name: string;
+  category: 'video' | 'image' | 'audio';
+  description: string;
+  h1: string;
+  title: string;
+  faqs: { q: string; a: string }[];
+}
+
+const { format, name, category, description, h1, title, faqs } = Astro.props;
+const currentUrl = `https://compress.xicae.dev/compress/${format}`;
+const appSchema = generateSoftwareAppSchema({ name: h1, url: currentUrl, description });
+const faqSchema = generateFaqSchema(faqs);
+const base = Astro.url.pathname.startsWith('/compress/') ? '/compress' : '';
+---
+
+<Layout title={title} description={description} canonical={currentUrl}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <ThreeBackground />
+  <Header />
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 relative z-10">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <nav class="flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+          <a href={`${base}/`} class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#10B981] uppercase font-bold">{format}</span>
+        </nav>
+
+        <a
+          href={`${base}/`}
+          class="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+        >
+          <span>←</span>
+          <span>All formats</span>
+        </a>
+      </div>
+
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-headline">
+          {h1}
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl leading-relaxed">
+          {description}
+        </p>
+      </div>
+    </div>
+
+    {category === 'video' && <VideoStudio format={format} />}
+    {category === 'image' && <ImageStudio />}
+    {category === 'audio' && (
+      <>
+        <UniversalDropzone isLaunchpad={false} />
+        <AudioStudioView />
+        <ResultSection />
+      </>
+    )}
+
+    <section class="pt-4 border-t border-white/10 space-y-3">
+      <h2 class="text-sm font-bold text-white tracking-tight">Quick Answers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {faqs.map((item) => (
+          <div class="p-4 rounded-2xl bg-[#09090b] border border-white/10 space-y-1.5">
+            <h3 class="text-xs font-bold text-white">{item.q}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer lang="en" />
+</Layout>

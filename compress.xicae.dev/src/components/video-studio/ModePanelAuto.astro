@@ -1,0 +1,38 @@
+---
+// ModePanelAuto.astro - Intelligent Smart Compress panel
+---
+
+<div id="mode-panel-auto" class="flex flex-col gap-5">
+  <div class="p-4 rounded-2xl bg-white/[0.02] border border-rose-500/15 flex flex-col gap-2">
+    <div class="flex items-center gap-2">
+      <span class="text-base">⚡</span>
+      <h4 class="text-xs font-mono font-bold text-white uppercase">Intelligent Automatic Mode</h4>
+    </div>
+    <p class="text-xs text-rose-200/70 leading-relaxed">
+      Analyzes video resolution, bitrate, and audio streams automatically. Applies optimal <span class="text-[#ffe4e6] font-mono">CRF 23</span> with a <span class="text-[#ffe4e6] font-mono">1080p limit</span> for the sweet spot between high clarity and minimal file size.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-3 gap-2 text-center text-xs font-mono">
+    <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-rose-500/15">
+      <span class="text-[10px] text-rose-200/60 block">Target Quality</span>
+      <span class="text-white font-bold">CRF 23</span>
+    </div>
+    <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-rose-500/15">
+      <span class="text-[10px] text-rose-200/60 block">Max Resolution</span>
+      <span class="text-white font-bold">1080p Full HD</span>
+    </div>
+    <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-rose-500/15">
+      <span class="text-[10px] text-rose-200/60 block">Hardware Speed</span>
+      <span class="text-[#48bb78] font-bold">WebCodecs GPU</span>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    id="auto-start-btn"
+    class="w-full py-3.5 rounded-full btn-gradient-primary active:scale-[0.99] text-white text-xs font-mono font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center justify-center gap-2"
+  >
+    <span>⚡ Smart Compress</span>
+  </button>
+</div>

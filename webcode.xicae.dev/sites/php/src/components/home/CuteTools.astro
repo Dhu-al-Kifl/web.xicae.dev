@@ -1,0 +1,220 @@
+---
+// CuteTools.astro — Xicae Platform Capabilities with Deep Gradient Deck (< 220 lines)
+const isSubpath = Astro.url.pathname.startsWith('/webcode') || !Astro.url.hostname.includes('webcode.');
+const base = isSubpath ? '/webcode' : '';
+---
+
+<section id="tools" class="relative z-10 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full select-none">
+  
+  <!-- Section Title -->
+  <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+    <div class="season-tools-pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-semibold mb-3 transition-all duration-700">
+      <span>Execution Architecture</span>
+    </div>
+    <h2 class="season-tools-title text-2xl sm:text-4xl font-extrabold tracking-tight mb-2 transition-colors duration-700">
+      Dedicated engineering sandboxes.
+    </h2>
+    <p class="season-tools-desc text-xs sm:text-sm font-normal text-zinc-400 transition-colors duration-700">
+      Engineered for instantaneous execution, sub-millisecond feedback, and deep data isolation.
+    </p>
+  </div>
+
+  <!-- Interactive Stack Container -->
+  <div class="relative w-full max-w-lg mx-auto h-[340px] sm:h-[350px] flex items-center justify-center">
+
+    <!-- Card 1: WebCode Studio -->
+    <div 
+      class="tool-stack-card season-tool-card absolute inset-0 rounded-3xl border p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between cursor-grab active:cursor-grabbing shadow-2xl"
+      data-index="0"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-lg">
+            ⚡
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
+            Dedicated Sandbox
+          </span>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-bold mb-2">
+          Sub-Millisecond Execution
+        </h3>
+        <p class="text-xs sm:text-sm leading-relaxed font-normal text-zinc-400">
+          Instantaneous execution for Python 3.12 with pre-configured numerical libraries and live reactive preview. Zero wait queues, zero cold starts.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-white/[0.08]">
+        <a 
+          href={`${base}/editor/`} 
+          class="season-card-btn inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-all active:scale-95 shadow-sm"
+        >
+          <span>Launch Studio</span>
+          <span>→</span>
+        </a>
+        <span class="text-[11px] font-mono font-normal text-zinc-500">1 / 4</span>
+      </div>
+    </div>
+
+    <!-- Card 2: Data Studio -->
+    <div 
+      class="tool-stack-card season-tool-card absolute inset-0 rounded-3xl border p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between cursor-grab active:cursor-grabbing shadow-2xl"
+      data-index="1"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-lg">
+            📊
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-wider">
+            ACID In-Memory
+          </span>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-bold mb-2">
+          In-Memory Relational Engine
+        </h3>
+        <p class="text-xs sm:text-sm leading-relaxed font-normal text-zinc-400">
+          High-throughput SQLite database engine operating with pure in-memory throughput. Query datasets, mount schemas, and persist binary snapshots.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-white/[0.08]">
+        <a 
+          href={`${base}/editor/?lang=sqlite`} 
+          class="season-card-btn inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-all active:scale-95 shadow-sm"
+        >
+          <span>Open Database Studio</span>
+          <span>→</span>
+        </a>
+        <span class="text-[11px] font-mono font-normal text-zinc-500">2 / 4</span>
+      </div>
+    </div>
+
+    <!-- Card 3: Polyglot Studio -->
+    <div 
+      class="tool-stack-card season-tool-card absolute inset-0 rounded-3xl border p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between cursor-grab active:cursor-grabbing shadow-2xl"
+      data-index="2"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-lg">
+            🧩
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase tracking-wider">
+            Direct Byte-Level
+          </span>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-bold mb-2">
+          Native Systems Compiler
+        </h3>
+        <p class="text-xs sm:text-sm leading-relaxed font-normal text-zinc-400">
+          Direct byte-level compilation and execution for C, C++, and systems languages with standard I/O streaming and instant diagnostics.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-white/[0.08]">
+        <a 
+          href={`${base}/editor/?lang=cpp`} 
+          class="season-card-btn inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-all active:scale-95 shadow-sm"
+        >
+          <span>Launch Systems Studio</span>
+          <span>→</span>
+        </a>
+        <span class="text-[11px] font-mono font-normal text-zinc-500">3 / 4</span>
+      </div>
+    </div>
+
+    <!-- Card 4: Local Disk Bridge -->
+    <div 
+      class="tool-stack-card season-tool-card absolute inset-0 rounded-3xl border p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between cursor-grab active:cursor-grabbing shadow-2xl"
+      data-index="3"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-lg">
+            📁
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-wider">
+            Hermetic Isolation
+          </span>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-bold mb-2">
+          Private Workspace Architecture
+        </h3>
+        <p class="text-xs sm:text-sm leading-relaxed font-normal text-zinc-400">
+          Dedicated high-frequency local workspace storage. Code, datasets, and execution traces stay completely isolated within your private device environment.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-white/[0.08]">
+        <a 
+          href={`${base}/projects/`} 
+          class="season-card-btn inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-all active:scale-95 shadow-sm"
+        >
+          <span>Workspace Manager</span>
+          <span>→</span>
+        </a>
+        <span class="text-[11px] font-mono font-normal text-zinc-500">4 / 4</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls & Indicator Pills -->
+  <div class="mt-6 flex flex-col items-center gap-3">
+    <div class="flex items-center gap-2">
+      <button id="tool-stack-prev" class="w-8 h-8 rounded-full bg-[#121215] hover:bg-[#1a1a1e] border border-white/[0.1] text-zinc-300 hover:text-white flex items-center justify-center active:scale-90 transition-all font-bold text-base cursor-pointer" title="Previous Card">
+        ‹
+      </button>
+
+      <!-- Selector Pills -->
+      <div id="tool-stack-pills" class="flex items-center gap-1 p-1 rounded-full bg-[#121215] border border-white/[0.08]">
+        <button data-target="0" class="tool-pill px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer text-zinc-400 hover:text-white">Compute</button>
+        <button data-target="1" class="tool-pill px-3 py-1 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white cursor-pointer">Database</button>
+        <button data-target="2" class="tool-pill px-3 py-1 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white cursor-pointer">Systems</button>
+        <button data-target="3" class="tool-pill px-3 py-1 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white cursor-pointer">Isolation</button>
+      </div>
+
+      <button id="tool-stack-next" class="w-8 h-8 rounded-full bg-[#121215] hover:bg-[#1a1a1e] border border-white/[0.1] text-zinc-300 hover:text-white flex items-center justify-center active:scale-90 transition-all font-bold text-base cursor-pointer" title="Next Card">
+        ›
+      </button>
+    </div>
+
+    <span class="text-[11px] font-mono text-zinc-500 flex items-center gap-1">
+      <span>Swipe card or use arrows</span>
+      <span>⇄</span>
+    </span>
+  </div>
+
+</section>
+
+<script src="../../engine/ui/toolStackController.ts"></script>
+
+<style>
+  .season-tools-pill {
+    background: var(--season-pill-bg);
+    color: var(--season-pill-text);
+    border-color: var(--season-card-border);
+  }
+  .season-tools-title {
+    color: var(--season-text-title);
+  }
+  .season-tool-card {
+    background: var(--season-card-bg);
+    border-color: var(--season-card-border);
+    box-shadow: var(--season-card-shadow);
+    color: var(--season-text-title);
+  }
+  .season-card-btn {
+    background: var(--season-accent-gradient);
+    color: var(--season-accent-text, #ffffff);
+  }
+  .tool-pill.active-pill {
+    background: var(--season-accent-gradient);
+    color: var(--season-accent-text, #ffffff);
+  }
+</style>

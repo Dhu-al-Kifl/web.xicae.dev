@@ -1,0 +1,367 @@
+@import "./compiled.css";
+
+@layer base {
+  :root {
+    --bg-base: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  /* ==========================================================================
+     Haunting Astronomical Moon Events (Solid Matte Dark)
+     ========================================================================== */
+  :root, html[data-season="full"], html[data-season="plain"] {
+    --season-sky: radial-gradient(ellipse 90% 65% at 50% -15%, rgba(99, 102, 241, 0.12) 0%, rgba(30, 27, 75, 0.04) 45%, rgba(0, 0, 0, 0) 80%), #000000;
+    --season-card-bg: #090a0f;
+    --season-card-border: rgba(255, 255, 255, 0.1);
+    --season-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    --season-accent: #818cf8;
+    --season-accent-gradient: linear-gradient(135deg, #a5b4fc, #6366f1);
+    --season-accent-text: #050609;
+    --season-pill-bg: linear-gradient(135deg, #131317 0%, #09090c 100%);
+    --season-pill-text: #e2e8f0;
+    --season-text-title: #ffffff;
+    --season-text-desc: #a1a1aa;
+    --season-corona: rgba(165, 180, 252, 0.45);
+    --stack-accent-rgb: 129, 140, 248;
+  }
+
+  html[data-season="half"] {
+    --season-sky: radial-gradient(ellipse 90% 65% at 50% -15%, rgba(148, 163, 184, 0.12) 0%, rgba(51, 65, 85, 0.03) 45%, rgba(0, 0, 0, 0) 80%), #000000;
+    --season-card-bg: #08090d;
+    --season-card-border: rgba(148, 163, 184, 0.14);
+    --season-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    --season-accent: #94a3b8;
+    --season-accent-gradient: linear-gradient(135deg, #e2e8f0, #64748b);
+    --season-accent-text: #050609;
+    --season-pill-bg: linear-gradient(135deg, #12141a 0%, #090a0d 100%);
+    --season-pill-text: #cbd5e1;
+    --season-text-title: #ffffff;
+    --season-text-desc: #a1a1aa;
+    --season-corona: rgba(148, 163, 184, 0.38);
+    --stack-accent-rgb: 148, 163, 184;
+  }
+
+  html[data-season="blood"] {
+    --season-sky: radial-gradient(ellipse 90% 65% at 50% -15%, rgba(185, 28, 28, 0.22) 0%, rgba(69, 10, 10, 0.06) 45%, rgba(0, 0, 0, 0) 80%), #000000;
+    --season-card-bg: #0d0707;
+    --season-card-border: rgba(239, 68, 68, 0.22);
+    --season-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    --season-accent: #ef4444;
+    --season-accent-gradient: linear-gradient(135deg, #f87171, #dc2626);
+    --season-accent-text: #ffffff;
+    --season-pill-bg: linear-gradient(135deg, #1a0d0d 0%, #0c0606 100%);
+    --season-pill-text: #fecaca;
+    --season-text-title: #ffffff;
+    --season-text-desc: #a1a1aa;
+    --season-corona: rgba(220, 38, 38, 0.65);
+    --stack-accent-rgb: 239, 68, 68;
+  }
+
+  html[data-season="dark"] {
+    --season-sky: radial-gradient(ellipse 90% 65% at 50% -15%, rgba(30, 27, 75, 0.1) 0%, rgba(15, 23, 42, 0.02) 45%, rgba(0, 0, 0, 0) 80%), #000000;
+    --season-card-bg: #06070a;
+    --season-card-border: rgba(255, 255, 255, 0.08);
+    --season-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.06);
+    --season-accent: #64748b;
+    --season-accent-gradient: linear-gradient(135deg, #94a3b8, #475569);
+    --season-accent-text: #ffffff;
+    --season-pill-bg: linear-gradient(135deg, #0e1014 0%, #07080a 100%);
+    --season-pill-text: #94a3b8;
+    --season-text-title: #ffffff;
+    --season-text-desc: #71717a;
+    --season-corona: rgba(71, 85, 105, 0.25);
+    --stack-accent-rgb: 100, 116, 139;
+  }
+
+  html[data-season="eclipse"] {
+    --season-sky: radial-gradient(ellipse 90% 65% at 50% -15%, rgba(217, 119, 6, 0.2) 0%, rgba(120, 53, 15, 0.05) 45%, rgba(0, 0, 0, 0) 80%), #000000;
+    --season-card-bg: #0c0906;
+    --season-card-border: rgba(245, 158, 11, 0.22);
+    --season-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    --season-accent: #f59e0b;
+    --season-accent-gradient: linear-gradient(135deg, #fbbf24, #d97706);
+    --season-accent-text: #181102;
+    --season-pill-bg: linear-gradient(135deg, #18130a 0%, #0d0a05 100%);
+    --season-pill-text: #fef3c7;
+    --season-text-title: #ffffff;
+    --season-text-desc: #a1a1aa;
+    --season-corona: rgba(245, 158, 11, 0.65);
+    --stack-accent-rgb: 245, 158, 11;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    background-color: #000000;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 1s ease, color 0.5s ease;
+  }
+}
+
+/* ==========================================================================
+   Solid Matte Dark Architecture (xicae.dev standard — zero glass blur)
+   ========================================================================== */
+.apple-liquid-glass,
+.apple-liquid-pill,
+.season-nav {
+  background: linear-gradient(135deg, #131317 0%, #09090c 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Minimalist scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+
+/* ==========================================================================
+   xicae.org Signature Notebook Cell Stack Architecture (100% Solid Opaque)
+   ========================================================================== */
+.notebook-stack-deck {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.cell-stack-wrapper {
+  width: 100%;
+  position: relative;
+  margin-top: -12px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.cell-stack-wrapper:first-child {
+  margin-top: 0;
+}
+
+.cell-stack-wrapper:nth-child(1) { z-index: 25; }
+.cell-stack-wrapper:nth-child(2) { z-index: 24; }
+.cell-stack-wrapper:nth-child(3) { z-index: 23; }
+.cell-stack-wrapper:nth-child(4) { z-index: 22; }
+.cell-stack-wrapper:nth-child(5) { z-index: 21; }
+.cell-stack-wrapper:nth-child(6) { z-index: 20; }
+.cell-stack-wrapper:nth-child(7) { z-index: 19; }
+.cell-stack-wrapper:nth-child(8) { z-index: 18; }
+.cell-stack-wrapper:nth-child(9) { z-index: 17; }
+.cell-stack-wrapper:nth-child(10) { z-index: 16; }
+
+.cell-stack-wrapper:hover,
+.cell-stack-wrapper:focus-within {
+  z-index: 55 !important;
+  transform: translateY(-5px);
+}
+
+.cell-stack-card {
+  width: 100%;
+  background: linear-gradient(155deg, #111115 0%, #08080a 50%, #030304 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.92), inset 0 1px 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cell-stack-wrapper:hover .cell-stack-card,
+.cell-stack-wrapper:focus-within .cell-stack-card {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.98), 0 0 20px rgba(255, 255, 255, 0.05) !important;
+}
+
+.cell-output-wrapper {
+  background: #030304 !important;
+  border-top: none !important;
+}
+
+.cell-textarea {
+  font-size: var(--cell-font-size, 13px) !important;
+}
+
+.cell-output-text {
+  font-size: calc(var(--cell-font-size, 13px) - 1px) !important;
+}
+
+/* Pitch Black Canvas Guarantee (#000000) */
+#desktop-workbench,
+.editor-workspace-stage,
+html:has(#desktop-workbench),
+body:has(#desktop-workbench) {
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+/* OLED Mode */
+html[data-oled="true"] #desktop-workbench,
+html[data-oled="true"] .editor-workspace-stage,
+html[data-oled="true"] .cell-stack-card,
+html[data-oled="true"] .cell-output-wrapper,
+html[data-oled="true"] body {
+  background-color: #000000 !important;
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* ==========================================================================
+   Smooth Hardware Spring Animations & Customize Hooks
+   ========================================================================== */
+:root {
+  --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spring-panel {
+  transition: opacity 0.24s var(--spring-ease), transform 0.28s var(--spring-ease) !important;
+  will-change: opacity, transform;
+}
+
+@keyframes tabFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-tab-enter {
+  animation: tabFadeSlideIn 0.22s var(--spring-ease) both;
+}
+
+html[data-accent] .cell-stack-wrapper:focus-within .cell-stack-card {
+  border-color: var(--ui-accent, rgba(255, 255, 255, 0.22)) !important;
+}
+
+html[data-word-wrap="false"] .cell-textarea {
+  white-space: pre !important;
+  overflow-x: auto !important;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spring-panel,
+  .cell-stack-wrapper,
+  .cell-stack-card {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Explicit Utilities for Enhanced Explorer, Menu Bar & Customize Panel */
+#bottom-panel-window {
+  max-width: 540px;
+  height: 380px;
+  max-height: 62vh;
+}
+@media (min-width: 768px) {
+  #bottom-panel-window { height: 330px; }
+}
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.max-w-\[125px\] { max-width: 125px; }
+.max-w-\[115px\] { max-width: 115px; }
+.max-w-\[110px\] { max-width: 110px; }
+.max-w-\[90px\] { max-width: 90px; }
+.mx-0\.5 { margin-left: 0.125rem; margin-right: 0.125rem; }
+.-translate-y-1\.5 { transform: translateY(-0.375rem); }
+.py-0\.2 { padding-top: 1px; padding-bottom: 1px; }
+.accent-emerald-500 { accent-color: #10b981; }
+
+.bg-\[\#090b12\] { background-color: #090b12; }
+.bg-\[\#0e1017\] { background-color: #0e1017; }
+.bg-\[\#0f131b\] { background-color: #0f131b; }
+.bg-\[\#0d111a\] { background-color: #0d111a; }
+.bg-white\/\[0\.025\] { background-color: rgba(255, 255, 255, 0.025); }
+.bg-emerald-950\/20 { background-color: rgba(2, 44, 34, 0.28); }
+.bg-blue-500\/25 { background-color: rgba(59, 130, 246, 0.25); }
+.border-white\/\[0\.06\] { border-color: rgba(255, 255, 255, 0.06); }
+.border-white\/\[0\.08\] { border-color: rgba(255, 255, 255, 0.08); }
+.border-blue-400\/35 { border-color: rgba(96, 165, 250, 0.35); }
+.border-emerald-500\/60 { border-color: rgba(16, 185, 129, 0.6); }
+
+.hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(255, 255, 255, 0.06); }
+.hover\:bg-white\/\[0\.09\]:hover { background-color: rgba(255, 255, 255, 0.09); }
+.hover\:bg-white\/\[0\.14\]:hover { background-color: rgba(255, 255, 255, 0.14); }
+.hover\:bg-white\/12:hover { background-color: rgba(255, 255, 255, 0.12); }
+.hover\:bg-blue-500\/25:hover { background-color: rgba(59, 130, 246, 0.25); }
+.hover\:bg-blue-500\/35:hover { background-color: rgba(59, 130, 246, 0.35); }
+.hover\:bg-emerald-500\/35:hover { background-color: rgba(16, 185, 129, 0.35); }
+
+/* Syntax & Accent Swatch Colors */
+.bg-\[\#58a6ff\] { background-color: #58a6ff; }
+.bg-\[\#7aa2f7\] { background-color: #7aa2f7; }
+.bg-\[\#61afef\] { background-color: #61afef; }
+.bg-\[\#bd93f9\] { background-color: #bd93f9; }
+.bg-\[\#a6e22e\] { background-color: #a6e22e; }
+.bg-\[\#e2e8f0\] { background-color: #e2e8f0; }
+.bg-\[\#818cf8\] { background-color: #818cf8; }
+.bg-\[\#10b981\] { background-color: #10b981; }
+.bg-\[\#f59e0b\] { background-color: #f59e0b; }
+.bg-\[\#22d3ee\] { background-color: #22d3ee; }
+.bg-\[\#fb7185\] { background-color: #fb7185; }
+
+/* Upgraded Black-Shade Chrome, Windows & IDE Editor Stage Utilities */
+.bg-\[\#050609\] { background-color: #050609; }
+.bg-\[\#06070b\] { background-color: #06070b; }
+.bg-\[\#07080c\] { background-color: #07080c; }
+.bg-\[\#08090d\] { background-color: #08090d; }
+.bg-\[\#090b10\] { background-color: #090b10; }
+.bg-\[\#0b0d13\] { background-color: #0b0d13; }
+.bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+.bg-white\/\[0\.08\] { background-color: rgba(255, 255, 255, 0.08); }
+.hover\:bg-white\/\[0\.07\]:hover { background-color: rgba(255, 255, 255, 0.07); }
+.hover\:bg-white\/\[0\.08\]:hover { background-color: rgba(255, 255, 255, 0.08); }
+.hover\:bg-white\/\[0\.12\]:hover { background-color: rgba(255, 255, 255, 0.12); }
+.hover\:bg-emerald-500\/25:hover { background-color: rgba(16, 185, 129, 0.25); }
+.hover\:bg-emerald-500\/30:hover { background-color: rgba(16, 185, 129, 0.30); }
+.hover\:bg-rose-500\/30:hover { background-color: rgba(244, 63, 94, 0.30); }
+.hover\:border-white\/25:hover { border-color: rgba(255, 255, 255, 0.25); }
+.border-l { border-left-width: 1px; }
+.pl-1\.5 { padding-left: 0.375rem; }
+.pt-14 { padding-top: 3.5rem; }
+.pb-28 { padding-bottom: 7rem; }
+.top-1\.5 { top: 0.375rem; }
+.right-1\.5 { right: 0.375rem; }
+.top-2\.5 { top: 0.625rem; }
+.bottom-16 { bottom: 4rem; }
+.min-w-\[26px\] { min-width: 26px; }
+.max-h-44 { max-height: 11rem; }
+.h-1\/2 { height: 50%; }
+.h-\[32rem\] { height: 32rem; }
+.max-h-\[28rem\] { max-height: 28rem; }
+.max-h-\[85vh\] { max-height: 85vh; }
+.text-rose-400\/70 { color: rgba(251, 113, 133, 0.7); }
+.z-\[90\] { z-index: 90; }
+.z-\[110\] { z-index: 110; }
+.z-\[120\] { z-index: 120; }
+.shadow-\[0_24px_70px_rgba\(0\,0\,0\,0\.95\)\] { box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95); }
+
+@media (min-width: 640px) {
+  .sm\:border-b-0 { border-bottom-width: 0; }
+  .sm\:max-h-none { max-height: none; }
+  .sm\:max-w-\[175px\] { max-width: 175px; }
+  .sm\:pt-18 { padding-top: 4.5rem; }
+}
+@media (min-width: 768px) {
+  .md\:top-3\.5 { top: 0.875rem; }
+}
+
+
+

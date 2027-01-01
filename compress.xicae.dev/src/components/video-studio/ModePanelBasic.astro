@@ -1,0 +1,66 @@
+---
+// ModePanelBasic.astro - 1 Quality Slider & Quick Target Size Presets
+---
+
+<div id="mode-panel-basic" class="hidden flex flex-col gap-6">
+  <!-- Quality Slider -->
+  <div class="flex flex-col gap-2.5">
+    <div class="flex items-center justify-between text-xs font-mono">
+      <label for="basic-crf-slider" class="text-rose-200 font-medium">Quality Profile</label>
+      <span id="basic-crf-label" class="text-[#f43f5e] font-bold">CRF 23 (Balanced)</span>
+    </div>
+    <input
+      type="range"
+      id="basic-crf-slider"
+      min="18"
+      max="32"
+      value="23"
+      step="1"
+      class="slider-mechanical w-full cursor-pointer accent-[#f43f5e]"
+      aria-label="Quality Slider"
+    />
+    <div class="flex justify-between text-[10px] font-mono text-rose-200/60">
+      <span>CRF 18 (Crisp)</span>
+      <span>CRF 23 (Balanced)</span>
+      <span>CRF 32 (Compact)</span>
+    </div>
+  </div>
+
+  <!-- Quick Target Size Presets with Material 24px/Rounded-2xl Cards -->
+  <div class="flex flex-col gap-2.5">
+    <div class="flex items-center justify-between text-xs font-mono">
+      <label class="text-rose-200 font-medium">Target Size (Optional Preset)</label>
+      <span class="text-rose-200/60 text-[11px]">Auto Bitrate Cap</span>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <button type="button" data-basic-target="8" class="basic-preset-btn p-3 rounded-2xl bg-white/[0.03] hover:bg-rose-500/10 border border-rose-500/15 text-left transition-all cursor-pointer group">
+        <div class="text-xs font-mono font-bold text-white group-hover:text-rose-100">8 MB</div>
+        <div class="text-[10px] font-mono text-rose-200/60">Discord Basic</div>
+      </button>
+      <button type="button" data-basic-target="16" class="basic-preset-btn p-3 rounded-2xl bg-white/[0.03] hover:bg-rose-500/10 border border-rose-500/15 text-left transition-all cursor-pointer group">
+        <div class="text-xs font-mono font-bold text-white group-hover:text-rose-100">16 MB</div>
+        <div class="text-[10px] font-mono text-rose-200/60">WhatsApp</div>
+      </button>
+      <button type="button" data-basic-target="25" class="basic-preset-btn p-3 rounded-2xl bg-white/[0.03] hover:bg-rose-500/10 border border-rose-500/15 text-left transition-all cursor-pointer group">
+        <div class="text-xs font-mono font-bold text-white group-hover:text-rose-100">25 MB</div>
+        <div class="text-[10px] font-mono text-rose-200/60 truncate">Discord / Email</div>
+      </button>
+      <button type="button" id="basic-clear-target-btn" class="p-3 rounded-2xl bg-white/[0.03] hover:bg-rose-500/10 border border-rose-500/15 text-center flex flex-col items-center justify-center transition-all cursor-pointer">
+        <div class="text-xs font-mono font-bold text-rose-200/60">Auto</div>
+        <div class="text-[10px] font-mono text-rose-200/60">No Target Cap</div>
+      </button>
+    </div>
+    <div id="basic-active-target-badge" class="hidden text-[11px] font-mono text-[#48bb78] flex items-center gap-1.5 mt-1">
+      <span>✓</span>
+      <span id="basic-target-text">Budgeted for 25MB limit (with 96.5% safety margin)</span>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    id="basic-start-btn"
+    class="w-full py-3.5 rounded-full btn-gradient-primary active:scale-[0.99] text-white text-xs font-mono font-bold tracking-wider uppercase transition-all cursor-pointer"
+  >
+    Compress Video
+  </button>
+</div>

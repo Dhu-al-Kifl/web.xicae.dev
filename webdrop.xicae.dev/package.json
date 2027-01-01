@@ -1,0 +1,33 @@
+{
+  "name": "webdrop-xicae-dev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WebDrop.Xicae.Dev \u2014 Private, zero-mobile-data local peer-to-peer file sharing studio",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "astro": "^7.3.8",
+    "fflate": "^0.8.3",
+    "lucide-astro": "^0.556.0",
+    "qrcode": "^1.5.4",
+    "typescript": "^5.8.2",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/cli": "^2.12.3",
+    "@types/node": "^24.19.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/ws": "^8.18.2",
+    "wrangler": "^4.160.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@10.6.1"
+}

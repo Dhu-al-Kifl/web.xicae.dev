@@ -1,0 +1,14 @@
+# Markdown — Xicae IDE
+
+> Real-time Markdown editor & preview.
+
+## Core Pages
+
+- [Markdown Home](https://markdown.xicae.dev/): Overview and launcher.
+- [Markdown Editor](https://markdown.xicae.dev/editor/): Browser-local code editor and runtime.
+
+## Related
+
+- [WebCode IDE](https://webcode.xicae.dev/): Unified multi-language editor and launcher for all 14 IDEs.
+- [Xicae Hub](https://xicae.dev/): Developer tools directory.
+- [api.xicae.dev](https://api.xicae.dev/llms.txt): WebMCP & discovery hub.

@@ -1,0 +1,314 @@
+---
+/**
+ * IdeStackedPills.astro
+ * Self-contained Stacked Pill Deck Architecture matching xicae.dev / xicae.org.
+ * Strictly < 220 lines.
+ */
+import { STANDALONE_IDES, type IdeConfig } from '../../data/ideList';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  ides?: IdeConfig[];
+  basePrefix?: string;
+  excludeId?: string;
+}
+
+const {
+  title = "Instruments",
+  subtitle = "The silicon executes instructions without understanding or pity.",
+  ides = STANDALONE_IDES,
+  basePrefix = "",
+  excludeId
+} = Astro.props;
+
+const filteredIdes = excludeId ? ides.filter(i => i.id !== excludeId) : ides;
+---
+
+<div class="pills-deck-container">
+  <!-- Section Title -->
+  <div class="deck-header">
+    <h2 class="deck-title">
+      {title}
+    </h2>
+    <p class="deck-subtitle">
+      {subtitle}
+    </p>
+  </div>
+
+  <!-- Stacked Pill Deck Architecture -->
+  <div class="module-pills-stack">
+    {filteredIdes.map((ide, index) => {
+      const liveUrl = `https://${ide.id}.xicae.dev`;
+      const localUrl = basePrefix ? `${basePrefix}/${ide.id}` : `/${ide.id}`;
+      return (
+        <a
+          href={liveUrl}
+          data-local-url={localUrl}
+          class="tool-stack-pill ide-stack-pill"
+          data-id={ide.id}
+          data-category="runtime"
+          data-text={`${ide.name} runtime ${ide.headline} ${ide.desc}`.toLowerCase()}
+          style={`--tool-accent: ${ide.accent}; --tool-glow: ${ide.glow}; z-index: ${30 - index};`}
+          data-astro-prefetch="hover"
+        >
+          <!-- Left: Number Badge + Details -->
+          <div class="pill-left-group">
+            <span
+              class="pill-index-badge"
+              style={`color: ${ide.accent}; border-color: ${ide.border}; background: ${ide.badgeBg};`}
+            >
+              {String(index + 1).padStart(2, '0')}
+            </span>
+
+            <div class="pill-text-group">
+              <div class="pill-title-row">
+                <span class="pill-icon">{ide.icon}</span>
+                <h3 class="pill-item-title">{ide.name}</h3>
+                <span class="pill-headline-sep">—</span>
+                <span class="pill-headline-text">{ide.headline}</span>
+              </div>
+              <p class="pill-item-desc">{ide.desc}</p>
+            </div>
+          </div>
+
+          <!-- Right: Launch Button -->
+          <div class="pill-right-group">
+            <span
+              class="pill-action-btn"
+              style={`background: ${ide.accent};`}
+            >
+              <span>Open</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .pills-deck-container {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  .deck-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .deck-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: clamp(1.2rem, 3vw, 1.45rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.35rem 0;
+  }
+
+  .deck-subtitle {
+    font-size: 0.82rem;
+    color: #94949e;
+    margin: 0 auto;
+    max-width: 480px;
+    line-height: 1.45;
+  }
+
+  .module-pills-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .tool-stack-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 66px;
+    padding: 0 1.65rem;
+    border-radius: 9999px;
+    margin-top: -12px;
+    background: linear-gradient(135deg, #131317 0%, #09090c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+    color: #FAF4E8;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, z-index 0.25s ease;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .tool-stack-pill:first-child {
+    margin-top: 0 !important;
+  }
+
+  .tool-stack-pill:hover {
+    transform: translateY(-5px) scale(1.012);
+    border-color: var(--tool-accent, #38BDF8) !important;
+    background: linear-gradient(135deg, #1d1d25 0%, #111116 100%);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.95), 0 0 26px var(--tool-glow, rgba(56, 189, 248, 0.25));
+    z-index: 60 !important;
+  }
+
+  .pill-left-group {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .pill-index-badge {
+    font-family: monospace;
+    font-size: 0.82rem;
+    font-weight: 800;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    border: 1px solid;
+  }
+
+  .pill-text-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    gap: 0.15rem;
+  }
+
+  .pill-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .pill-icon { font-size: 0.95rem; flex-shrink: 0; }
+  .pill-headline-sep { font-size: 0.72rem; color: #555555; flex-shrink: 0; }
+  .pill-item-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.25;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pill-headline-text {
+    font-size: 0.75rem;
+    color: #71717a;
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pill-item-desc {
+    font-size: 0.8rem;
+    color: #888888;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 480px;
+    line-height: 1.35;
+  }
+
+  .pill-right-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    margin-left: 1.25rem;
+  }
+
+  .pill-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.36rem 0.95rem;
+    border-radius: 9999px;
+    color: #040406;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .tool-stack-pill:hover .pill-action-btn {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+
+  @media (max-width: 680px) {
+    .pill-headline-sep,
+    .pill-headline-text {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tool-stack-pill {
+      height: 56px;
+      padding: 0 1rem;
+      margin-top: -10px;
+    }
+    .pill-left-group {
+      gap: 0.75rem;
+    }
+    .pill-index-badge {
+      width: 30px;
+      height: 30px;
+      font-size: 0.72rem;
+    }
+    .pill-item-title {
+      font-size: 0.94rem;
+    }
+    .pill-item-desc {
+      font-size: 0.75rem;
+      max-width: 220px;
+    }
+  }
+</style>
+
+<script>
+  function rewriteIdePillLinks() {
+    const h = window.location.hostname;
+    const isLocal = !(h === 'xicae.dev' || h.endsWith('.xicae.dev'));
+    if (!isLocal) return;
+    document.querySelectorAll('a.ide-stack-pill[data-local-url]').forEach((el) => {
+      const local = el.getAttribute('data-local-url');
+      if (local) el.setAttribute('href', local);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', rewriteIdePillLinks);
+  } else {
+    rewriteIdePillLinks();
+  }
+  document.addEventListener('astro:page-load', rewriteIdePillLinks);
+</script>

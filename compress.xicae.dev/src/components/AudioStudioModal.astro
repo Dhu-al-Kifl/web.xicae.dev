@@ -1,0 +1,277 @@
+---
+// AudioStudioModal.astro - Visual Audio Studio & Waveform Scrubber
+const bitrates = [
+  { val: 64000, label: '64k (Podcast)' },
+  { val: 128000, label: '128k (Standard)' },
+  { val: 192000, label: '192k (HQ)' },
+  { val: 320000, label: '320k (Audiophile)' }
+];
+---
+
+<div
+  id="audio-studio-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4 opacity-0 pointer-events-none transition-all duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Audio Studio Modal"
+>
+  <div class="relative w-full max-w-2xl bg-[#09090b] border border-white/10 rounded-2xl p-4 sm:p-6 shadow-[0_0_60px_rgba(0,0,0,0.9)] flex flex-col gap-4 max-h-[92vh] overflow-y-auto overflow-x-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+    <!-- Header -->
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/5">
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0"></span>
+        <h3 class="text-xs sm:text-sm font-bold tracking-wide text-white uppercase font-mono truncate">Audio Studio</h3>
+        <span class="px-2 py-0.5 rounded-lg bg-[#10B981]/15 border border-[#10B981]/30 text-[#ffffff] text-[10px] font-mono">WebAudio</span>
+      </div>
+      <button type="button" id="close-audio-studio-btn" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#d4c4b8] hover:text-white border border-white/5 flex items-center justify-center text-xs transition-colors cursor-pointer shrink-0" aria-label="Close Audio Studio">✕</button>
+    </div>
+
+    <!-- Waveform & Scrubber Track -->
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs font-mono">
+        <span class="text-[#a1a1aa] font-medium">Waveform • Drag to Crop</span>
+        <span id="audio-range-label" class="text-[#10B981] font-bold">00:00.0 ➔ 00:00.0</span>
+      </div>
+
+      <div class="relative rounded-xl bg-[#090807] border border-white/5 overflow-hidden p-2 select-none">
+        <canvas id="audio-studio-canvas" width="600" height="120" class="w-full h-28 block rounded-lg"></canvas>
+        <div id="audio-scrubber-track" class="absolute inset-x-2 inset-y-2 pointer-events-auto">
+          <div id="audio-handle-start" class="absolute top-0 bottom-0 w-4 -ml-2 cursor-ew-resize flex items-center justify-center z-20 group" tabindex="0" role="slider" aria-label="Trim Start Handle">
+            <div class="w-1.5 h-full bg-[#c85a3e] rounded-full group-hover:scale-125 transition-transform shadow-[0_0_12px_rgba(200,90,62,0.8)]"></div>
+          </div>
+          <div id="audio-handle-end" class="absolute top-0 bottom-0 w-4 -ml-2 cursor-ew-resize flex items-center justify-center z-20 group" tabindex="0" role="slider" aria-label="Trim End Handle">
+            <div class="w-1.5 h-full bg-[#10B981] rounded-full group-hover:scale-125 transition-transform shadow-[0_0_12px_rgba(16,185,129,0.8)]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audition Bar -->
+    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.02] border border-white/5">
+      <button type="button" id="audio-preview-btn" class="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#10B981]/20 hover:bg-[#10B981]/30 text-[#ffffff] border border-[#10B981]/30 text-xs font-mono font-medium tracking-wide uppercase transition-all cursor-pointer active:scale-95">
+        <span id="audio-play-icon">▶</span>
+        <span id="audio-play-text">Play Region</span>
+      </button>
+      <div class="flex items-center gap-2 text-xs font-mono text-[#a1a1aa]">
+        <span>Selection:</span>
+        <span id="audio-duration-label" class="text-white font-bold">0.0s</span>
+      </div>
+    </div>
+
+    <!-- Audio Settings Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+      <div class="flex flex-col gap-2">
+        <label class="text-xs font-mono text-[#d4c4b8] font-medium">Output Bitrate</label>
+        <div class="grid grid-cols-2 gap-1.5" role="group">
+          {bitrates.map((b, i) => (
+            <button type="button" data-bitrate={b.val} class={`audio-bitrate-btn py-1.5 px-2 rounded-xl text-[11px] font-mono border cursor-pointer transition-all ${i === 1 ? 'border-[#10B981]/40 bg-[#10B981]/20 text-[#ffffff] font-bold' : 'border-white/5 bg-white/[0.03] text-[#d4c4b8] hover:text-white'}`}>{b.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label class="text-xs font-mono text-[#d4c4b8] font-medium">Audio Filters</label>
+        <label class="flex items-center justify-between p-2 rounded-xl bg-white/[0.02] border border-white/5 cursor-pointer hover:bg-white/[0.04] transition-colors">
+          <div class="flex flex-col">
+            <span class="text-xs font-mono text-[#f7efe9] font-medium">Loudness Normalize</span>
+            <span class="text-[10px] font-mono text-[#a1a1aa]">-0.17 dBFS Peak / Anti-Clipping</span>
+          </div>
+          <input type="checkbox" id="audio-normalize-toggle" checked class="w-4 h-4 accent-[#10B981] cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between p-2 rounded-xl bg-white/[0.02] border border-white/5 cursor-pointer hover:bg-white/[0.04] transition-colors">
+          <div class="flex flex-col">
+            <span class="text-xs font-mono text-[#f7efe9] font-medium">Fade In / Fade Out</span>
+            <span class="text-[10px] font-mono text-[#a1a1aa]">Smooth 1s Cosine Envelopes</span>
+          </div>
+          <input type="checkbox" id="audio-fade-toggle" checked class="w-4 h-4 accent-[#10B981] cursor-pointer" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="pt-3 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <span id="audio-file-name" class="text-xs font-mono text-[#a1a1aa] truncate max-w-full">audio.mp3</span>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <button type="button" id="audio-studio-cancel-btn" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#d4c4b8] text-xs font-mono border border-white/5 transition-colors cursor-pointer text-center">Cancel</button>
+        <button type="button" id="audio-studio-apply-btn" class="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-gradient-to-r from-[#10B981] via-[#e87a62] to-[#c85a3e] hover:brightness-110 text-white text-xs font-mono font-bold tracking-wider uppercase shadow-[0_4px_20px_rgba(16,185,129,0.35)] transition-all cursor-pointer active:scale-95 text-center">Apply Settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { decodeAudioFile, extractWaveformPeaks, renderWaveformToCanvas, processAudioData, audioBufferToWav, AudioRegionPlayer, suspendAudioContext, closeAudioContext } from '../utils/audio-processor';
+  import { calculateSelectionTimes, computeHandleRatio } from '../utils/audio-studio-controller';
+  import { SoundSynthesizer } from '../utils/audio-synthesizer';
+
+  const modal = document.getElementById('audio-studio-modal');
+  const closeBtn = document.getElementById('close-audio-studio-btn');
+  const cancelBtn = document.getElementById('audio-studio-cancel-btn');
+  const applyBtn = document.getElementById('audio-studio-apply-btn');
+  const canvas = document.getElementById('audio-studio-canvas') as HTMLCanvasElement;
+  const track = document.getElementById('audio-scrubber-track');
+  const handleStart = document.getElementById('audio-handle-start');
+  const handleEnd = document.getElementById('audio-handle-end');
+  const rangeLabel = document.getElementById('audio-range-label');
+  const durationLabel = document.getElementById('audio-duration-label');
+  const fileNameLabel = document.getElementById('audio-file-name');
+  const previewBtn = document.getElementById('audio-preview-btn');
+  const playIcon = document.getElementById('audio-play-icon');
+  const playText = document.getElementById('audio-play-text');
+  const normalizeToggle = document.getElementById('audio-normalize-toggle') as HTMLInputElement;
+  const fadeToggle = document.getElementById('audio-fade-toggle') as HTMLInputElement;
+  const bitrateBtns = document.querySelectorAll<HTMLButtonElement>('.audio-bitrate-btn');
+
+  const player = new AudioRegionPlayer();
+  let currentBuffer: AudioBuffer | null = null;
+  let currentFile: File | null = null;
+  let peaks: Float32Array = new Float32Array(0);
+  let startRatio = 0, endRatio = 1, selectedBitrate = 128000;
+  let activeDrag: 'start' | 'end' | null = null;
+
+  function openModal() {
+    modal?.classList.remove('opacity-0', 'pointer-events-none');
+    modal?.classList.add('opacity-100', 'pointer-events-auto');
+    SoundSynthesizer.playPop();
+  }
+
+  async function closeModal() {
+    player.stop();
+    updatePlayBtnState(false);
+    await suspendAudioContext();
+    modal?.classList.add('opacity-0', 'pointer-events-none');
+    modal?.classList.remove('opacity-100', 'pointer-events-auto');
+  }
+
+  function updateHandlesUI() {
+    if (!handleStart || !handleEnd || !currentBuffer) return;
+    handleStart.style.left = `${startRatio * 100}%`;
+    handleEnd.style.left = `${endRatio * 100}%`;
+
+    const times = calculateSelectionTimes(startRatio, endRatio, currentBuffer.duration);
+    if (rangeLabel) rangeLabel.textContent = times.rangeText;
+    if (durationLabel) durationLabel.textContent = times.durationText;
+
+    if (canvas && peaks.length > 0) renderWaveformToCanvas(canvas, peaks, startRatio, endRatio);
+  }
+
+  function updatePlayBtnState(isPlaying: boolean) {
+    if (playIcon) playIcon.textContent = isPlaying ? '■' : '▶';
+    if (playText) playText.textContent = isPlaying ? 'STOP' : 'PLAY REGION';
+  }
+
+  handleStart?.addEventListener('pointerdown', (e) => { activeDrag = 'start'; (e.target as HTMLElement).setPointerCapture(e.pointerId); });
+  handleEnd?.addEventListener('pointerdown', (e) => { activeDrag = 'end'; (e.target as HTMLElement).setPointerCapture(e.pointerId); });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!activeDrag || !track || !currentBuffer) return;
+    const rect = track.getBoundingClientRect();
+    const updated = computeHandleRatio(e.clientX, rect, activeDrag, startRatio, endRatio);
+    startRatio = updated.startRatio;
+    endRatio = updated.endRatio;
+    updateHandlesUI();
+  });
+
+  window.addEventListener('pointerup', () => { activeDrag = null; });
+
+  previewBtn?.addEventListener('click', () => {
+    if (!currentBuffer) return;
+    if (player.isPlaying()) {
+      player.stop();
+      updatePlayBtnState(false);
+      return;
+    }
+    const times = calculateSelectionTimes(startRatio, endRatio, currentBuffer.duration);
+    updatePlayBtnState(true);
+    SoundSynthesizer.playPop();
+    player.play(currentBuffer, times.startSec, times.endSec, () => updatePlayBtnState(false));
+  });
+
+  bitrateBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedBitrate = parseInt(btn.getAttribute('data-bitrate') || '128000', 10);
+      bitrateBtns.forEach((b) => {
+        b.classList.remove('border-[#10B981]/40', 'bg-[#10B981]/20', 'text-[#ffffff]', 'font-bold');
+        b.classList.add('border-white/10', 'bg-white/[0.03]', 'text-[#d4c4b8]');
+      });
+      btn.classList.remove('border-white/10', 'bg-white/[0.03]', 'text-[#d4c4b8]');
+      btn.classList.add('border-[#10B981]/40', 'bg-[#10B981]/20', 'text-[#ffffff]', 'font-bold');
+      SoundSynthesizer.playPop();
+    });
+  });
+
+  applyBtn?.addEventListener('click', () => {
+    if (!currentBuffer || !currentFile) return;
+    const times = calculateSelectionTimes(startRatio, endRatio, currentBuffer.duration);
+    const normalize = normalizeToggle?.checked ?? true;
+    const fadeIn = fadeToggle?.checked ?? true;
+    const fadeOut = fadeToggle?.checked ?? true;
+
+    const processedBuffer = processAudioData(currentBuffer, {
+      startTime: times.startSec,
+      endTime: times.endSec,
+      normalize,
+      fadeIn,
+      fadeOut
+    });
+
+    const processedBlob = audioBufferToWav(processedBuffer);
+
+    window.dispatchEvent(new CustomEvent('compress:audio-applied', {
+      detail: {
+        startTime: times.startSec,
+        endTime: times.endSec,
+        duration: times.durationSec,
+        audioBitrate: selectedBitrate,
+        normalize,
+        fadeIn,
+        fadeOut,
+        processedBlob,
+        fileName: currentFile.name
+      },
+      bubbles: true
+    }));
+
+    SoundSynthesizer.playSuccess();
+    SoundSynthesizer.triggerHaptic('success');
+    window.dispatchEvent(new CustomEvent('compress:toast', {
+      detail: {
+        message: `Audio settings applied: ${times.rangeText} (${Math.round(selectedBitrate / 1000)}k)`,
+        type: 'success'
+      }
+    }));
+    closeModal();
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  cancelBtn?.addEventListener('click', closeModal);
+
+  async function loadAudioFile(file: File) {
+    currentFile = file;
+    if (fileNameLabel) fileNameLabel.textContent = file.name;
+    try {
+      currentBuffer = await decodeAudioFile(file);
+      peaks = extractWaveformPeaks(currentBuffer);
+      startRatio = 0;
+      endRatio = 1;
+      updateHandlesUI();
+      openModal();
+    } catch (err) {
+      console.warn('Audio decoding failed', err);
+    }
+  }
+
+  window.addEventListener('compress:open-audio-studio', openModal);
+  window.addEventListener('compress:file-loaded', ((e: CustomEvent) => {
+    const file = e.detail?.file as File;
+    if (file && e.detail?.category === 'audio') loadAudioFile(file);
+  }) as EventListener);
+  window.addEventListener('compress:file-removed', (async () => {
+    player.stop();
+    await closeAudioContext();
+    currentBuffer = null;
+    currentFile = null;
+    peaks = new Float32Array(0);
+    closeModal();
+  }) as EventListener);
+</script>

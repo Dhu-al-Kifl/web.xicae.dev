@@ -1,0 +1,42 @@
+---
+import "./notebook.css";
+---
+
+<main class="editor-workspace-stage w-full h-full overflow-hidden relative select-text flex flex-col items-center bg-black">
+
+  <!-- Interactive Notebook Cell Canvas (Centered, Scrollable) -->
+  <div id="cells-editor-stage" class="w-full h-full overflow-y-auto px-3 sm:px-6 pt-16 sm:pt-20 pb-32 flex flex-col items-center">
+    <div class="w-full max-w-3xl flex flex-col gap-2">
+
+      <!-- Executable Notebook Cells Container -->
+      <div id="notebook-cells-container" class="notebook-stack-deck w-full">
+        <!-- Cells rendered dynamically by notebookStudioController -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Headless Hooks (Preserves 100% engine, VFS & formatter compatibility without cluttering screen) -->
+  <div class="hidden" aria-hidden="true">
+    <div id="desktop-editor-container"></div>
+    <div id="desktop-editor-container-split"></div>
+    <div id="desktop-tabs-container"></div>
+    <div id="editor-focus-backdrop"></div>
+    <div id="editor-focus-lens"></div>
+    <div id="editor-breadcrumbs">
+      <span id="breadcrumb-filename"><span id="breadcrumb-file-icon"></span><span id="breadcrumb-file-name-text"></span></span>
+      <span id="breadcrumb-symbol-name"></span>
+      <button id="breadcrumb-history-btn" aria-hidden="true" tabindex="-1"></button>
+      <button id="breadcrumb-format-btn" aria-hidden="true" tabindex="-1"></button>
+    </div>
+  </div>
+
+</main>
+
+<style>
+  .editor-workspace-stage {
+    background-color: #000000 !important;
+    background-image: none !important;
+  }
+</style>
+

@@ -1,0 +1,275 @@
+---
+// ResultSection.astro - Completion metrics card & download showcase for compress.xicae.dev
+---
+
+<section
+  id="result-section"
+  class="hidden w-full flex-col gap-6 rounded-2xl p-5 sm:p-7 border border-white/5 bg-[#09090b]/80 backdrop-blur-xl shadow-2xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-300"
+  aria-label="Compression Results"
+>
+  <!-- Header Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/5">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.2)]">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-base sm:text-lg font-bold tracking-tight text-white font-mono flex items-center gap-2">
+          Compression Complete
+        </h2>
+        <p id="result-filename" class="text-xs font-mono text-[#a1a1aa] truncate max-w-xs sm:max-w-md">
+          filename_compressed.mp4
+        </p>
+      </div>
+    </div>
+
+    <!-- Status Badge -->
+    <div class="flex items-center gap-2 px-3 py-1 rounded-xl bg-white/[0.04] border border-white/5 text-xs font-mono text-[#d4c4b8]">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      <span>Fast • Optimized Processing</span>
+    </div>
+  </div>
+
+  <!-- Primary Metrics Showcase -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <!-- Storage Reduction Card -->
+    <div class="md:col-span-2 rounded-xl bg-white/[0.02] border border-white/5 p-5 flex flex-col justify-between gap-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">File Size</span>
+        <span
+          id="saved-percent-badge"
+          class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
+        >
+          SAVED 0%
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-baseline gap-3 sm:gap-6 font-mono">
+        <div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-wider">Original</div>
+          <div id="metrics-original-size" class="text-lg sm:text-2xl font-bold text-slate-400 line-through">
+            0 MB
+          </div>
+        </div>
+        <div class="text-xl sm:text-3xl text-emerald-400 font-light">→</div>
+        <div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-wider">Compressed</div>
+          <div id="metrics-compressed-size" class="text-2xl sm:text-3xl font-extrabold text-white">
+            0 MB
+          </div>
+        </div>
+      </div>
+
+      <div id="freed-bytes-label" class="text-xs font-mono text-emerald-400 font-medium">
+        0 MB freed from device storage
+      </div>
+    </div>
+
+    <!-- Technical Specs Tile -->
+    <div class="rounded-xl bg-white/[0.02] border border-white/5 p-5 flex flex-col justify-between gap-3 font-mono text-xs">
+      <span class="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Details</span>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">Format:</span>
+          <span id="metrics-format-badge" class="font-bold text-[#ffffff] uppercase">MP4</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">Dimensions:</span>
+          <span id="metrics-resolution" class="font-semibold text-white">1920 × 1080</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">Compression:</span>
+          <span id="metrics-ratio" class="font-semibold text-slate-300">0.00x</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">Engine:</span>
+          <span id="metrics-engine" class="font-semibold text-emerald-400">WebCodecs Fast Path</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary & Secondary Action Buttons -->
+  <div class="pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- Secondary Actions -->
+    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+      <button
+        type="button"
+        id="copy-data-url-btn"
+        class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#d4c4b8] hover:text-white border border-white/5 text-xs font-mono font-medium transition-all cursor-pointer active:scale-95"
+      >
+        Copy Link
+      </button>
+
+      <button
+        type="button"
+        id="save-to-device-btn"
+        class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#d4c4b8] hover:text-white border border-white/5 text-xs font-mono font-medium transition-all cursor-pointer active:scale-95"
+      >
+        Save As...
+      </button>
+
+      <button
+        type="button"
+        id="process-another-btn"
+        class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#a1a1aa] hover:text-[#f7efe9] border border-white/5 text-xs font-mono font-medium transition-all cursor-pointer active:scale-95"
+      >
+        Compress Another
+      </button>
+    </div>
+
+    <!-- Primary Action: Download -->
+    <button
+      type="button"
+      id="primary-download-btn"
+      class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-[#10B981] via-[#e87a62] to-[#c85a3e] hover:from-[#e87a62] hover:to-[#10B981] text-white text-xs font-mono font-bold tracking-wider uppercase shadow-[0_4px_24px_rgba(16,185,129,0.35)] hover:shadow-[0_6px_32px_rgba(16,185,129,0.5)] transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-2"
+    >
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+      </svg>
+      <span>Download File</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  import { SoundSynthesizer } from '../utils/audio-synthesizer';
+  import { downloadBlob } from '../utils/worker-bridge';
+  import { formatBytes } from '../utils/media-detection';
+
+  const resultSection = document.getElementById('result-section');
+  const filenameEl = document.getElementById('result-filename');
+  const savedPercentBadge = document.getElementById('saved-percent-badge');
+  const originalSizeEl = document.getElementById('metrics-original-size');
+  const compressedSizeEl = document.getElementById('metrics-compressed-size');
+  const freedBytesEl = document.getElementById('freed-bytes-label');
+  const formatBadge = document.getElementById('metrics-format-badge');
+  const resolutionEl = document.getElementById('metrics-resolution');
+  const ratioEl = document.getElementById('metrics-ratio');
+  const engineEl = document.getElementById('metrics-engine');
+
+  const downloadBtn = document.getElementById('primary-download-btn');
+  const copyDataUrlBtn = document.getElementById('copy-data-url-btn');
+  const saveToDeviceBtn = document.getElementById('save-to-device-btn');
+  const processAnotherBtn = document.getElementById('process-another-btn');
+
+  let currentBlob: Blob | null = null;
+  let currentFileName = 'compressed_output';
+
+  window.addEventListener('compress:job-complete', ((e: CustomEvent) => {
+    const data = e.detail;
+    if (!data || !data.blob) return;
+
+    currentBlob = data.blob;
+    currentFileName = data.fileName || 'compressed_output';
+
+    const origSize = data.originalSize || 0;
+    const compSize = data.compressedSize || currentBlob.size;
+    const savedPct = data.savedPercent ?? Math.max(0, Math.round((1 - compSize / Math.max(1, origSize)) * 100));
+    const freedBytes = Math.max(0, origSize - compSize);
+
+    if (filenameEl) filenameEl.textContent = currentFileName;
+    if (savedPercentBadge) savedPercentBadge.textContent = `SAVED ${savedPct}%`;
+    if (originalSizeEl) originalSizeEl.textContent = formatBytes(origSize);
+    if (compressedSizeEl) compressedSizeEl.textContent = formatBytes(compSize);
+    if (freedBytesEl) freedBytesEl.textContent = `${formatBytes(freedBytes)} freed from local storage`;
+
+    if (formatBadge) {
+      const ext = currentFileName.split('.').pop()?.toUpperCase() || 'FILE';
+      formatBadge.textContent = data.format ? `${data.format.toUpperCase()} // ${ext}` : ext;
+    }
+
+    if (resolutionEl) {
+      resolutionEl.textContent = data.width && data.height ? `${data.width} × ${data.height} PX` : 'NATIVE';
+    }
+
+    if (ratioEl) {
+      const ratio = origSize > 0 ? (compSize / origSize).toFixed(2) : '1.00';
+      ratioEl.textContent = `${ratio}x (${Math.round(parseFloat(ratio) * 100)}% of original)`;
+    }
+
+    if (engineEl) {
+      engineEl.textContent = data.engineUsed === 'webcodecs'
+        ? 'Hardware Accelerated'
+        : (data.engineUsed === 'ffmpeg' ? 'Software Transcoder' : 'Standard Compressor');
+    }
+
+    resultSection?.classList.remove('hidden');
+    resultSection?.classList.add('flex');
+
+    resultSection?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }) as EventListener);
+
+  window.addEventListener('compress:file-removed', () => {
+    currentBlob = null;
+    resultSection?.classList.add('hidden');
+    resultSection?.classList.remove('flex');
+  });
+
+  window.addEventListener('compress:start-job', () => {
+    resultSection?.classList.add('hidden');
+    resultSection?.classList.remove('flex');
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!currentBlob) return;
+    SoundSynthesizer.playSuccess();
+    SoundSynthesizer.triggerHaptic('success');
+    downloadBlob(currentBlob, currentFileName);
+  });
+
+  saveToDeviceBtn?.addEventListener('click', async () => {
+    if (!currentBlob) return;
+    SoundSynthesizer.playPop();
+
+    if ('showSaveFilePicker' in window) {
+      try {
+        const handle = await (window as any).showSaveFilePicker({
+          suggestedName: currentFileName
+        });
+        const writable = await handle.createWritable();
+        await writable.write(currentBlob);
+        await writable.close();
+        window.dispatchEvent(new CustomEvent('compress:toast', {
+          detail: { message: 'Saved successfully to device!', type: 'success' },
+          bubbles: true
+        }));
+        return;
+      } catch (err: any) {
+        if (err.name === 'AbortError') return;
+      }
+    }
+    downloadBlob(currentBlob, currentFileName);
+  });
+
+  copyDataUrlBtn?.addEventListener('click', () => {
+    if (!currentBlob) return;
+    SoundSynthesizer.playPop();
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result as string;
+      navigator.clipboard.writeText(dataUrl).then(() => {
+        window.dispatchEvent(new CustomEvent('compress:toast', {
+          detail: { message: 'Data URL copied to clipboard!', type: 'info' },
+          bubbles: true
+        }));
+      }).catch(() => {
+        window.dispatchEvent(new CustomEvent('compress:toast', {
+          detail: { message: 'Failed to copy to clipboard', type: 'error' },
+          bubbles: true
+        }));
+      });
+    };
+    reader.readAsDataURL(currentBlob);
+  });
+
+  processAnotherBtn?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    window.dispatchEvent(new CustomEvent('compress:file-removed', { bubbles: true }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

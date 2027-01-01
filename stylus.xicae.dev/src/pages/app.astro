@@ -1,0 +1,14 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import Header from '../components/Header.astro';
+import EditorWorkspace from '../components/EditorWorkspace.astro';
+---
+
+<RootLayout 
+  title="Stylus — Workspace"
+  description="Block notes, tables, Kanban boards, and math."
+  isApp={true}
+>
+  <Header isApp={true} />
+  <EditorWorkspace />
+</RootLayout>

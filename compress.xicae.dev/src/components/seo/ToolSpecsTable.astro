@@ -1,0 +1,115 @@
+---
+interface Props {
+  preset: {
+    category: string;
+    mediaType: string;
+    inputFormat: string;
+    outputFormat: string;
+    targetSizeBytes?: number | null;
+    targetWidth?: number | null;
+    targetHeight?: number | null;
+    aspectRatio?: string | null;
+    fps?: number | null;
+    audioBitrate?: number | null;
+  };
+}
+
+const { preset } = Astro.props;
+
+const sizeLabel = preset.targetSizeBytes
+  ? preset.targetSizeBytes >= 1048576
+    ? `${(preset.targetSizeBytes / (1024 * 1024)).toFixed(0)} MB`
+    : `${(preset.targetSizeBytes / 1024).toFixed(0)} KB`
+  : 'Adaptive Dynamic Rate';
+
+const resolutionLabel = preset.targetWidth && preset.targetHeight
+  ? `${preset.targetWidth} × ${preset.targetHeight} px`
+  : preset.aspectRatio ? `${preset.aspectRatio} Ratio` : 'Preserves Original';
+
+const engineType = preset.mediaType === 'video'
+  ? 'Video Transcoder'
+  : preset.mediaType === 'pdf'
+    ? 'PDF Downsampler'
+    : preset.mediaType === 'audio'
+      ? 'Audio Processor'
+      : 'Image Compressor';
+---
+
+<section 
+  class="seo-deferred-section p-6 sm:p-8 rounded-3xl bg-[#1b0710]/70 border border-rose-500/20 backdrop-blur-xl space-y-8"
+  aria-labelledby="technical-specs-heading"
+>
+  <!-- Technical Specifications Header -->
+  <div class="space-y-1">
+    <h2 id="technical-specs-heading" class="text-xl sm:text-2xl font-bold text-white font-headline">
+      Technical Encoding Specifications
+    </h2>
+    <p class="text-xs sm:text-sm text-[#fecdd3]/70 font-sans">
+      Deterministic encoding parameters optimized for visual clarity, audio fidelity, and target file size.
+    </p>
+  </div>
+
+  <!-- Detailed Metric Grid -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 text-xs font-mono">
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+      <span class="text-[#fecdd3]/60 text-[11px] block uppercase">Input Spec</span>
+      <span class="text-white font-bold uppercase">{preset.inputFormat} Container</span>
+    </div>
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+      <span class="text-[#fecdd3]/60 text-[11px] block uppercase">Target Container</span>
+      <span class="text-white font-bold uppercase">{preset.outputFormat}</span>
+    </div>
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+      <span class="text-[#fecdd3]/60 text-[11px] block uppercase">Maximum Target</span>
+      <span class="text-rose-300 font-bold">{sizeLabel}</span>
+    </div>
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+      <span class="text-[#fecdd3]/60 text-[11px] block uppercase">Resolution Filter</span>
+      <span class="text-white font-bold">{resolutionLabel}</span>
+    </div>
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+      <span class="text-[#fecdd3]/60 text-[11px] block uppercase">Processing Engine</span>
+      <span class="text-white font-bold">{engineType}</span>
+    </div>
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+      <span class="text-[#fecdd3]/60 text-[11px] block uppercase">Data Policy</span>
+      <span class="text-emerald-400 font-bold">Xicae Media Standard</span>
+    </div>
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+      <span class="text-[#fecdd3]/60 text-[11px] block uppercase">Storage Model</span>
+      <span class="text-white font-bold">Isolated Workspace</span>
+    </div>
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+      <span class="text-[#fecdd3]/60 text-[11px] block uppercase">Compliance</span>
+      <span class="text-white font-bold">Standard ISO Base</span>
+    </div>
+  </div>
+
+  <!-- Recommended Usage & Quality Guidelines -->
+  <div class="space-y-3 pt-2">
+    <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">
+      Encoding & Compression Guidelines
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#fecdd3]/80">
+      <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+        <span class="text-white font-semibold font-mono text-[11px] block">Rate Control</span>
+        <p class="leading-relaxed text-[#fecdd3]/70">Two-pass rate factor targeting eliminates high-frequency noise while retaining crisp edge contrast.</p>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+        <span class="text-white font-semibold font-mono text-[11px] block">Container Standards</span>
+        <p class="leading-relaxed text-[#fecdd3]/70">Produces strict ISO-compliant containers compatible across modern media players and mobile operating systems.</p>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+        <span class="text-white font-semibold font-mono text-[11px] block">Data Handling</span>
+        <p class="leading-relaxed text-[#fecdd3]/70">All operations follow our clean privacy principles. Review our complete data handling terms at <a href="https://xicae.com/privacy" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline hover:text-rose-300">xicae.com/privacy</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .seo-deferred-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 350px;
+  }
+</style>

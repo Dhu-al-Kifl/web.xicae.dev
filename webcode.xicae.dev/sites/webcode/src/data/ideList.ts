@@ -1,0 +1,277 @@
+export interface IdeConfig {
+  id: string;
+  name: string;
+  version: string;
+  headline: string;
+  desc: string;
+  icon: string;
+  accent: string;
+  glow: string;
+  border: string;
+  badgeBg: string;
+  ext: string;
+  langId: string;
+  capsuleFile: string;
+  capsuleSnippet: string;
+  capsuleOutput: string;
+  defaultCode: string;
+}
+
+export const STANDALONE_IDES: IdeConfig[] = [
+  {
+    id: 'python',
+    name: 'Python',
+    version: 'Python',
+    headline: "Indentation errors receive no sympathy.",
+    desc: "The interpreter advances line by line until it breaks or finishes. We do not care what you calculate.",
+    icon: '🐍',
+    accent: '#38BDF8',
+    glow: 'rgba(56, 189, 248, 0.22)',
+    border: 'rgba(56, 189, 248, 0.3)',
+    badgeBg: 'rgba(56, 189, 248, 0.1)',
+    ext: '.py',
+    langId: 'python',
+    capsuleFile: 'pipeline.py',
+    capsuleSnippet: `import numpy as np\nmatrix = np.random.randn(1000, 4)\nprint(f"Computed {len(matrix)} vectors.")`,
+    capsuleOutput: 'Computed 1000 vectors.',
+    defaultCode: `def fibonacci(n):\n    res = [0, 1]\n    for _ in range(2, n):\n        res.append(res[-1] + res[-2])\n    return res[:n]\n\nprint("Fibonacci sequence:", fibonacci(10))\nprint("Sum:", sum(fibonacci(10)))`
+  },
+  {
+    id: 'sqlite',
+    name: 'SQLite',
+    version: 'SQLite',
+    headline: 'Tables committed directly to memory.',
+    desc: 'B-trees and row pointers written to silicon. We do not inspect your records, and we do not store your queries.',
+    icon: '🗄️',
+    accent: '#60A5FA',
+    glow: 'rgba(96, 165, 250, 0.22)',
+    border: 'rgba(96, 165, 250, 0.3)',
+    badgeBg: 'rgba(96, 165, 250, 0.1)',
+    ext: '.sql',
+    langId: 'sqlite',
+    capsuleFile: 'schema.sql',
+    capsuleSnippet: `CREATE TABLE records (id INT, hash TEXT);\nINSERT INTO records VALUES (1, '0xDEADBEEF');\nSELECT * FROM records;`,
+    capsuleOutput: '1 | 0xDEADBEEF (1 row committed)',
+    defaultCode: `CREATE TABLE developers (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  role TEXT NOT NULL,\n  xp INTEGER DEFAULT 0\n);\n\nINSERT INTO developers (name, role, xp) VALUES\n  ('Ada Lovelace', 'Pioneer', 9999),\n  ('Alan Turing', 'Architect', 9500),\n  ('Linus Torvalds', 'Kernel', 9200);\n\nSELECT * FROM developers ORDER BY xp DESC;`
+  },
+  {
+    id: 'cpp',
+    name: 'C++',
+    version: 'C++',
+    headline: 'Undefined behavior is your consequence.',
+    desc: 'Raw pointers and memory offsets. If you corrupt the heap, the machine will crash without warning.',
+    icon: '⚙️',
+    accent: '#818CF8',
+    glow: 'rgba(129, 140, 248, 0.22)',
+    border: 'rgba(129, 140, 248, 0.3)',
+    badgeBg: 'rgba(129, 140, 248, 0.1)',
+    ext: '.cpp',
+    langId: 'cpp',
+    capsuleFile: 'main.cpp',
+    capsuleSnippet: `#include <iostream>\nint main() {\n    std::cout << "Direct memory mapped execution\\n";\n    return 0;\n}`,
+    capsuleOutput: 'Direct memory mapped execution',
+    defaultCode: `#include <iostream>\n#include <vector>\n#include <numeric>\n\nint main() {\n    std::vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};\n    int sum = std::accumulate(nums.begin(), nums.end(), 0);\n    std::cout << "Sum: " << sum << std::endl;\n    return 0;\n}`
+  },
+  {
+    id: 'c',
+    name: 'C',
+    version: 'C',
+    headline: "The CPU executes. It does not know your name.",
+    desc: 'Byte boundaries, memory registers, and SIGSEGV. You write the address; the hardware obeys.',
+    icon: '🔤',
+    accent: '#94A3B8',
+    glow: 'rgba(148, 163, 184, 0.22)',
+    border: 'rgba(148, 163, 184, 0.3)',
+    badgeBg: 'rgba(148, 163, 184, 0.1)',
+    ext: '.c',
+    langId: 'c',
+    capsuleFile: 'kernel.c',
+    capsuleSnippet: `#include <stdio.h>\nint main(void) {\n    printf("Instruction pointer advanced\\n");\n    return 0;\n}`,
+    capsuleOutput: 'Instruction pointer advanced',
+    defaultCode: `#include <stdio.h>\n\nint main(void) {\n    printf("C Execution Runtime\\n");\n    for (int i = 1; i <= 5; i++) {\n        printf("Step %d: operational\\n", i);\n    }\n    return 0;\n}`
+  },
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    version: 'JavaScript',
+    headline: 'The event loop does not pause for errors.',
+    desc: 'Unchecked type coercion and dynamic evaluation. Throw what you want; the engine consumes it.',
+    icon: '⚡',
+    accent: '#FACC15',
+    glow: 'rgba(250, 204, 21, 0.22)',
+    border: 'rgba(250, 204, 21, 0.3)',
+    badgeBg: 'rgba(250, 204, 21, 0.1)',
+    ext: '.js',
+    langId: 'javascript',
+    capsuleFile: 'runtime.js',
+    capsuleSnippet: `const stack = Array.from({length: 5}, (_, i) => i ** 3);\nconsole.log("Evaluated:", stack);`,
+    capsuleOutput: 'Evaluated: [0, 1, 8, 27, 64]',
+    defaultCode: `const items = [10, 25, 40, 55, 70];\nconst squared = items.map(n => n ** 2);\nconsole.log("Original:", items);\nconsole.log("Squared:", squared);\nconsole.log("Sum:", squared.reduce((a, b) => a + b, 0));`
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    version: 'TypeScript',
+    headline: 'Satisfy the contract or remain uncompiled.',
+    desc: 'Strict structural types. An artificial boundary for those who do not trust their own logic.',
+    icon: '🔷',
+    accent: '#38BDF8',
+    glow: 'rgba(56, 189, 248, 0.22)',
+    border: 'rgba(56, 189, 248, 0.3)',
+    badgeBg: 'rgba(56, 189, 248, 0.1)',
+    ext: '.ts',
+    langId: 'typescript',
+    capsuleFile: 'types.ts',
+    capsuleSnippet: `type Result<T> = { ok: true; val: T } | { ok: false; err: string };\nconst res: Result<number> = { ok: true, val: 42 };`,
+    capsuleOutput: '{ ok: true, val: 42 }',
+    defaultCode: `interface NodeRecord {\n  id: string;\n  healthy: boolean;\n}\n\nconst record: NodeRecord = { id: "node_01", healthy: true };\nconsole.log("Verified:", record);`
+  },
+  {
+    id: 'bash',
+    name: 'Bash',
+    version: 'Bash',
+    headline: 'Every complaint belongs in /dev/null.',
+    desc: 'Piped streams, standard file descriptors, and exit codes. Output emitted without conversation.',
+    icon: '🐚',
+    accent: '#4ADE80',
+    glow: 'rgba(74, 222, 128, 0.22)',
+    border: 'rgba(74, 222, 128, 0.3)',
+    badgeBg: 'rgba(74, 222, 128, 0.1)',
+    ext: '.sh',
+    langId: 'shell',
+    capsuleFile: 'script.sh',
+    capsuleSnippet: `find . -name "*.log" > /dev/null 2>&1\necho "Standard streams redirected."`,
+    capsuleOutput: 'Standard streams redirected.',
+    defaultCode: `#!/bin/bash\necho "Initializing shell workspace..."\nfor step in 1 2 3; do\n  echo "Step $step: OK"\ndone\necho "Execution complete."`
+  },
+  {
+    id: 'go',
+    name: 'Go',
+    version: 'Go',
+    headline: 'Channels block until ready.',
+    desc: 'Routines scheduled against the clock. Minimalist syntax that explains nothing to observers.',
+    icon: '🐹',
+    accent: '#22D3EE',
+    glow: 'rgba(34, 211, 238, 0.22)',
+    border: 'rgba(34, 211, 238, 0.3)',
+    badgeBg: 'rgba(34, 211, 238, 0.1)',
+    ext: '.go',
+    langId: 'go',
+    capsuleFile: 'main.go',
+    capsuleSnippet: `package main\nimport "fmt"\nfunc main() {\n    fmt.Println("Channel closed without leaks.")\n}`,
+    capsuleOutput: 'Channel closed without leaks.',
+    defaultCode: `package main\n\nimport "fmt"\n\nfunc main() {\n    messages := []string{"Go", "Concurrency", "WASM"}\n    for i, msg := range messages {\n        fmt.Printf("[%d] %s ready\\n", i+1, msg)\n    }\n}`
+  },
+  {
+    id: 'rust',
+    name: 'Rust',
+    version: 'Rust',
+    headline: 'The borrow checker negotiates with no one.',
+    desc: 'Lifetimes strictly enforced by the compiler. Write valid references or cease execution.',
+    icon: '🦀',
+    accent: '#FB923C',
+    glow: 'rgba(251, 146, 60, 0.22)',
+    border: 'rgba(251, 146, 60, 0.3)',
+    badgeBg: 'rgba(251, 146, 60, 0.1)',
+    ext: '.rs',
+    langId: 'rust',
+    capsuleFile: 'lib.rs',
+    capsuleSnippet: `fn process<'a>(s: &'a str) -> &'a str { s }\nfn main() { println!("0 dangling references."); }`,
+    capsuleOutput: '0 dangling references.',
+    defaultCode: `fn main() {\n    let items = vec![1, 2, 3, 4, 5];\n    let doubled: Vec<i32> = items.iter().map(|&x| x * 2).collect();\n    println!("Rust items: {:?}", doubled);\n}`
+  },
+  {
+    id: 'html',
+    name: 'Web',
+    version: 'Web',
+    headline: 'The canvas paints reality.',
+    desc: 'Document nodes rendered to raw pixels. If the layout breaks, your markup is wrong.',
+    icon: '🌐',
+    accent: '#F97316',
+    glow: 'rgba(249, 115, 22, 0.22)',
+    border: 'rgba(249, 115, 22, 0.3)',
+    badgeBg: 'rgba(249, 115, 22, 0.1)',
+    ext: '.html',
+    langId: 'html',
+    capsuleFile: 'index.html',
+    capsuleSnippet: `<!DOCTYPE html>\n<style>body { background: #000; color: #fff; }</style>\n<h1>Zero reflow penalty</h1>`,
+    capsuleOutput: 'Painted at display refresh rate',
+    defaultCode: `<!DOCTYPE html>\n<html>\n<body style="font-family:system-ui;text-align:center;padding:40px;background:#050508;color:#fff;">\n  <h2>⚡ Live Web Preview</h2>\n  <p>Instant changes with hot reload.</p>\n  <button onclick="alert('Interactive Canvas Active')" style="background:#3b82f6;color:white;border:none;padding:8px 16px;border-radius:99px;cursor:pointer;">Click Me</button>\n</body>\n</html>`
+  },
+  {
+    id: 'lua',
+    name: 'Lua',
+    version: 'Lua',
+    headline: 'Compact, unyielding bytecode.',
+    desc: 'Tables indexed from one. Three hundred kilobytes of silicon obedience with zero excess.',
+    icon: '🌙',
+    accent: '#A78BFA',
+    glow: 'rgba(167, 139, 250, 0.22)',
+    border: 'rgba(167, 139, 250, 0.3)',
+    badgeBg: 'rgba(167, 139, 250, 0.1)',
+    ext: '.lua',
+    langId: 'lua',
+    capsuleFile: 'script.lua',
+    capsuleSnippet: `local t = { 10, 20, 30 }\nprint("Table indexed from 1 as intended.")`,
+    capsuleOutput: 'Table indexed from 1 as intended.',
+    defaultCode: `function factorial(n)\n  if n == 0 then return 1 else return n * factorial(n - 1) end\nend\nprint("Factorial of 6 is: " .. factorial(6))`
+  },
+  {
+    id: 'ruby',
+    name: 'Ruby',
+    version: 'Ruby',
+    headline: 'Every block yields to the inevitable.',
+    desc: 'Pure object trees and method dispatches. Clean execution that requires no approval.',
+    icon: '💎',
+    accent: '#F87171',
+    glow: 'rgba(248, 113, 113, 0.22)',
+    border: 'rgba(248, 113, 113, 0.3)',
+    badgeBg: 'rgba(248, 113, 113, 0.1)',
+    ext: '.rb',
+    langId: 'ruby',
+    capsuleFile: 'runner.rb',
+    capsuleSnippet: `[1, 2, 3].map { |x| x ** 2 }.tap { |r| puts "Output: #{r}" }`,
+    capsuleOutput: 'Output: [1, 4, 9]',
+    defaultCode: `items = ["ruby", "systems", "workspace"]\ncapitalized = items.map(&:capitalize)\nputs "Transformed: #{capitalized.join(', ')}"`
+  },
+  {
+    id: 'php',
+    name: 'PHP',
+    version: 'PHP',
+    headline: 'The web moves while theorists talk.',
+    desc: 'Direct script execution against incoming state. Unapologetic processing for practical outcomes.',
+    icon: '🐘',
+    accent: '#C084FC',
+    glow: 'rgba(192, 132, 252, 0.22)',
+    border: 'rgba(192, 132, 252, 0.3)',
+    badgeBg: 'rgba(192, 132, 252, 0.1)',
+    ext: '.php',
+    langId: 'php',
+    capsuleFile: 'index.php',
+    capsuleSnippet: `<?php\n$map = ['a' => 1, 'b' => 2];\necho "Processed " . count($map) . " entries.";`,
+    capsuleOutput: 'Processed 2 entries.',
+    defaultCode: `<?php\n$items = ["Apple", "Banana", "Cherry"];\n$upper = array_map('strtoupper', $items);\necho "PHP Result: " . implode(", ", $upper) . "\\n";`
+  },
+  {
+    id: 'markdown',
+    name: 'Markdown',
+    version: 'Markdown',
+    headline: 'Raw glyphs on a dark void.',
+    desc: 'Hashes, dashes, and plain text. Words recorded where no third party can claim ownership.',
+    icon: '📝',
+    accent: '#2DD4BF',
+    glow: 'rgba(45, 212, 191, 0.22)',
+    border: 'rgba(45, 212, 191, 0.3)',
+    badgeBg: 'rgba(45, 212, 191, 0.1)',
+    ext: '.md',
+    langId: 'markdown',
+    capsuleFile: 'notes.md',
+    capsuleSnippet: `# Notes\\n- [x] Transmits nothing\\n- [x] Pure plain text`,
+    capsuleOutput: 'Rendered 2 checklist items',
+    defaultCode: `# Workspace Notes\n\n- [x] Multi-runtime execution\n- [x] Isolated workspace\n- [x] Fast execution\n\n> "Simplicity is prerequisite for reliability."`
+  }
+];
+
+export function getIdeById(id: string): IdeConfig | undefined {
+  return STANDALONE_IDES.find((item) => item.id === id);
+}

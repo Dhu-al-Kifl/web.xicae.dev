@@ -1,0 +1,31 @@
+# Build outputs
+dist/
+.astro/
+.wrangler/
+
+# Dependencies
+node_modules/
+
+# Environment and local files
+.env
+.env.*
+!.env.example
+
+# OS and Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Tauri & Rust build artifacts
+src-tauri/target/
+src-tauri/gen/schemas/
+.gradle/
+*.jks
+*.keystore
+keystore.properties
+key.properties
+
+
+node_modules

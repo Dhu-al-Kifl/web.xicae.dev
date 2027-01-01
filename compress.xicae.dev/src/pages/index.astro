@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import ThreeBackground from '../components/ThreeBackground.astro';
+import UniversalDropzone from '../components/UniversalDropzone.astro';
+import BatchQueueDrawer from '../components/BatchQueueDrawer.astro';
+import Footer from '../components/Footer.astro';
+import { generateSoftwareAppSchema } from '../utils/schema-generator';
+import '../styles/global.css';
+
+const base = Astro.url.pathname.startsWith('/compress') ? '/compress' : '';
+
+const formatGroups = [
+  {
+    label: 'Video',
+    links: [
+      { label: 'MP4', href: `${base}/compress/mp4` },
+      { label: 'MOV', href: `${base}/compress/mov` },
+      { label: 'WebM', href: `${base}/compress/webm` },
+      { label: 'MKV', href: `${base}/compress/mkv` },
+      { label: 'AVI', href: `${base}/compress/avi` },
+      { label: 'GIF', href: `${base}/compress/gif` },
+    ],
+  },
+  {
+    label: 'Images',
+    links: [
+      { label: 'WebP', href: `${base}/compress/webp` },
+      { label: 'JPG', href: `${base}/compress/jpg` },
+      { label: 'PNG', href: `${base}/compress/png` },
+      { label: 'AVIF', href: `${base}/compress/avif` },
+      { label: 'HEIC', href: `${base}/compress/heic` },
+      { label: 'SVG', href: `${base}/compress/svg` },
+    ],
+  },
+  {
+    label: 'Audio & Docs',
+    links: [
+      { label: 'PDF', href: `${base}/compress/pdf` },
+      { label: 'Audio Studio', href: `${base}/studio/audio` },
+      { label: 'MP3', href: `${base}/compress/mp3` },
+      { label: 'WAV', href: `${base}/compress/wav` },
+      { label: 'FLAC', href: `${base}/compress/flac` },
+      { label: 'M4A', href: `${base}/compress/m4a` },
+    ],
+  },
+  {
+    label: 'Quick Targets',
+    links: [
+      { label: 'Discord 25MB', href: `${base}/for/discord-video-compressor` },
+      { label: 'WhatsApp 16MB', href: `${base}/for/whatsapp-video-compressor` },
+      { label: 'Email 10MB', href: `${base}/for/email-video-compressor` },
+      { label: 'PDF 100KB', href: `${base}/tool/compress-pdf-to-100kb` },
+      { label: 'HEIC → JPG', href: `${base}/convert/heic-to-jpg` },
+      { label: 'MOV → MP4', href: `${base}/convert/mov-to-mp4` },
+    ],
+  },
+];
+
+const appSchema = generateSoftwareAppSchema({
+  name: 'compress.xicae.dev',
+  url: 'https://compress.xicae.dev/',
+  description: 'Fast online media compression with precision file size control. Compress video, image, audio, and PDF files with high quality and speed.'
+});
+---
+
+<Layout title="Compress — Take less space. Say nothing." description="Discard what you do not need. The machine will not mourn your lost bytes.">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+  </Fragment>
+
+  <!-- Interactive Three.js 3D Background Canvas -->
+  <ThreeBackground />
+
+  <!-- Minimal Navigation Header with Vault Drawer Trigger -->
+  <Header />
+
+  <!-- Main Clean Studio Workspace -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-8 relative z-10">
+    <!-- Hero: Minimalist headline -->
+    <div class="text-center space-y-2 pt-2 sm:pt-4">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white font-headline">
+        Compress
+      </h1>
+      <p class="text-xs sm:text-sm text-neutral-400 max-w-md mx-auto leading-relaxed">
+        Video, image, audio, and document size control.
+      </p>
+    </div>
+
+    <!-- Universal Dropzone (Launchpad Mode) -->
+    <UniversalDropzone isLaunchpad={true} />
+
+    <!-- Batch Queue Notification (shows when multiple files are loaded) -->
+    <BatchQueueDrawer />
+
+    <!-- Direct Format & Target Matrix -->
+    <section aria-label="Supported Formats and Quick Targets" class="pt-4 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {formatGroups.map((group) => (
+        <div class="p-4 rounded-2xl bg-[#09090b] border border-white/[0.08] space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">{group.label}</div>
+          <div class="flex flex-wrap gap-2">
+            {group.links.map((item) => (
+              <a
+                href={item.href}
+                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-[#10B981]/15 border border-white/[0.08] hover:border-[#10B981]/40 text-xs font-mono text-zinc-200 hover:text-white inline-flex items-center justify-center transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  </main>
+
+  <!-- Official Compliant Footer -->
+  <Footer lang="en" />
+</Layout>

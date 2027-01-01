@@ -1,0 +1,111 @@
+---
+// UniversalDropzone.astro - Media Drag-and-Drop Studio Zone
+import DropzoneEmptyState from './DropzoneEmptyState.astro';
+import DropzoneErrorBanner from './DropzoneErrorBanner.astro';
+import DropzoneSkeleton from './DropzoneSkeleton.astro';
+
+interface Props {
+  isLaunchpad?: boolean;
+  title?: string;
+  subtitle?: string;
+  showPresets?: boolean;
+  accept?: string;
+}
+
+const {
+  isLaunchpad = false,
+  title,
+  subtitle,
+  showPresets,
+  accept = "video/*,audio/*,image/*,.heic,.heif,.mkv,.mov,.avi,.flv,.ts,.wmv,.flac,.opus,.aiff,.aif,.avif,.webp,.bmp,.ico,.pdf,application/pdf"
+} = Astro.props;
+
+const shouldShowPresets = showPresets !== undefined ? showPresets : isLaunchpad;
+---
+
+<div class="w-full">
+  <div
+    id="universal-dropzone"
+    data-launchpad={isLaunchpad ? 'true' : 'false'}
+    class="relative w-full rounded-[24px] sm:rounded-[28px] border-2 border-dashed border-white/15 bg-[#050505] hover:border-white/30 hover:bg-[#080808] transition-all duration-200 p-6 sm:p-10 text-center cursor-pointer group"
+    role="region"
+    aria-label="Universal Media Dropzone"
+  >
+    <input
+      type="file"
+      id="media-file-input"
+      class="hidden"
+      accept={accept}
+      multiple
+    />
+
+    <!-- Empty State Content -->
+    <DropzoneEmptyState title={title} subtitle={subtitle} showPresets={shouldShowPresets} />
+
+    <!-- Loading Skeleton Pulse -->
+    <DropzoneSkeleton />
+
+    <!-- Error State -->
+    <DropzoneErrorBanner />
+
+    <!-- Collapsed File Status Bar (Active when file is loaded) -->
+    <div id="dropzone-loaded-state" class="hidden w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-left animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex items-center gap-3 min-w-0 w-full sm:w-auto">
+        <div class="w-10 h-10 rounded-2xl bg-white/[0.04] border border-rose-500/20 flex items-center justify-center text-lg shrink-0 shadow-inner" id="file-category-icon">
+          📁
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span id="file-name-label" class="font-mono text-xs sm:text-sm font-semibold text-white truncate max-w-[220px] sm:max-w-xs md:max-w-md block">
+            filename.ext
+          </span>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span
+              id="file-format-badge"
+              class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#f43f5e]/15 text-[#ffe4e6] border border-[#f43f5e]/30"
+            >
+              DETECTING...
+            </span>
+            <span id="file-size-badge" class="font-mono text-xs text-rose-200/60">0 MB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons Row with Material 3 Pills -->
+      <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t border-rose-500/10 sm:border-t-0">
+        <button
+          type="button"
+          id="open-trimmer-btn"
+          class="hidden min-h-[44px] px-4 py-2 rounded-full bg-[#f43f5e]/15 hover:bg-[#f43f5e]/25 text-xs font-mono font-medium text-[#ffe4e6] border border-[#f43f5e]/30 transition-all cursor-pointer flex items-center gap-1.5 active:scale-95"
+        >
+          <span>✂️</span>
+          <span id="open-trimmer-label">Trim Video</span>
+        </button>
+        <button
+          type="button"
+          id="replace-file-btn"
+          class="min-h-[44px] px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-xs font-mono text-[#fecdd3] hover:text-white border border-rose-500/15 transition-all cursor-pointer active:scale-95 flex items-center"
+        >
+          Change File
+        </button>
+        <button
+          type="button"
+          id="remove-file-btn"
+          class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 flex items-center justify-center text-xs transition-all cursor-pointer active:scale-95"
+          title="Remove File"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initUniversalDropzone } from '../utils/universal-dropzone-controller';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUniversalDropzone);
+  } else {
+    initUniversalDropzone();
+  }
+</script>

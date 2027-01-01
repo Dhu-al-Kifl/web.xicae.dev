@@ -1,0 +1,88 @@
+---
+// ImageComparisonSlider.astro - Draggable before/after pixel comparison viewport with Material 3 styling
+---
+
+<div class="space-y-2.5">
+  <div class="flex items-center justify-between text-xs">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#f43f5e] shadow-[0_0_8px_#f43f5e]"></span>
+      <span class="font-mono text-white font-bold uppercase tracking-wider text-[11px]">
+        Before / After Comparison
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2 font-mono text-xs">
+      <button
+        type="button"
+        id="slider-reset-btn"
+        class="px-3.5 py-1 rounded-full bg-white/[0.04] hover:bg-rose-500/15 border border-rose-500/20 text-rose-200/70 hover:text-white transition-all cursor-pointer text-[11px]"
+        title="Reset divider to center"
+      >
+        50/50
+      </button>
+
+      <button
+        type="button"
+        id="slider-zoom-btn"
+        class="px-3.5 py-1 rounded-full bg-white/[0.04] hover:bg-rose-500/15 border border-rose-500/20 text-[#ffe4e6] hover:text-white transition-all cursor-pointer text-[11px] flex items-center gap-1"
+        title="Toggle 1:1 actual pixel zoom"
+      >
+        <span>🔍</span>
+        <span id="slider-zoom-label">Fit</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Comparison Frame with Material 3 Curved Border -->
+  <div
+    id="studio-comparison-frame"
+    class="relative w-full h-[260px] sm:h-[460px] rounded-[28px] sm:rounded-[32px] bg-[#090205] border border-rose-500/20 overflow-hidden select-none touch-pan-y cursor-ew-resize group shadow-[0_20px_50px_rgba(8,2,5,0.8)]"
+  >
+    <!-- Floating Badges -->
+    <div class="absolute top-3 left-3 z-30 pointer-events-none">
+      <span class="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-rose-500/20 text-[#ffe4e6] text-[10px] sm:text-[11px] font-mono shadow-md">
+        Original
+      </span>
+    </div>
+
+    <div class="absolute top-3 right-3 z-30 pointer-events-none">
+      <span class="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-emerald-500/30 text-emerald-400 text-[10px] sm:text-[11px] font-mono shadow-md">
+        Compressed
+      </span>
+    </div>
+
+    <!-- Background Layer: Compressed Image (After) -->
+    <div id="studio-after-container" class="absolute inset-0 w-full h-full flex items-center justify-center overflow-hidden">
+      <img
+        id="studio-img-after"
+        alt="Compressed preview"
+        class="w-full h-full object-contain pointer-events-none transition-transform duration-100"
+      />
+    </div>
+
+    <!-- Foreground Layer: Original Image (Before) with Clip-Path -->
+    <div
+      id="studio-before-wrapper"
+      class="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none overflow-hidden"
+      style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);"
+    >
+      <img
+        id="studio-img-before"
+        alt="Original preview"
+        class="w-full h-full object-contain pointer-events-none transition-transform duration-100"
+      />
+    </div>
+
+    <!-- Draggable Vertical Divider in Rose Gradient -->
+    <div
+      id="studio-divider-line"
+      class="absolute top-0 bottom-0 w-0.5 bg-[#f43f5e] z-20 pointer-events-none shadow-[0_0_8px_#f43f5e]"
+      style="left: 50%;"
+    >
+      <!-- Tactile Thumb Handle -->
+      <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#1b0710] border-2 border-[#f43f5e] shadow-[0_0_16px_rgba(244,63,94,0.6)] flex items-center justify-center text-white text-[11px] font-bold cursor-ew-resize">
+        ↔
+      </div>
+    </div>
+  </div>
+</div>

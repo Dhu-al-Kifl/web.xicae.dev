@@ -1,0 +1,43 @@
+---
+// FormatResolutionSelectors.astro - Format pills and resolution presets grid
+const formats = ['auto', 'mp4', 'webm', 'webp', 'mp3', 'avif', 'jpg', 'png', 'mkv', 'wav', 'gif'];
+const resolutions = [
+  { id: 'original', label: '100% Original' },
+  { id: '1080p', label: '1080p' },
+  { id: '720p', label: '720p' },
+  { id: '480p', label: '480p' },
+  { id: '50pct', label: '50% Scale' }
+];
+---
+
+<div class="flex flex-col gap-5">
+  <div class="flex flex-col gap-2">
+    <label class="text-xs font-mono text-[#d4c4b8] font-medium">Output Format</label>
+    <div id="format-pill-group" class="grid grid-cols-4 sm:grid-cols-5 gap-1.5" role="group">
+      {formats.map((fmt) => (
+        <button
+          type="button"
+          data-format={fmt}
+          class={`format-choice-btn py-1.5 px-2 rounded-xl text-xs font-mono font-bold uppercase transition-all cursor-pointer border ${fmt === 'mp4' ? 'bg-[#10B981]/20 border-[#10B981] text-[#ffffff] shadow-[0_0_12px_rgba(16,185,129,0.25)]' : 'bg-white/[0.03] border-white/10 text-[#d4c4b8] hover:text-white hover:bg-white/[0.07]'}`}
+        >
+          {fmt}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label class="text-xs font-mono text-[#d4c4b8] font-medium">Resolution</label>
+    <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" role="group">
+      {resolutions.map((res, idx) => (
+        <button
+          type="button"
+          data-resolution={res.id}
+          class={`resolution-choice-btn py-1.5 px-1.5 rounded-xl text-[11px] font-mono font-medium truncate text-center transition-all cursor-pointer border ${idx === 0 ? 'bg-[#10B981]/20 border-[#10B981] text-[#ffffff]' : 'bg-white/[0.03] border-white/10 text-[#d4c4b8] hover:text-white hover:bg-white/[0.07]'}`}
+        >
+          {res.label}
+        </button>
+      ))}
+    </div>
+  </div>
+</div>

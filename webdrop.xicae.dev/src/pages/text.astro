@@ -1,0 +1,227 @@
+---
+import RootLayout from "../layouts/RootLayout.astro";
+---
+
+<RootLayout
+  title="Notes — WebDrop"
+  description="Send links, code snippets, and plain text notes directly between devices."
+  canonical="https://webdrop.xicae.dev/text/"
+>
+  <section class="max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-6">
+    <div class="text-center space-y-1.5">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#ebe3d5]">
+        Notes &amp; Clipboard
+      </h1>
+      <p class="text-xs sm:text-sm text-[#8c877e]">
+        Send links, snippets, or messages directly to another device without saving anything online.
+      </p>
+    </div>
+
+    <div class="wd-card p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2 text-xs font-mono">
+        <div class="flex items-center gap-2 text-[#8c877e]">
+          <span id="textStatusDot" class="wd-status-dot is-connecting"></span>
+          <span id="textStatusLabel">Connecting...</span>
+        </div>
+        <span id="textPeerCount" class="text-[#8c877e]">0 peers</span>
+      </div>
+
+      <textarea
+        id="textBeamInput"
+        rows="6"
+        placeholder="Paste a URL, command, or note to send..."
+        class="wd-input font-mono text-sm leading-relaxed !min-h-[140px] resize-y"
+      ></textarea>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <label for="targetPeerSelect" class="text-xs font-mono text-[#8c877e] shrink-0">Send to:</label>
+          <select id="targetPeerSelect" class="wd-input !min-h-[44px] text-xs font-mono sm:w-52">
+            <option value="">Scanning for devices...</option>
+          </select>
+        </div>
+
+        <button id="btnSendText" type="button" class="wd-btn-primary w-full sm:w-auto">
+          Send Note
+        </button>
+      </div>
+    </div>
+
+    <!-- Received Notes Inbox -->
+    <div class="wd-card p-5 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-mono uppercase tracking-wider text-[#f59e0b]">Received Notes</h2>
+        <button id="btnClearTextInbox" type="button" class="text-xs font-mono text-[#8c877e] hover:text-[#ebe3d5] cursor-pointer">
+          Clear
+        </button>
+      </div>
+
+      <div id="textInboxEmpty" class="text-xs text-[#8c877e] py-4 text-center">
+        No notes received in this session yet.
+      </div>
+      <div id="textInboxList" class="space-y-2.5"></div>
+    </div>
+
+    <div id="textToast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0d0d11] border border-[#d97706]/50 text-xs text-[#ebe3d5] font-mono shadow-2xl">
+      Note sent
+    </div>
+  </section>
+</RootLayout>
+
+<script>
+  import { WebRTCTransport } from "../lib/transport/WebRTCTransport";
+  import { getOrCreateDeviceProfile } from "../lib/utils/device";
+  import { playSendChime, playReceiveChime } from "../lib/utils/audio";
+  import { getInboxItems, addInboxItem, clearInboxItems, extractFirstUrl, escapeHtml } from "../lib/inbox";
+  import type { PeerDevice } from "../lib/types";
+
+  const transport = new WebRTCTransport();
+  const peers = new Map<string, PeerDevice>();
+  const myProfile = getOrCreateDeviceProfile();
+
+  const selectEl = document.getElementById("targetPeerSelect") as HTMLSelectElement;
+  const textArea = document.getElementById("textBeamInput") as HTMLTextAreaElement;
+  const btnSend = document.getElementById("btnSendText");
+  const toastEl = document.getElementById("textToast");
+  const statusDot = document.getElementById("textStatusDot");
+  const statusLabel = document.getElementById("textStatusLabel");
+  const peerCountEl = document.getElementById("textPeerCount");
+  const inboxList = document.getElementById("textInboxList");
+  const inboxEmpty = document.getElementById("textInboxEmpty");
+  const btnClearInbox = document.getElementById("btnClearTextInbox");
+
+  function showToast(msg: string) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.remove("hidden");
+    setTimeout(() => toastEl.classList.add("hidden"), 3000);
+  }
+
+  function updatePeerSelect() {
+    if (!selectEl) return;
+    if (peerCountEl) {
+      peerCountEl.textContent = `${peers.size} peer${peers.size === 1 ? "" : "s"}`;
+    }
+    if (peers.size === 0) {
+      selectEl.innerHTML = `<option value="">Waiting for devices...</option>`;
+      return;
+    }
+    selectEl.innerHTML = Array.from(peers.values())
+      .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.os)})</option>`)
+      .join("");
+  }
+
+  function renderNotesInbox() {
+    if (!inboxList || !inboxEmpty) return;
+    const notes = getInboxItems().filter((i) => i.kind === "note");
+    if (notes.length === 0) {
+      inboxEmpty.classList.remove("hidden");
+      inboxList.innerHTML = "";
+      return;
+    }
+    inboxEmpty.classList.add("hidden");
+    inboxList.innerHTML = notes
+      .map((item) => {
+        const url = extractFirstUrl(item.content);
+        const time = new Date(item.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        return `
+          <div class="p-3.5 rounded-xl bg-black border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-[#8c877e]">
+              <span>From <strong class="text-[#f59e0b]">${escapeHtml(item.peerName)}</strong></span>
+              <span>${time}</span>
+            </div>
+            <pre class="text-xs font-mono text-[#ebe3d5] whitespace-pre-wrap break-words">${escapeHtml(item.content)}</pre>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" data-copy-note="${item.id}" class="wd-btn-secondary !min-h-[38px] !py-1 !px-3 text-xs">
+                Copy
+              </button>
+              ${
+                url
+                  ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="wd-btn-primary !min-h-[38px] !py-1 !px-3 text-xs">Open Link</a>`
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    inboxList.querySelectorAll("[data-copy-note]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = (btn as HTMLElement).dataset.copyNote;
+        const found = notes.find((n) => n.id === id);
+        if (found) {
+          navigator.clipboard?.writeText(found.content);
+          showToast("Copied to clipboard");
+        }
+      });
+    });
+  }
+  renderNotesInbox();
+
+  btnClearInbox?.addEventListener("click", () => {
+    clearInboxItems();
+    renderNotesInbox();
+  });
+
+  transport.init(
+    myProfile,
+    {
+      onPeerDiscovered: (p) => {
+        peers.set(p.id, p);
+        updatePeerSelect();
+      },
+      onPeerLost: (id) => {
+        peers.delete(id);
+        updatePeerSelect();
+      },
+      onTransferRequest: () => {},
+      onTransferProgress: () => {},
+      onTransferComplete: () => {},
+      onTransferFailed: (_, err) => showToast(err || "Failed to send note"),
+      onTextReceived: (msg) => {
+        navigator.clipboard?.writeText(msg.content).catch(() => {});
+        playReceiveChime();
+        addInboxItem({ kind: "note", peerName: msg.peerName, content: msg.content });
+        renderNotesInbox();
+        showToast(`Note received from ${msg.peerName}`);
+      },
+    },
+    undefined,
+    undefined,
+    (status) => {
+      if (statusDot) {
+        statusDot.classList.remove("is-connecting", "is-connected", "is-offline");
+        statusDot.classList.add(
+          status === "connected" ? "is-connected" : status === "connecting" ? "is-connecting" : "is-offline"
+        );
+      }
+      if (statusLabel) {
+        statusLabel.textContent =
+          status === "connected"
+            ? "Connected"
+            : status === "connecting"
+            ? "Connecting..."
+            : "Reconnecting...";
+      }
+    }
+  );
+
+  btnSend?.addEventListener("click", async () => {
+    const targetId = selectEl?.value;
+    const content = textArea?.value.trim();
+    if (!targetId) {
+      showToast("No peer device available");
+      return;
+    }
+    if (!content) {
+      showToast("Enter text first");
+      return;
+    }
+
+    await transport.sendTextBeam(targetId, content);
+    playSendChime();
+    textArea.value = "";
+    showToast("Note sent");
+  });
+</script>

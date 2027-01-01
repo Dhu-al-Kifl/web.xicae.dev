@@ -1,0 +1,139 @@
+---
+// CuteHero.astro — Xicae High-Frequency Compute Hero with Psychological Polish (< 160 lines)
+const isSubpath = Astro.url.pathname.startsWith('/webcode') || !Astro.url.hostname.includes('webcode.');
+const base = isSubpath ? '/webcode' : '';
+---
+
+<section class="relative z-10 pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+  
+  <!-- Top Intro Column -->
+  <div class="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto mb-10">
+
+    <!-- Main Headline -->
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-2 font-sans">
+      WebCode
+    </h1>
+
+    <!-- Cold, Quiet Description -->
+    <p class="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto mb-6">
+      Python, SQLite, and systems execution workspace.
+    </p>
+
+    <!-- Call to Action -->
+    <div class="flex items-center justify-center">
+      <a 
+        id="hero-editor-btn"
+        href={`${base}/editor/`} 
+        class="h-10 px-7 rounded-full bg-white text-black hover:bg-neutral-200 active:scale-95 text-xs font-medium tracking-tight flex items-center gap-2 transition-all cursor-pointer shadow-md"
+      >
+        <span>Launch Editor</span>
+        <span>→</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Polished Gradient Code Sandbox Capsule -->
+  <div id="hero-code-capsule" class="season-capsule max-w-xl mx-auto rounded-3xl border overflow-hidden text-left origin-center transition-all duration-700 shadow-2xl">
+    
+    <!-- Window Bar -->
+    <div class="hero-code-bar h-10 px-4 border-b flex items-center justify-between transition-colors duration-700">
+      <div class="flex items-center gap-2">
+        <div class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
+        <div class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+        <span class="font-mono text-xs font-medium ml-2 text-zinc-400">pipeline.py</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>Python</span>
+      </div>
+    </div>
+
+    <!-- Code Content -->
+    <div class="hero-code-content p-4 sm:p-5 font-mono text-xs leading-relaxed transition-all duration-700">
+      <div class="code-comment text-zinc-500"># High-throughput vector processing</div>
+      <div><span class="code-keyword font-semibold">import</span> numpy <span class="code-keyword font-semibold">as</span> np</div>
+      <div><span class="code-keyword font-semibold">import</span> sqlite3</div>
+      <div class="h-1.5"></div>
+      <div>db = sqlite3.connect(<span class="code-string">':memory:'</span>)</div>
+      <div>matrix = np.random.randn(<span class="code-number">1000</span>, <span class="code-number">4</span>)</div>
+      <div><span class="code-builtin font-semibold">print</span>(<span class="code-fstring">f"Processed &#123;len(matrix)&#125; vectors in 0.02ms"</span>)</div>
+    </div>
+
+    <!-- Output Footer -->
+    <div class="hero-code-footer px-4 py-2.5 border-t font-mono text-xs flex items-center justify-between transition-colors duration-700">
+      <div class="hero-code-output font-semibold flex items-center gap-2 text-emerald-400">
+        <span>›</span>
+        <span>Processed 1000 vectors in 0.02ms</span>
+      </div>
+      <span class="text-[10px] font-mono text-zinc-500">Local Process</span>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  function initKeyboardShortcut() {
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        const btn = document.getElementById('hero-editor-btn') as HTMLAnchorElement | null;
+        if (btn) btn.click();
+        else window.location.href = '/editor/';
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initKeyboardShortcut);
+  } else {
+    initKeyboardShortcut();
+  }
+</script>
+
+<style>
+  .season-badge {
+    background: var(--season-pill-bg);
+    color: var(--season-pill-text);
+    border-color: var(--season-card-border);
+  }
+  .season-headline {
+    color: var(--season-text-title);
+  }
+  .season-headline-gradient {
+    background-image: var(--season-accent-gradient);
+  }
+  .season-hero-btn {
+    background: var(--season-accent-gradient);
+    color: var(--season-accent-text, #ffffff);
+  }
+  .season-secondary-btn {
+    background: var(--season-card-bg);
+    color: var(--season-text-title);
+    border-color: var(--season-card-border);
+    box-shadow: var(--season-card-shadow);
+  }
+  .season-capsule {
+    background: var(--season-card-bg);
+    border-color: var(--season-card-border);
+    box-shadow: var(--season-card-shadow);
+  }
+
+  /* Interior */
+  .hero-code-bar,
+  .hero-code-footer {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .hero-code-content {
+    background: linear-gradient(180deg, #101013 0%, #09090b 100%);
+    color: #e4e4e7;
+  }
+  .code-comment { color: #71717a; }
+  .code-keyword { color: #f472b6; }
+  .code-string { color: #34d399; }
+  .code-number { color: #fbbf24; }
+  .code-builtin { color: #38bdf8; }
+  .code-fstring { color: #fb923c; }
+  .hero-code-output { color: #34d399; }
+</style>

@@ -1,0 +1,96 @@
+{
+  "portal": "https://github.com/Dhu-al-Kifl/xicae.dev",
+  "subdomains": {
+    "api.xicae.dev": {
+      "path": "./api.xicae.dev",
+      "sourceMode": "build",
+      "sourceRepo": "https://github.com/Dhu-al-Kifl/build.api.xicae.dev",
+      "deployRepo": "https://github.com/Dhu-al-Kifl/api.xicae.dev",
+      "head": "df3bc7a4af8e9ff8faf504973294c2c07805d267"
+    },
+    "compress.xicae.dev": {
+      "path": "./compress.xicae.dev",
+      "sourceMode": "build",
+      "sourceRepo": "https://github.com/Dhu-al-Kifl/build.compress.xicae.dev",
+      "deployRepo": "https://github.com/Dhu-al-Kifl/compress.xicae.dev",
+      "head": "102e5679c36f028bc5f3f25202e8a8103ea0684b"
+    },
+    "miqat.xicae.dev": {
+      "path": "./miqat.xicae.dev",
+      "sourceMode": "build",
+      "sourceRepo": "https://github.com/Dhu-al-Kifl/build.miqat.xicae.dev",
+      "deployRepo": "https://github.com/Dhu-al-Kifl/miqat.xicae.dev",
+      "head": "b1068390a7233ef229ab839da8a00fd515d1435b"
+    },
+    "stylus.xicae.dev": {
+      "path": "./stylus.xicae.dev",
+      "sourceMode": "build",
+      "sourceRepo": "https://github.com/Dhu-al-Kifl/build.stylus.xicae.dev",
+      "deployRepo": "https://github.com/Dhu-al-Kifl/stylus.xicae.dev",
+      "head": "3d48f7b081894c9c8dec88032627888f67d53fe1"
+    },
+    "webcode.xicae.dev": {
+      "path": "./webcode.xicae.dev",
+      "sourceMode": "build",
+      "sourceRepo": "https://github.com/Dhu-al-Kifl/build.webcode.xicae.dev",
+      "deployRepo": "https://github.com/Dhu-al-Kifl/webcode.xicae.dev",
+      "head": "981ac17caac32a80b74701d49b5af52d6af66628",
+      "sites": [
+        "webcode.xicae.dev",
+        "bash.xicae.dev",
+        "c.xicae.dev",
+        "cpp.xicae.dev",
+        "go.xicae.dev",
+        "html.xicae.dev",
+        "javascript.xicae.dev",
+        "lua.xicae.dev",
+        "markdown.xicae.dev",
+        "php.xicae.dev",
+        "python.xicae.dev",
+        "ruby.xicae.dev",
+        "rust.xicae.dev",
+        "sqlite.xicae.dev",
+        "typescript.xicae.dev"
+      ]
+    },
+    "webdrop.xicae.dev": {
+      "path": "./webdrop.xicae.dev",
+      "sourceMode": "build",
+      "sourceRepo": "https://github.com/Dhu-al-Kifl/build.webdrop.xicae.dev",
+      "deployRepo": "https://github.com/Dhu-al-Kifl/webdrop.xicae.dev",
+      "head": "9da3374e432a139cbd21bb2c2694c11182ad7fa2"
+    },
+    "weboffice.xicae.dev": {
+      "path": "./weboffice.xicae.dev",
+      "sourceMode": "build",
+      "sourceRepo": "https://github.com/Dhu-al-Kifl/build.weboffice.xicae.dev",
+      "deployRepo": "https://github.com/Dhu-al-Kifl/weboffice.xicae.dev",
+      "head": "c6fc9f35b722bd4c98b3c72dbcd676f280fc8031"
+    },
+    "app.xicae.dev": {
+      "path": "./app.xicae.dev",
+      "sourceMode": "existing",
+      "repo": "https://github.com/Dhu-al-Kifl/app.xicae.dev"
+    },
+    "ide.xicae.dev": {
+      "path": "./ide.xicae.dev",
+      "sourceMode": "existing",
+      "repo": "https://github.com/Dhu-al-Kifl/ide.xicae.dev"
+    },
+    "jelly.xicae.dev": {
+      "path": "./jelly.xicae.dev",
+      "sourceMode": "existing",
+      "repo": "https://github.com/Dhu-al-Kifl/jelly.xicae.dev"
+    },
+    "level.xicae.dev": {
+      "path": "./level.xicae.dev",
+      "sourceMode": "existing",
+      "repo": "https://github.com/Dhu-al-Kifl/level.xicae.dev"
+    },
+    "vibes.xicae.dev": {
+      "path": "./vibes.xicae.dev",
+      "sourceMode": "existing",
+      "repo": "https://github.com/Dhu-al-Kifl/vibes.xicae.dev"
+    }
+  }
+}

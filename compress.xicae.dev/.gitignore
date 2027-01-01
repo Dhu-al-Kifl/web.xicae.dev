@@ -1,0 +1,29 @@
+# Build output
+dist/
+.astro/
+
+# Node modules
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# System
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+.wrangler/
+*.jks
+src-tauri/keystore/
+.antigravity/
+public/ffmpeg/
+*.log

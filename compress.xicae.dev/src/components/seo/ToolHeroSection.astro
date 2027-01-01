@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  preset: {
+    category: string;
+    mediaType: string;
+    inputFormat: string;
+    outputFormat: string;
+    targetSizeBytes?: number | null;
+  };
+}
+
+const { title, description, preset } = Astro.props;
+
+const cleanTitle = title.split('•')[0].trim();
+const sizeLabel = preset.targetSizeBytes
+  ? preset.targetSizeBytes >= 1048576
+    ? `${(preset.targetSizeBytes / (1024 * 1024)).toFixed(0)}MB`
+    : `${(preset.targetSizeBytes / 1024).toFixed(0)}KB`
+  : 'Adaptive';
+---
+
+<section class="text-center space-y-5 max-w-3xl mx-auto" aria-labelledby="tool-title">
+  <!-- Computing Badge -->
+  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-rose-500/10 border border-rose-500/20 text-[#fecdd3] shadow-sm">
+    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+    <span class="capitalize">{preset.category.replace('-', ' ')} Tool</span>
+  </div>
+
+  <!-- Primary Header -->
+  <h1 id="tool-title" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white font-headline leading-tight">
+    {cleanTitle}
+  </h1>
+
+  <!-- Direct Answer Paragraph for AI Overviews & Search Snippets -->
+  <p class="text-sm sm:text-base text-[#fecdd3]/85 leading-relaxed font-sans max-w-2xl mx-auto">
+    {description}
+  </p>
+
+  <!-- Quick Technical Takeaways Grid -->
+  <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto text-left">
+    <div class="p-3 rounded-2xl bg-[#1b0710]/80 border border-rose-500/15">
+      <span class="text-[10px] font-mono text-[#fecdd3]/60 uppercase block">Input Format</span>
+      <span class="text-xs font-mono font-bold text-white uppercase">{preset.inputFormat}</span>
+    </div>
+    <div class="p-3 rounded-2xl bg-[#1b0710]/80 border border-rose-500/15">
+      <span class="text-[10px] font-mono text-[#fecdd3]/60 uppercase block">Output Format</span>
+      <span class="text-xs font-mono font-bold text-white uppercase">{preset.outputFormat}</span>
+    </div>
+    <div class="p-3 rounded-2xl bg-[#1b0710]/80 border border-rose-500/15">
+      <span class="text-[10px] font-mono text-[#fecdd3]/60 uppercase block">Target Constraint</span>
+      <span class="text-xs font-mono font-bold text-rose-300">{sizeLabel}</span>
+    </div>
+    <div class="p-3 rounded-2xl bg-[#1b0710]/80 border border-rose-500/15">
+      <span class="text-[10px] font-mono text-[#fecdd3]/60 uppercase block">Processing Mode</span>
+      <span class="text-xs font-mono font-bold text-emerald-400">Direct Pipeline</span>
+    </div>
+  </div>
+</section>

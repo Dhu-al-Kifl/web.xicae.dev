@@ -1,0 +1,319 @@
+---
+// VideoStudio.astro - Dedicated Video Compression Studio Orchestrator
+import VideoDropzone from './VideoDropzone.astro';
+import VideoPreviewCard from './VideoPreviewCard.astro';
+import VideoModeSwitcher from './VideoModeSwitcher.astro';
+import VideoProgressCard from './VideoProgressCard.astro';
+import VideoResultCard from './VideoResultCard.astro';
+
+interface Props {
+  format?: string;
+}
+
+const { format = 'mp4' } = Astro.props;
+---
+
+<div id="video-studio-root" class="w-full flex flex-col gap-6" data-format={format}>
+  <!-- Video Dropzone (initial state) -->
+  <VideoDropzone />
+
+  <!-- Video Workspace Preview & Telemetry (shown on file loaded) -->
+  <VideoPreviewCard />
+
+  <!-- 3-Tier Mode Switcher (AUTO | BASIC | ADVANCED) -->
+  <VideoModeSwitcher />
+
+  <!-- Real-time Encoding Progress Card -->
+  <VideoProgressCard />
+
+  <!-- Compression Result Card -->
+  <VideoResultCard />
+</div>
+
+<script>
+  import { SoundSynthesizer } from '../../utils/audio-synthesizer';
+  import { formatBytes, detectCategory } from '../../utils/media-detection';
+  import { secondsToTimecode } from '../../utils/timecode';
+  import { analyzeAspectRatio } from '../../workers/video-math';
+  import { getActiveSessionFile, saveActiveSessionFile, clearActiveSessionFile, detectRedirectTarget } from '../../utils/session-file';
+  import { executeCompression, terminateActiveWorker, downloadBlob } from '../../utils/worker-bridge';
+  import { saveToVault } from '../../engine/opfs-vault';
+
+  // Elements
+  const dropzoneContainer = document.getElementById('video-dropzone-container');
+  const previewCard = document.getElementById('video-preview-card');
+  const modeSwitcher = document.getElementById('video-mode-switcher-container');
+  const progressCard = document.getElementById('video-progress-card');
+  const resultCard = document.getElementById('video-result-card');
+
+  const videoElement = document.getElementById('video-player-element') as HTMLVideoElement | null;
+  const fileNameLabel = document.getElementById('video-file-name');
+  const origSizeBadge = document.getElementById('badge-original-size');
+  const durationBadge = document.getElementById('badge-duration');
+  const resolutionBadge = document.getElementById('badge-resolution');
+  const aspectBadge = document.getElementById('badge-aspect');
+  const trimStatusBadge = document.getElementById('badge-trim-status');
+  const trimText = document.getElementById('badge-trim-text');
+
+  // Progress Elements
+  const progressBar = document.getElementById('video-progress-bar');
+  const progressPercent = document.getElementById('video-progress-percent');
+  const progressStage = document.getElementById('video-progress-stage');
+  const progressFps = document.getElementById('video-progress-fps');
+  const progressEta = document.getElementById('video-progress-eta');
+
+  // Result Elements
+  const resultOrig = document.getElementById('result-orig-size');
+  const resultComp = document.getElementById('result-comp-size');
+  const resultSavings = document.getElementById('result-savings-percent');
+  const resultEngine = document.getElementById('result-engine-badge');
+
+  // State
+  let currentFile: File | null = null;
+  let currentVideoUrl: string | null = null;
+  let trimStart: number | null = null;
+  let trimEnd: number | null = null;
+  let latestOutputBlob: Blob | null = null;
+  let latestOutputName = 'compressed.mp4';
+  let latestOriginalSize = 0;
+  let latestCompressedSize = 0;
+
+  function resetToDropzone(): void {
+    if (currentVideoUrl) {
+      URL.revokeObjectURL(currentVideoUrl);
+      currentVideoUrl = null;
+    }
+    currentFile = null;
+    trimStart = null;
+    trimEnd = null;
+    latestOutputBlob = null;
+    terminateActiveWorker();
+    clearActiveSessionFile();
+
+    if (videoElement) {
+      videoElement.pause();
+      videoElement.src = '';
+    }
+
+    trimStatusBadge?.classList.add('hidden');
+    previewCard?.classList.add('hidden');
+    progressCard?.classList.add('hidden');
+    resultCard?.classList.add('hidden');
+    dropzoneContainer?.classList.remove('hidden');
+  }
+
+  async function loadVideoFile(file: File): Promise<void> {
+    if (!file || file.size === 0) return;
+
+    // Cross-media handoff: If uploaded file is not a video (e.g. photo, audio, PDF)
+    const category = detectCategory(file);
+    if (category !== 'video') {
+      const currentPath = window.location.pathname;
+      const pathSegments = currentPath.split('/').filter(Boolean);
+      const isLangPrefix = pathSegments.length > 0 && ['es', 'fr', 'de', 'pt', 'ja', 'it', 'ko', 'zh', 'ar'].includes(pathSegments[0]);
+      const currentLang = isLangPrefix ? pathSegments[0] : '';
+      const targetUrl = detectRedirectTarget(file, currentLang);
+      try {
+        await saveActiveSessionFile(file);
+        window.location.href = targetUrl;
+        return;
+      } catch (err) {
+        console.error('Failed to hand off media from Video Studio:', err);
+      }
+    }
+
+    currentFile = file;
+    saveActiveSessionFile(file);
+
+    if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+    currentVideoUrl = URL.createObjectURL(file);
+
+    if (fileNameLabel) fileNameLabel.textContent = file.name;
+    if (origSizeBadge) origSizeBadge.textContent = formatBytes(file.size);
+
+    if (videoElement) {
+      videoElement.src = currentVideoUrl;
+      videoElement.onloadedmetadata = () => {
+        const dur = videoElement.duration || 0;
+        const w = videoElement.videoWidth || 1920;
+        const h = videoElement.videoHeight || 1080;
+        const resLabel = h >= 1080 ? '1080p' : (h >= 720 ? '720p' : '480p');
+        const aspect = analyzeAspectRatio(w, h);
+
+        if (durationBadge) durationBadge.textContent = secondsToTimecode(dur);
+        if (resolutionBadge) resolutionBadge.textContent = `${w}×${h} (${resLabel})`;
+        if (aspectBadge) aspectBadge.textContent = aspect.description;
+
+        window.dispatchEvent(new CustomEvent('compress:file-loaded', {
+          detail: { file, category: 'video', ext: 'mp4', size: file.size, name: file.name, url: currentVideoUrl },
+          bubbles: true
+        }));
+      };
+    }
+
+    dropzoneContainer?.classList.add('hidden');
+    resultCard?.classList.add('hidden');
+    progressCard?.classList.add('hidden');
+    previewCard?.classList.remove('hidden');
+    modeSwitcher?.classList.remove('hidden');
+
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+  }
+
+  // 1. On Mount: Check IndexedDB 'active_session_file'
+  async function initVideoSession() {
+    try {
+      const activeFile = await getActiveSessionFile();
+      if (activeFile && (detectCategory(activeFile) === 'video' || activeFile.type.startsWith('video/'))) {
+        loadVideoFile(activeFile);
+      } else {
+        resetToDropzone();
+      }
+    } catch {
+      resetToDropzone();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVideoSession);
+  } else {
+    initVideoSession();
+  }
+
+  // Listeners
+  window.addEventListener('video-studio:file-selected', ((e: CustomEvent) => {
+    let file = e.detail?.file;
+    if (Array.isArray(file)) file = file[0];
+    if (file) loadVideoFile(file);
+  }) as EventListener);
+
+  // Allow drag and drop directly onto the video studio deck anytime
+  const studioDeck = document.getElementById('video-studio-deck');
+  studioDeck?.addEventListener('dragover', (e) => {
+    e.preventDefault();
+  });
+  studioDeck?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      loadVideoFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  window.addEventListener('video-studio:request-reset', () => resetToDropzone());
+
+  window.addEventListener('compress:trim-applied', ((e: CustomEvent) => {
+    const { trimStart: s, trimEnd: end } = e.detail || {};
+    trimStart = s ?? null;
+    trimEnd = end ?? null;
+    if (trimStatusBadge && trimText) {
+      trimText.textContent = `Trimmed: ${secondsToTimecode(s || 0)} - ${secondsToTimecode(end || 0)}`;
+      trimStatusBadge.classList.remove('hidden');
+    }
+    SoundSynthesizer.playSuccess();
+  }) as EventListener);
+
+  window.addEventListener('video-studio:start-compression', ((e: CustomEvent) => {
+    if (!currentFile) {
+      const fileInput = (document.getElementById('video-dropzone-input') ||
+        document.getElementById('video-file-input') ||
+        document.getElementById('media-file-input')) as HTMLInputElement | null;
+      if (fileInput) fileInput.click();
+      return;
+    }
+    const config = e.detail || {};
+
+    modeSwitcher?.classList.add('hidden');
+    resultCard?.classList.add('hidden');
+    progressCard?.classList.remove('hidden');
+
+    if (progressBar) progressBar.style.width = '3%';
+    if (progressPercent) progressPercent.textContent = '3%';
+    if (progressStage) progressStage.textContent = 'Compressing...';
+
+    executeCompression(currentFile, 'video', {
+      crf: config.crf ?? 23,
+      targetMb: config.targetMb || null,
+      format: config.format || 'mp4',
+      resolution: config.resolution || 'original',
+      codec: config.codec || 'h264',
+      muteAudio: Boolean(config.muteAudio),
+      normalizeAudio: Boolean(config.normalizeAudio),
+      trimStart,
+      trimEnd
+    });
+  }) as EventListener);
+
+  window.addEventListener('video-studio:abort-compression', () => {
+    terminateActiveWorker();
+    progressCard?.classList.add('hidden');
+    modeSwitcher?.classList.remove('hidden');
+    SoundSynthesizer.playError();
+  });
+
+  window.addEventListener('compress:job-progress', ((e: CustomEvent) => {
+    const { percent, fps, timeRemaining, stage } = e.detail || {};
+    const pct = Math.max(1, Math.min(99, Math.round(percent || 0)));
+    if (progressBar) progressBar.style.width = `${pct}%`;
+    if (progressPercent) progressPercent.textContent = `${pct}%`;
+    if (progressStage && stage) progressStage.textContent = stage;
+    if (progressFps) progressFps.textContent = `${fps || 0} FPS`;
+    if (progressEta && timeRemaining) progressEta.textContent = timeRemaining;
+  }) as EventListener);
+
+  window.addEventListener('compress:job-complete', ((e: CustomEvent) => {
+    const detail = e.detail || {};
+    latestOutputBlob = detail.blob;
+    latestOutputName = detail.fileName || 'compressed.mp4';
+    latestOriginalSize = detail.originalSize || (currentFile?.size || 0);
+    latestCompressedSize = detail.compressedSize || (latestOutputBlob?.size || 0);
+
+    const savedPct = detail.savedPercent ?? Math.max(0, Math.round((1 - latestCompressedSize / Math.max(1, latestOriginalSize)) * 100));
+
+    progressCard?.classList.add('hidden');
+    resultCard?.classList.remove('hidden');
+
+    if (resultOrig) resultOrig.textContent = formatBytes(latestOriginalSize);
+    if (resultComp) resultComp.textContent = formatBytes(latestCompressedSize);
+    if (resultSavings) resultSavings.textContent = `${savedPct}% Smaller`;
+    if (resultEngine) resultEngine.textContent = detail.engineUsed === 'webcodecs' ? 'Hardware Accelerated' : 'Software Transcoder';
+
+    SoundSynthesizer.playSuccess();
+    SoundSynthesizer.triggerHaptic('success');
+  }) as EventListener);
+
+  window.addEventListener('compress:job-error', ((e: CustomEvent) => {
+    progressCard?.classList.add('hidden');
+    modeSwitcher?.classList.remove('hidden');
+    SoundSynthesizer.playError();
+    window.dispatchEvent(new CustomEvent('compress:toast', {
+      detail: { message: `Compression Error: ${e.detail?.error || 'Encoding process failed'}`, type: 'error' },
+      bubbles: true
+    }));
+  }) as EventListener);
+
+  window.addEventListener('video-studio:request-download', () => {
+    if (latestOutputBlob) downloadBlob(latestOutputBlob, latestOutputName);
+  });
+
+  window.addEventListener('video-studio:save-vault', async () => {
+    if (!latestOutputBlob) return;
+    try {
+      await saveToVault(latestOutputBlob, {
+        fileName: latestOutputName,
+        format: latestOutputName.split('.').pop() || 'mp4',
+        originalSize: latestOriginalSize,
+        compressedSize: latestCompressedSize
+      });
+      window.dispatchEvent(new CustomEvent('compress:toast', {
+        detail: { message: 'Saved to recent history', type: 'success' },
+        bubbles: true
+      }));
+    } catch {
+      window.dispatchEvent(new CustomEvent('compress:toast', {
+        detail: { message: 'Could not save to history', type: 'error' },
+        bubbles: true
+      }));
+    }
+  });
+</script>

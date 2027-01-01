@@ -1,0 +1,27 @@
+{
+  "name": "stylus-xicae",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Block workspace for notes, tables, Kanban boards, and math.",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "test": "npx tsx test_workspace_engine.mjs && node test_workspace_browser.mjs && node test_workspace_mobile.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "astro": "^5.4.0",
+    "fflate": "^0.8.3",
+    "katex": "^0.19.1",
+    "lucide": "^0.475.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.160.1"
+  }
+}

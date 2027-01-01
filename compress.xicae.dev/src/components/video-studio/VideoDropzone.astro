@@ -1,0 +1,87 @@
+---
+// VideoDropzone.astro - Focused video dropzone with instant format badges & Material 3 styling
+---
+
+<div
+  id="video-dropzone-container"
+  class="w-full rounded-[32px] sm:rounded-[38px] border-2 border-dashed border-rose-500/25 hover:border-rose-400/50 bg-gradient-to-b from-[#180610]/85 via-[#12040a]/90 to-[#0e0407]/95 backdrop-blur-2xl p-8 sm:p-12 text-center transition-all duration-300 cursor-pointer group flex flex-col items-center justify-center gap-4 shadow-[0_20px_50px_rgba(5,1,3,0.8),inset_0_1px_1px_rgba(255,255,255,0.08)]"
+  role="region"
+  aria-label="Video File Dropzone"
+>
+  <input
+    type="file"
+    id="video-dropzone-input"
+    accept="video/*,.mp4,.mov,.mkv,.webm,.avi,.flv,.ts,.wmv,.gif"
+    class="hidden"
+  />
+
+  <!-- Camera/Reel Icon with Luminous Glow -->
+  <div class="w-16 h-16 rounded-[24px] bg-gradient-to-b from-rose-500/15 via-rose-500/5 to-transparent border border-rose-500/30 flex items-center justify-center text-[#f43f5e] shadow-[0_8px_28px_rgba(244,63,94,0.2)] group-hover:scale-105 group-hover:border-[#f43f5e]/60 group-hover:shadow-[0_0_36px_rgba(244,63,94,0.35)] transition-all duration-300">
+    <svg class="w-8 h-8 text-[#f43f5e] transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+    </svg>
+  </div>
+
+  <div class="flex flex-col gap-1.5 max-w-md">
+    <h2 class="text-base sm:text-lg font-bold text-white font-headline tracking-tight">
+      Drop your video file here or <span class="text-[#f43f5e] underline underline-offset-4">browse</span>
+    </h2>
+    <p class="text-xs text-rose-200/70 leading-relaxed">
+      Supports MP4, MOV, MKV, WebM, AVI, and GIF. High-efficiency video compression.
+    </p>
+  </div>
+
+  <!-- Format Pills & Keyboard Hint with Material 3 Capsules -->
+  <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+    <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-rose-500/20 text-[10px] font-mono text-[#fecdd3]">MP4</span>
+    <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-rose-500/20 text-[10px] font-mono text-[#fecdd3]">MOV</span>
+    <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-rose-500/20 text-[10px] font-mono text-[#fecdd3]">MKV</span>
+    <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-rose-500/20 text-[10px] font-mono text-[#fecdd3]">WEBM</span>
+    <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-rose-500/20 text-[10px] font-mono text-[#fecdd3]">GIF</span>
+    <span class="px-3 py-1 rounded-full bg-[#f43f5e]/15 border border-[#f43f5e]/30 text-[10px] font-mono text-[#ffe4e6]">Ctrl+V to Paste</span>
+  </div>
+</div>
+
+<script>
+  import { setupDragAndDrop, setupPasteListener } from '../../utils/dropzone-helpers';
+
+  const container = document.getElementById('video-dropzone-container');
+  const fileInput = document.getElementById('video-dropzone-input') as HTMLInputElement | null;
+
+  if (container && fileInput) {
+    container.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+      const files = fileInput.files;
+      if (files && files.length > 0) {
+        window.dispatchEvent(new CustomEvent('video-studio:file-selected', {
+          detail: { file: files[0] },
+          bubbles: true
+        }));
+      }
+    });
+
+    setupDragAndDrop(
+      container,
+      (files) => {
+        const file = Array.isArray(files) ? files[0] : files;
+        if (file) {
+          window.dispatchEvent(new CustomEvent('video-studio:file-selected', {
+            detail: { file },
+            bubbles: true
+          }));
+        }
+      }
+    );
+
+    setupPasteListener((files) => {
+      const file = Array.isArray(files) ? files[0] : files;
+      if (file) {
+        window.dispatchEvent(new CustomEvent('video-studio:file-selected', {
+          detail: { file },
+          bubbles: true
+        }));
+      }
+    });
+  }
+</script>

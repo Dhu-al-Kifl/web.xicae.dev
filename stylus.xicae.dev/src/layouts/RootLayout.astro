@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  isApp?: boolean;
+}
+
+const {
+  title = 'Stylus',
+  description = 'Block notes, tables, Kanban boards, and math.',
+  isApp = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth scroll-pt-16">
+  <head>
+    <meta charset="UTF-8" />
+    {isApp ? (
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    ) : (
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    )}
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={isApp ? 'https://stylus.xicae.dev/app/' : 'https://stylus.xicae.dev/'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Always Pitch-Black Dark Scheme -->
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Content & Privacy Directives matching Xicae ecosystem -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, noai, noimageai" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={isApp ? 'https://stylus.xicae.dev/app/' : 'https://stylus.xicae.dev/'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Stylus by Xicae" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Stylus by Xicae",
+      "url": "https://stylus.xicae.dev",
+      "description": description,
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires modern web browser",
+      "creator": {
+        "@type": "Organization",
+        "name": "Xicae",
+        "url": "https://xicae.com"
+      }
+    })} />
+
+    <!-- Typography: Fast, local system fonts with Plus Jakarta Sans & Space Mono font-family fallbacks -->
+    <!-- Enforce pitch-black theme class -->
+    <script>
+      document.documentElement.classList.add('dark');
+    </script>
+      <!-- Ecosystem Backend Cross-Links -->
+    <link rel="related" href="https://xicae.dev/" />
+    <link rel="related" href="https://miqat.xicae.dev/" />
+    <link rel="related" href="https://compress.xicae.dev/" />
+    <link rel="related" href="https://webcode.xicae.dev/" />
+    <link rel="related" href="https://weboffice.xicae.dev/" />
+    <link rel="related" href="https://stylus.xicae.dev/" />
+    <link rel="related" href="https://webdrop.xicae.dev/" />
+    <link rel="related" href="https://api.xicae.dev/" />
+    <script src="/webmcp.js" defer></script>
+    <script>import "../mcp/connector";</script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <slot />
+  </body>
+</html>

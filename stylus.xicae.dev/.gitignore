@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.antigravity/
+.DS_Store
+*.log
+pnpm-workspace.yaml
+.wrangler/

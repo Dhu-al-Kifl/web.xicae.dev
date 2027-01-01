@@ -1,0 +1,71 @@
+---
+// OfficialComplianceChecklist.astro - Official Portal & Application Verification Criteria
+interface Props {
+  preset: any;
+}
+
+const { preset } = Astro.props;
+if (preset.category !== 'government' && preset.category !== 'platform') {
+  return null;
+}
+
+const isGov = preset.category === 'government';
+---
+
+<div class="p-6 sm:p-8 rounded-3xl bg-[#1b0710]/70 border border-rose-500/20 backdrop-blur-xl space-y-5">
+  <div class="flex items-center justify-between border-b border-rose-500/15 pb-4">
+    <div>
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-headline">
+        {isGov ? 'Official Application Portal Criteria' : 'Platform Upload Specification Standard'}
+      </h2>
+      <p class="text-xs text-[#fecdd3]/70 font-mono mt-1">
+        Calibrated against official rejection parameters
+      </p>
+    </div>
+    <span class="px-3 py-1 rounded-full text-xs font-mono bg-rose-500/15 border border-rose-500/30 text-rose-300">
+      Strict Verification
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5">
+      <div class="flex items-center gap-2 text-emerald-400 font-bold">
+        <span>✓</span>
+        <span>File Size Ceiling:</span>
+      </div>
+      <p class="text-[#fecdd3]/75 font-sans text-xs">
+        {preset.targetSizeBytes ? `Strictly capped under ${(preset.targetSizeBytes / (1024 * (preset.targetSizeBytes >= 1048576 ? 1024 : 1))).toFixed(0)}${preset.targetSizeBytes >= 1048576 ? 'MB' : 'KB'} to prevent automated gateway timeouts.` : 'Dynamic streaming chunk limit applied.'}
+      </p>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5">
+      <div class="flex items-center gap-2 text-emerald-400 font-bold">
+        <span>✓</span>
+        <span>Geometry & Dimensions:</span>
+      </div>
+      <p class="text-[#fecdd3]/75 font-sans text-xs">
+        {preset.targetWidth && preset.targetHeight ? `Scaled to exact ${preset.targetWidth}×${preset.targetHeight} px with pixel-perfect aspect ratio locking.` : 'Original native aspect ratio preserved with clean edge interpolation.'}
+      </p>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5">
+      <div class="flex items-center gap-2 text-emerald-400 font-bold">
+        <span>✓</span>
+        <span>Color Space & Subsampling:</span>
+      </div>
+      <p class="text-[#fecdd3]/75 font-sans text-xs">
+        Encoded in standard sRGB color space with 4:2:0 chroma subsampling for universal portal verification.
+      </p>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5">
+      <div class="flex items-center gap-2 text-emerald-400 font-bold">
+        <span>✓</span>
+        <span>Metadata & EXIF Security:</span>
+      </div>
+      <p class="text-[#fecdd3]/75 font-sans text-xs">
+        GPS coordinates and camera metadata stripped for clean, compliant asset submission.
+      </p>
+    </div>
+  </div>
+</div>

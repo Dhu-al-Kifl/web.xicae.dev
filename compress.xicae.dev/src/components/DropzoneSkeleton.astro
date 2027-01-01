@@ -1,0 +1,26 @@
+---
+// DropzoneSkeleton.astro - Pleasant skeleton loader while media metadata parses
+---
+
+<div
+  id="dropzone-loading-skeleton"
+  class="hidden w-full flex flex-col items-center justify-center gap-5 py-8 px-4"
+  role="status"
+  aria-label="Loading media"
+>
+  <div class="flex items-center gap-3">
+    <div class="w-4 h-4 rounded-full border-2 border-[#10B981] border-t-transparent animate-spin"></div>
+    <span class="text-xs font-mono font-medium text-[#ffffff] tracking-wide">
+      Analyzing media...
+    </span>
+  </div>
+
+  <div class="w-full max-w-lg space-y-3">
+    <div class="h-4 rounded-lg bg-white/[0.06] skeleton-shimmer w-3/4 mx-auto"></div>
+    <div class="h-32 rounded-2xl bg-white/[0.04] skeleton-shimmer w-full border border-white/5"></div>
+    <div class="flex justify-center gap-2">
+      <div class="h-4 rounded-md bg-white/[0.06] skeleton-shimmer w-20"></div>
+      <div class="h-4 rounded-md bg-white/[0.06] skeleton-shimmer w-28"></div>
+    </div>
+  </div>
+</div>

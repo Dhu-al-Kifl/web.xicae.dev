@@ -1,0 +1,14 @@
+# TypeScript — Xicae IDE
+
+> TypeScript transpilation & runner.
+
+## Core Pages
+
+- [TypeScript Home](https://typescript.xicae.dev/): Overview and launcher.
+- [TypeScript Editor](https://typescript.xicae.dev/editor/): Browser-local code editor and runtime.
+
+## Related
+
+- [WebCode IDE](https://webcode.xicae.dev/): Unified multi-language editor and launcher for all 14 IDEs.
+- [Xicae Hub](https://xicae.dev/): Developer tools directory.
+- [api.xicae.dev](https://api.xicae.dev/llms.txt): WebMCP & discovery hub.

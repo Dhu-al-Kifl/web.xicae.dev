@@ -1,0 +1,122 @@
+---
+// ModePanelAdvanced.astro - Resolution Downscaler, Codec Selector, Audio Track Control, Trimmer Link
+---
+
+<div id="mode-panel-advanced" class="hidden flex flex-col gap-6">
+  <!-- Resolution Downscaler with Material Pills -->
+  <div class="flex flex-col gap-2.5">
+    <label class="text-xs font-mono text-rose-200 font-medium">Resolution Downscaler</label>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5" role="group">
+      <button type="button" data-adv-res="original" class="adv-res-btn py-2 px-1.5 rounded-full text-[11px] font-mono font-medium text-center transition-all cursor-pointer border bg-rose-500/20 border-rose-500 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.3)]">
+        100% Original
+      </button>
+      <button type="button" data-adv-res="1080p" class="adv-res-btn py-2 px-1.5 rounded-full text-[11px] font-mono font-medium text-center transition-all cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        1080p
+      </button>
+      <button type="button" data-adv-res="720p" class="adv-res-btn py-2 px-1.5 rounded-full text-[11px] font-mono font-medium text-center transition-all cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        720p
+      </button>
+      <button type="button" data-adv-res="480p" class="adv-res-btn py-2 px-1.5 rounded-full text-[11px] font-mono font-medium text-center transition-all cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        480p
+      </button>
+      <button type="button" data-adv-res="50pct" class="adv-res-btn col-span-2 sm:col-span-1 py-2 px-1.5 rounded-full text-[11px] font-mono font-medium text-center transition-all cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        50% Scale
+      </button>
+    </div>
+  </div>
+
+  <!-- Codec Selector with Material 2xl Cards -->
+  <div class="flex flex-col gap-2.5">
+    <label class="text-xs font-mono text-rose-200 font-medium">Codec Selector</label>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2" role="radiogroup">
+      <button type="button" data-adv-codec="h264" class="adv-codec-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-rose-500/20 border-rose-500 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.3)]">
+        <div class="text-xs font-mono font-bold">H.264 (Universal AVC)</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">Compatible with all phones, browsers & players. High-speed encoding.</div>
+      </button>
+      <button type="button" data-adv-codec="hevc" class="adv-codec-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        <div class="text-xs font-mono font-bold">H.265 (HEVC 4K)</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">~50% higher compression efficiency. Best for 4K and modern devices.</div>
+      </button>
+      <button type="button" data-adv-codec="vp9" class="adv-codec-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        <div class="text-xs font-mono font-bold">VP9 (WebM Standard)</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">Open web video standard for HTML5 browsers and YouTube delivery.</div>
+      </button>
+      <button type="button" data-adv-codec="vp8" class="adv-codec-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        <div class="text-xs font-mono font-bold">VP8 (Legacy WebM)</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">High backward compatibility for older browsers and web players.</div>
+      </button>
+      <button type="button" data-adv-codec="prores" class="adv-codec-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        <div class="text-xs font-mono font-bold">Apple ProRes (Master)</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">Studio editing intermediate codec (10-bit 422) for Final Cut & Premiere.</div>
+      </button>
+      <button type="button" data-adv-codec="copy" class="adv-codec-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        <div class="text-xs font-mono font-bold">Stream Copy (Lossless)</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">Instant remuxing & trimming with 0 re-encoding and zero quality loss.</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Output Container Format Selector with Material 3 Pills -->
+  <div class="flex flex-col gap-2.5">
+    <div class="flex items-center justify-between text-xs font-mono">
+      <label class="text-rose-200 font-medium">Output Container Format</label>
+      <span id="adv-video-format-label" class="text-[#f43f5e] font-bold">MP4</span>
+    </div>
+    <div class="grid grid-cols-3 sm:grid-cols-9 gap-1.5" role="radiogroup" id="adv-video-format-pills">
+      <button type="button" data-video-format="mp4" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-rose-500/20 border-rose-500 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.3)]">
+        MP4
+      </button>
+      <button type="button" data-video-format="webm" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        WebM
+      </button>
+      <button type="button" data-video-format="mkv" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        MKV
+      </button>
+      <button type="button" data-video-format="mov" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        MOV
+      </button>
+      <button type="button" data-video-format="avi" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        AVI
+      </button>
+      <button type="button" data-video-format="flv" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        FLV
+      </button>
+      <button type="button" data-video-format="ts" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        TS
+      </button>
+      <button type="button" data-video-format="wmv" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        WMV
+      </button>
+      <button type="button" data-video-format="gif" class="adv-video-format-btn py-2 px-1 rounded-full text-center font-mono text-xs font-bold transition cursor-pointer border bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        GIF
+      </button>
+    </div>
+  </div>
+
+  <!-- Audio Track Control with Material 2xl Cards -->
+  <div class="flex flex-col gap-2.5">
+    <label class="text-xs font-mono text-rose-200 font-medium">Audio Track Control</label>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="radiogroup">
+      <button type="button" data-adv-audio="keep" class="adv-audio-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-rose-500/20 border-rose-500 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.3)]">
+        <div class="text-xs font-mono font-bold">Keep Audio</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">Preserve original sound stream.</div>
+      </button>
+      <button type="button" data-adv-audio="normalize" class="adv-audio-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        <div class="text-xs font-mono font-bold">Normalize Loudness</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">Clamp True Peak to -0.17 dBFS.</div>
+      </button>
+      <button type="button" data-adv-audio="strip" class="adv-audio-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-white/[0.03] border-rose-500/15 text-rose-200/70 hover:text-white hover:border-rose-400/40">
+        <div class="text-xs font-mono font-bold">Strip Audio (Mute)</div>
+        <div class="text-[10px] text-rose-200/60 mt-0.5">Frees 1–3 MB for video bitrate.</div>
+      </button>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    id="adv-start-btn"
+    class="w-full py-3.5 rounded-full btn-gradient-primary active:scale-[0.99] text-white text-xs font-mono font-bold tracking-wider uppercase transition-all cursor-pointer"
+  >
+    Start Advanced Compression
+  </button>
+</div>

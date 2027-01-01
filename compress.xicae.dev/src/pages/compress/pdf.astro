@@ -1,0 +1,160 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ThreeBackground from '../../components/ThreeBackground.astro';
+import UniversalDropzone from '../../components/UniversalDropzone.astro';
+import PdfControls from '../../components/PdfControls.astro';
+import ResultSection from '../../components/ResultSection.astro';
+import Footer from '../../components/Footer.astro';
+import { generateSoftwareAppSchema, generateHowToSchema, generateFaqSchema } from '../../utils/schema-generator';
+import '../../styles/global.css';
+
+const currentUrl = 'https://compress.xicae.dev/compress/pdf';
+const title = 'PDF Compressor — Compress PDF Documents Online (Under 100KB)';
+const description = 'Compress and downsample scanned PDF files online. Choose 72, 150, or 200 DPI presets for fast and efficient optimization.';
+
+const appSchema = generateSoftwareAppSchema({
+  name: 'PDF Compressor',
+  url: currentUrl,
+  description
+});
+
+const howToSchema = generateHowToSchema({
+  name: 'How to compress PDF documents',
+  description,
+  steps: [
+    { name: 'Drop PDF File', text: 'Select or drag your PDF document into the dropzone.' },
+    { name: 'Select Target DPI', text: 'Pick 72 DPI for email (<100KB), 150 DPI for web, or 200 DPI for print.' },
+    { name: 'Download Compressed PDF', text: 'Export your optimized PDF immediately.' }
+  ]
+});
+
+const faqs = [
+  {
+    q: 'How does PDF downsampling work?',
+    a: 'Embedded raster images are downsampled to your chosen DPI (72, 150, or 200) while keeping vector text sharp.'
+  },
+  {
+    q: 'Can I shrink scanned PDFs under 100KB for email?',
+    a: 'Yes. Selecting 72 DPI aggressively reduces heavy scan weight, shrinking multi-megabyte documents cleanly.'
+  },
+  {
+    q: 'Do I need to install desktop software?',
+    a: 'No. Drop your PDF, pick a DPI target, and download the output right away.'
+  }
+];
+
+const faqSchema = generateFaqSchema(faqs);
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <!-- Interactive 3D Background -->
+  <ThreeBackground />
+
+  <Header />
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 relative z-10">
+    <!-- Breadcrumb & Header -->
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <nav class="flex items-center gap-1.5 text-xs font-mono text-[#a1a1aa]">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <a href="/#tools" class="hover:text-white transition-colors">Compress</a>
+          <span>/</span>
+          <span class="text-[#10B981] uppercase font-bold">PDF</span>
+        </nav>
+
+        <a
+          href="/"
+          class="flex items-center gap-1.5 text-xs font-mono text-[#a1a1aa] hover:text-[#ffffff] transition-colors group cursor-pointer"
+        >
+          <span class="group-hover:-translate-x-0.5 transition-transform">←</span>
+          <span>Upload another file</span>
+        </a>
+      </div>
+
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-headline">
+          Compress PDF Documents
+        </h1>
+        <p class="text-xs sm:text-sm text-[#a1a1aa] mt-1 max-w-2xl leading-relaxed">
+          Shrink scanned PDFs for email attachments and web uploads with fast DPI optimization.
+        </p>
+
+        <!-- Direct Specifications Grid for AI Overviews & Search Snippets -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3">
+          <div class="p-3 rounded-xl bg-[#09090b]/60 border border-white/5">
+            <span class="text-[10px] font-mono text-[#a1a1aa] uppercase block">Format</span>
+            <span class="text-xs font-mono font-bold text-[#ffffff]">PDF Document</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#09090b]/60 border border-white/5">
+            <span class="text-[10px] font-mono text-[#a1a1aa] uppercase block">Resolution Profiles</span>
+            <span class="text-xs font-mono font-bold text-white">72 / 150 / 200 DPI</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#09090b]/60 border border-white/5">
+            <span class="text-[10px] font-mono text-[#a1a1aa] uppercase block">Data Privacy</span>
+            <span class="text-xs font-mono font-bold text-emerald-400">100% In-Browser</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#09090b]/60 border border-white/5">
+            <span class="text-[10px] font-mono text-[#a1a1aa] uppercase block">Downsample Mode</span>
+            <span class="text-xs font-mono font-bold text-[#10B981]">Adaptive Raster</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropzone Studio -->
+    <UniversalDropzone
+      title="Drop your PDF document here"
+      subtitle="Supports PDF documents. Fast online compression."
+      accept="application/pdf,.pdf"
+      showPresets={false}
+    />
+
+    <!-- PDF Compression Controls Strip -->
+    <PdfControls />
+
+    <!-- Compression Results -->
+    <ResultSection />
+
+    <!-- Visual How-To Guide (Matches Schema) -->
+    <section class="rounded-2xl bg-[#09090b]/60 border border-white/5 p-5 flex flex-col gap-3 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+      <h2 class="text-xs font-mono font-bold tracking-wider text-[#10B981] uppercase">
+        How to Compress PDF Files
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {howToSchema.step.map((step: any, idx: number) => (
+          <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col gap-1.5 text-xs">
+            <span class="text-xs font-mono font-bold text-[#10B981]">0{idx + 1}. {step.name}</span>
+            <p class="text-[#a1a1aa] leading-relaxed">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="rounded-2xl bg-[#09090b]/60 border border-white/5 p-5 flex flex-col gap-3 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+      <h2 class="text-xs font-mono font-bold tracking-wider text-[#10B981] uppercase">
+        Frequently Asked Questions
+      </h2>
+      <div class="flex flex-col gap-2.5">
+        {faqs.map((faq) => (
+          <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
+            <h3 class="text-xs sm:text-sm font-semibold text-white">{faq.q}</h3>
+            <p class="text-xs text-[#a1a1aa] leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- Official Compliant Footer -->
+  <Footer lang="en" />
+</Layout>

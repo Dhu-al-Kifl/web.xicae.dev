@@ -1,0 +1,290 @@
+---
+// CompressionControls.astro - Clean, human-grade compression parameters & action trigger
+import FormatResolutionSelectors from './FormatResolutionSelectors.astro';
+---
+
+<div id="compression-controls-container" class="hidden w-full rounded-2xl bg-[#09090b]/80 border border-white/5 p-5 sm:p-7 flex flex-col gap-6 backdrop-blur-xl shadow-2xl transition-all duration-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+  <div class="flex items-center justify-between pb-3 border-b border-white/5">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+      <h3 class="text-sm font-bold tracking-wide text-white uppercase font-mono">
+        Compression Settings
+      </h3>
+    </div>
+    <span class="text-xs font-mono text-[#a1a1aa]">High Efficiency Engine</span>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Left Column: Quality & Target Size -->
+    <div class="flex flex-col gap-5">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <label for="crf-slider" class="text-[#d4c4b8] font-medium">Quality</label>
+          <span id="crf-value-label" class="text-[#10B981] font-bold">CRF 23 (Balanced)</span>
+        </div>
+        <input
+          type="range"
+          id="crf-slider"
+          min="16"
+          max="36"
+          value="23"
+          step="1"
+          class="slider-mechanical w-full cursor-pointer accent-[#10B981]"
+          aria-label="Quality Slider"
+        />
+        <div class="flex justify-between text-[10px] font-mono text-[#a1a1aa]">
+          <span>Higher Quality</span>
+          <span>Balanced</span>
+          <span>Smaller Size</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <label for="target-mb-input" class="text-[#d4c4b8] font-medium">Target File Size (Optional)</label>
+          <span class="text-[#a1a1aa] text-[11px]">Auto Bitrate</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input
+              type="number"
+              id="target-mb-input"
+              min="1"
+              max="2000"
+              placeholder="e.g. 25"
+              class="w-full bg-[#090807] border border-white/10 focus:border-[#10B981] focus:outline-none rounded-xl px-3 py-2 text-xs font-mono text-[#f7efe9] placeholder-[#a1a1aa] transition-colors"
+            />
+            <span class="absolute right-3 top-2 text-xs font-mono text-[#a1a1aa]">MB</span>
+          </div>
+          <button type="button" data-target="25" class="target-quick-btn px-2.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 text-[11px] font-mono text-[#d4c4b8] transition-all cursor-pointer">
+            25 MB
+          </button>
+          <button type="button" data-target="10" class="target-quick-btn px-2.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 text-[11px] font-mono text-[#d4c4b8] transition-all cursor-pointer">
+            10 MB
+          </button>
+          <button type="button" id="clear-target-btn" class="px-2 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 text-[11px] font-mono text-[#a1a1aa] hover:text-white transition-all cursor-pointer" title="Auto / No Limit">
+            Auto
+          </button>
+        </div>
+        <div id="target-size-warning" class="hidden text-[11px] font-mono text-amber-400 flex items-center gap-1.5 mt-1 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-lg">
+          <span>⚠️</span>
+          <span id="target-size-warning-text">Target size exceeds original file size.</span>
+        </div>
+
+        <label id="mute-audio-row" class="flex items-center gap-2 cursor-pointer mt-1 select-none">
+          <input
+            type="checkbox"
+            id="mute-audio-checkbox"
+            class="w-4 h-4 rounded bg-[#090807] border-white/10 text-[#10B981] focus:ring-0 cursor-pointer"
+          />
+          <span class="text-xs font-mono text-[#d4c4b8]">Mute Audio / Strip Sound</span>
+          <span class="text-[10px] font-mono text-[#a1a1aa]">(frees 1–3 MB for video)</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Right Column: Output Format & Resolution Subcomponent -->
+    <FormatResolutionSelectors />
+  </div>
+
+  <div class="pt-2 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2 text-xs font-mono text-[#a1a1aa]">
+      <svg class="w-4 h-4 text-[#48bb78] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+      <span>Fast processing • High Efficiency Engine</span>
+    </div>
+
+    <button
+      type="button"
+      id="start-compression-btn"
+      disabled
+      class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-[#10B981] via-[#e87a62] to-[#c85a3e] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 text-white text-xs font-mono font-bold tracking-wider uppercase shadow-[0_4px_24px_rgba(16,185,129,0.35)] hover:shadow-[0_6px_32px_rgba(16,185,129,0.5)] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2"
+    >
+      <svg class="w-4 h-4 animate-spin hidden" id="compression-spinner" viewBox="0 0 24 24" fill="none">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+      </svg>
+      <span id="start-btn-text">Compress Now</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { SoundSynthesizer } from '../utils/audio-synthesizer';
+  import { getCrfDescription, bindChoiceGroup } from '../utils/controls-helper';
+  import { validateTargetSize } from '../workers/video-math';
+
+  const crfSlider = document.getElementById('crf-slider') as HTMLInputElement;
+  const crfLabel = document.getElementById('crf-value-label');
+  const targetInput = document.getElementById('target-mb-input') as HTMLInputElement;
+  const clearTargetBtn = document.getElementById('clear-target-btn');
+  const quickTargetBtns = document.querySelectorAll<HTMLButtonElement>('.target-quick-btn');
+  const formatBtns = document.querySelectorAll<HTMLButtonElement>('.format-choice-btn');
+  const resolutionBtns = document.querySelectorAll<HTMLButtonElement>('.resolution-choice-btn');
+  const muteCheckbox = document.getElementById('mute-audio-checkbox') as HTMLInputElement | null;
+  const muteRow = document.getElementById('mute-audio-row');
+  const startBtn = document.getElementById('start-compression-btn') as HTMLButtonElement;
+  const startBtnText = document.getElementById('start-btn-text');
+  const spinner = document.getElementById('compression-spinner');
+  const targetWarning = document.getElementById('target-size-warning');
+  const targetWarningText = document.getElementById('target-size-warning-text');
+
+  let currentFormat = 'auto';
+  let currentResolution = 'original';
+  let hasFileLoaded = false;
+  let currentFileSize = 0;
+
+  function checkTargetSize(): void {
+    const val = targetInput?.value ? parseFloat(targetInput.value) : null;
+    if (val && currentFileSize > 0) {
+      const check = validateTargetSize(val, currentFileSize, true);
+      if (check.isLarger) {
+        if (targetWarningText && check.warning) targetWarningText.textContent = check.warning;
+        targetWarning?.classList.remove('hidden');
+        return;
+      }
+    }
+    targetWarning?.classList.add('hidden');
+  }
+
+  function emitParamChange(): void {
+    checkTargetSize();
+    window.dispatchEvent(new CustomEvent('compress:param-changed', {
+      detail: {
+        crf: parseInt(crfSlider?.value || '23', 10),
+        format: currentFormat,
+        resolution: currentResolution,
+        targetMb: targetInput?.value ? parseFloat(targetInput.value) : null,
+        muteAudio: Boolean(muteCheckbox?.checked)
+      },
+      bubbles: true
+    }));
+  }
+
+  crfSlider?.addEventListener('input', () => {
+    const val = parseInt(crfSlider.value, 10);
+    if (crfLabel) crfLabel.textContent = `CRF ${val} (${getCrfDescription(val)})`;
+    emitParamChange();
+  });
+
+  quickTargetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-target');
+      if (target && targetInput) {
+        targetInput.value = target;
+        SoundSynthesizer.playPop();
+        SoundSynthesizer.triggerHaptic('light');
+        emitParamChange();
+      }
+    });
+  });
+
+  targetInput?.addEventListener('input', () => emitParamChange());
+
+  clearTargetBtn?.addEventListener('click', () => {
+    if (targetInput) targetInput.value = '';
+    SoundSynthesizer.playPop();
+    emitParamChange();
+  });
+
+  muteCheckbox?.addEventListener('change', () => {
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    emitParamChange();
+  });
+
+  bindChoiceGroup(formatBtns, 'data-format', (fmt) => {
+    currentFormat = fmt;
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    emitParamChange();
+  });
+
+  bindChoiceGroup(resolutionBtns, 'data-resolution', (res) => {
+    currentResolution = res;
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    emitParamChange();
+  });
+
+  startBtn?.addEventListener('click', () => {
+    if (!hasFileLoaded || startBtn.disabled) return;
+    SoundSynthesizer.playPop();
+    SoundSynthesizer.triggerHaptic('light');
+    startBtn.disabled = true;
+    spinner?.classList.remove('hidden');
+    if (startBtnText) startBtnText.textContent = 'Compressing...';
+
+    window.dispatchEvent(new CustomEvent('compress:start-job', {
+      detail: {
+        crf: parseInt(crfSlider?.value || '23', 10),
+        targetMb: targetInput?.value ? parseFloat(targetInput.value) : null,
+        format: currentFormat,
+        resolution: currentResolution,
+        muteAudio: Boolean(muteCheckbox?.checked)
+      },
+      bubbles: true
+    }));
+  });
+
+  window.addEventListener('compress:file-loaded', ((e: CustomEvent) => {
+    hasFileLoaded = true;
+    currentFileSize = e.detail?.size || 0;
+    const cat = e.detail?.category;
+    const box = document.getElementById('compression-controls-container');
+    if (cat === 'pdf') {
+      box?.classList.add('hidden');
+      return;
+    }
+    box?.classList.remove('hidden');
+    if (startBtn) startBtn.disabled = false;
+    if (cat === 'video') {
+      muteRow?.classList.remove('hidden');
+    } else {
+      muteRow?.classList.add('hidden');
+    }
+    const targetFmt = cat === 'audio' ? 'mp3' : (cat === 'image' ? 'webp' : 'mp4');
+    const autoBtn = document.querySelector<HTMLButtonElement>(`.format-choice-btn[data-format="${targetFmt}"]`);
+    if (autoBtn) autoBtn.click();
+    checkTargetSize();
+  }) as EventListener);
+
+  window.addEventListener('compress:file-removed', () => {
+    hasFileLoaded = false;
+    currentFileSize = 0;
+    document.getElementById('compression-controls-container')?.classList.add('hidden');
+    targetWarning?.classList.add('hidden');
+    if (startBtn) {
+      startBtn.disabled = true;
+      spinner?.classList.add('hidden');
+      if (startBtnText) startBtnText.textContent = 'Compress Now';
+    }
+  });
+
+  window.addEventListener('compress:preset-selected', ((e: CustomEvent) => {
+    const config = e.detail;
+    if (!config) return;
+    if (config.format) {
+      const fBtn = document.querySelector<HTMLButtonElement>(`.format-choice-btn[data-format="${config.format}"]`);
+      if (fBtn) fBtn.click();
+    }
+    if (config.crf && crfSlider) {
+      crfSlider.value = config.crf.toString();
+      crfSlider.dispatchEvent(new Event('input'));
+    }
+    if (targetInput) targetInput.value = config.targetMb ? config.targetMb.toString() : '';
+  }) as EventListener);
+
+  const resetBtnState = () => {
+    if (startBtn) {
+      startBtn.disabled = !hasFileLoaded;
+      spinner?.classList.add('hidden');
+      if (startBtnText) startBtnText.textContent = 'Compress Now';
+    }
+  };
+
+  window.addEventListener('compress:job-complete', resetBtnState);
+  window.addEventListener('compress:job-error', resetBtnState);
+  window.addEventListener('compress:batch-complete', resetBtnState);
+</script>

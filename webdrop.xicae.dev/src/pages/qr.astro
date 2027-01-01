@@ -1,0 +1,131 @@
+---
+import RootLayout from "../layouts/RootLayout.astro";
+
+const isSubpath = Astro.url.pathname.startsWith("/webdrop");
+const base = isSubpath ? "/webdrop" : "";
+---
+
+<RootLayout
+  title="Pair & Room — WebDrop"
+  description="Pair devices across different networks using a 6-digit PIN, QR code, or shared room name."
+  canonical="https://webdrop.xicae.dev/qr/"
+>
+  <section class="max-w-xl mx-auto px-4 py-8 sm:py-12 space-y-6">
+    <div class="text-center space-y-1.5">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#ebe3d5]">
+        Pair Across Networks
+      </h1>
+      <p class="text-xs sm:text-sm text-[#8c877e]">
+        Connect devices on separate Wi-Fi or mobile networks using a PIN, QR code, or room code.
+      </p>
+    </div>
+
+    <div class="wd-card p-6 space-y-6">
+      <!-- Room PIN Display -->
+      <div class="wd-subcard p-5 flex flex-col items-center text-center space-y-3">
+        <span class="text-[11px] font-mono uppercase tracking-wider text-[#8c877e]">Your Room PIN</span>
+        <div class="flex items-center gap-3 flex-wrap justify-center">
+          <span id="roomPinDisplay" class="wd-pin-text text-3xl">------</span>
+          <button id="copyPinBtn" type="button" class="wd-btn-secondary">
+            Copy Link
+          </button>
+        </div>
+        <canvas id="qrCodeCanvas" class="w-44 h-44 rounded-xl bg-white p-2"></canvas>
+        <p id="qrCopyFeedback" class="hidden text-xs font-mono text-[#10b981]">Pairing link copied</p>
+        <p class="text-[11px] text-[#8c877e]">Scan with your phone camera to open this private room directly.</p>
+      </div>
+
+      <!-- Enter Friend's PIN or Room -->
+      <div class="wd-subcard p-5 space-y-3">
+        <label for="enterPinInput" class="text-xs font-mono uppercase tracking-wider text-[#8c877e] block">
+          Join another PIN or Room
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="enterPinInput"
+            type="text"
+            maxlength="32"
+            placeholder="e.g. 482910 or studio-1"
+            class="wd-input font-mono text-center"
+          />
+          <button id="btnConnectPin" type="button" class="wd-btn-primary whitespace-nowrap">
+            Join
+          </button>
+        </div>
+        <p id="qrErrorFeedback" class="hidden text-xs font-mono text-rose-400"></p>
+        <a id="btnOpenStudioWithPin" href={`${base}/`} class="wd-btn-secondary w-full">
+          Open Transfer Studio
+        </a>
+      </div>
+    </div>
+  </section>
+</RootLayout>
+
+<script>
+  import QRCode from "qrcode";
+
+  let roomPin = localStorage.getItem("webdrop_active_pin");
+  if (!roomPin || roomPin.length !== 6) {
+    roomPin = Math.floor(100000 + Math.random() * 900000).toString();
+    localStorage.setItem("webdrop_active_pin", roomPin);
+  }
+
+  const roomPinDisplay = document.getElementById("roomPinDisplay");
+  const copyPinBtn = document.getElementById("copyPinBtn");
+  const copyFeedback = document.getElementById("qrCopyFeedback");
+  const errorFeedback = document.getElementById("qrErrorFeedback");
+  const qrCanvas = document.getElementById("qrCodeCanvas") as HTMLCanvasElement;
+  const pinInput = document.getElementById("enterPinInput") as HTMLInputElement;
+  const btnConnect = document.getElementById("btnConnectPin");
+  const btnOpenStudio = document.getElementById("btnOpenStudioWithPin") as HTMLAnchorElement;
+
+  if (roomPinDisplay) {
+    roomPinDisplay.textContent = `${roomPin.slice(0, 3)} ${roomPin.slice(3)}`;
+  }
+
+  const base = window.location.pathname.startsWith("/webdrop") ? "/webdrop" : "";
+  const pairUrl = `${window.location.origin}${base}/?pin=${roomPin}`;
+  if (btnOpenStudio) {
+    btnOpenStudio.href = `${base}/?pin=${roomPin}`;
+  }
+
+  copyPinBtn?.addEventListener("click", () => {
+    const showErr = () => {
+      if (errorFeedback) {
+        errorFeedback.textContent = "Clipboard unavailable. Copy the URL manually.";
+        errorFeedback.classList.remove("hidden");
+      }
+    };
+    if (!navigator.clipboard) { showErr(); return; }
+    navigator.clipboard.writeText(pairUrl).then(() => {
+      if (copyFeedback) {
+        copyFeedback.classList.remove("hidden");
+        setTimeout(() => copyFeedback.classList.add("hidden"), 2500);
+      }
+    }).catch(showErr);
+  });
+
+  if (qrCanvas) {
+    QRCode.toCanvas(qrCanvas, pairUrl, {
+      width: 176,
+      margin: 1,
+      color: { dark: "#000000", light: "#ffffff" },
+    }).catch(() => {});
+  }
+
+  btnConnect?.addEventListener("click", () => {
+    const val = pinInput.value.trim();
+    if (!val) {
+      if (errorFeedback) {
+        errorFeedback.textContent = "Enter a 6-digit PIN or room code.";
+        errorFeedback.classList.remove("hidden");
+      }
+      return;
+    }
+    errorFeedback?.classList.add("hidden");
+    const isSixDigits = /^\d{6}$/.test(val);
+    window.location.href = isSixDigits
+      ? `${base}/?pin=${val}`
+      : `${base}/?room=${encodeURIComponent(val)}`;
+  });
+</script>

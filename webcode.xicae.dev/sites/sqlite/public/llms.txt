@@ -1,0 +1,14 @@
+# SQLite — Xicae IDE
+
+> SQLite 3 in WebAssembly.
+
+## Core Pages
+
+- [SQLite Home](https://sqlite.xicae.dev/): Overview and launcher.
+- [SQLite Editor](https://sqlite.xicae.dev/editor/): Browser-local code editor and runtime.
+
+## Related
+
+- [WebCode IDE](https://webcode.xicae.dev/): Unified multi-language editor and launcher for all 14 IDEs.
+- [Xicae Hub](https://xicae.dev/): Developer tools directory.
+- [api.xicae.dev](https://api.xicae.dev/llms.txt): WebMCP & discovery hub.

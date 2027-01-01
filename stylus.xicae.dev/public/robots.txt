@@ -1,0 +1,8 @@
+# robots.txt for stylus.xicae.dev
+User-agent: *
+Allow: /
+Disallow: /cdn-cgi/
+
+Host: https://stylus.xicae.dev
+
+Sitemap: https://stylus.xicae.dev/sitemap.xml

@@ -1,0 +1,14 @@
+# Ruby — Xicae IDE
+
+> Ruby 3.3 WebAssembly engine.
+
+## Core Pages
+
+- [Ruby Home](https://ruby.xicae.dev/): Overview and launcher.
+- [Ruby Editor](https://ruby.xicae.dev/editor/): Browser-local code editor and runtime.
+
+## Related
+
+- [WebCode IDE](https://webcode.xicae.dev/): Unified multi-language editor and launcher for all 14 IDEs.
+- [Xicae Hub](https://xicae.dev/): Developer tools directory.
+- [api.xicae.dev](https://api.xicae.dev/llms.txt): WebMCP & discovery hub.

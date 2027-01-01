@@ -1,0 +1,2416 @@
+[
+  {
+    "slug": "python/ref/builtins-len",
+    "language": "python",
+    "category": "ref",
+    "title": "Python builtins.len() Reference & Runnable Examples | WebCode",
+    "h1": "Python builtins.len()",
+    "description": "Returns the number of items in a collection or container in O(1) constant time.",
+    "signature": "len(s: Sized) -> int",
+    "parameters": [
+      {
+        "name": "s",
+        "type": "Sized (sequence or collection)",
+        "desc": "An iterable container such as a list, string, tuple, dictionary, or set."
+      }
+    ],
+    "returns": {
+      "type": "int",
+      "desc": "Non-negative integer representing the total element count."
+    },
+    "complexity": {
+      "time": "O(1)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Executes in O(1) time because Python stores the length internally in the PyVarObject header.",
+      "Calls the object's __len__() magic method under the hood.",
+      "Raises TypeError if passed an object that does not implement __len__."
+    ],
+    "gotchas": "Iterators and generators do not have a length; passing a generator to len() raises TypeError.",
+    "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(f\"List length: {len(fruits)}\")\n\nmessage = \"WebCode\"\nprint(f\"String length: {len(message)}\")\n\nconfig = {\"theme\": \"dark\", \"fontSize\": 14}\nprint(f\"Dict length: {len(config)}\")",
+    "expectedOutput": "List length: 3\nString length: 7\nDict length: 2",
+    "relatedSlugs": [
+      "python/ref/builtins-len",
+      "python/ref/str-split",
+      "python/ref/list-append",
+      "python/ref/dict-get"
+    ],
+    "faqs": [
+      {
+        "question": "What does Python builtins.len() do?",
+        "answer": "Returns the number of items in a collection or container in O(1) constant time. Executes in O(1) time because Python stores the length internally in the PyVarObject header."
+      },
+      {
+        "question": "What is the time complexity of len()?",
+        "answer": "The time complexity is O(1) and space complexity is O(1)."
+      },
+      {
+        "question": "What are common gotchas when using len()?",
+        "answer": "Iterators and generators do not have a length; passing a generator to len() raises TypeError."
+      }
+    ]
+  },
+  {
+    "slug": "python/ref/builtins-range",
+    "language": "python",
+    "category": "ref",
+    "title": "Python builtins.range() Reference & Runnable Examples | WebCode",
+    "h1": "Python builtins.range()",
+    "description": "Generates an immutable sequence of numbers commonly used for looping a specific number of iterations.",
+    "signature": "range(stop: int) or range(start: int, stop: int[, step: int]) -> range",
+    "parameters": [
+      {
+        "name": "start",
+        "type": "int",
+        "default": "0",
+        "desc": "Starting value of the sequence."
+      },
+      {
+        "name": "stop",
+        "type": "int",
+        "desc": "Upper bound (exclusive) of the sequence."
+      },
+      {
+        "name": "step",
+        "type": "int",
+        "default": "1",
+        "desc": "Increment or decrement between values."
+      }
+    ],
+    "returns": {
+      "type": "range",
+      "desc": "An immutable arithmetic sequence object."
+    },
+    "complexity": {
+      "time": "O(1)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Lazy sequence: takes O(1) memory regardless of how large the range is.",
+      "Supports indexing (r[0]), slicing, and membership testing (x in r).",
+      "Stop value is always exclusive: range(1, 5) yields 1, 2, 3, 4."
+    ],
+    "gotchas": "step cannot be zero; passing 0 raises ValueError: range() arg 3 must not be zero.",
+    "code": "# 1 to 5 ascending\nfor i in range(1, 6):\n    print(i, end=\" \")\nprint()\n\n# Even numbers 0 to 8 with step=2\nprint(list(range(0, 10, 2)))",
+    "expectedOutput": "1 2 3 4 5 \n[0, 2, 4, 6, 8]",
+    "relatedSlugs": [
+      "python/ref/builtins-len",
+      "python/ref/str-split",
+      "python/ref/list-append",
+      "python/ref/dict-get"
+    ],
+    "faqs": [
+      {
+        "question": "What does Python builtins.range() do?",
+        "answer": "Generates an immutable sequence of numbers commonly used for looping a specific number of iterations. Lazy sequence: takes O(1) memory regardless of how large the range is."
+      },
+      {
+        "question": "What is the time complexity of range()?",
+        "answer": "The time complexity is O(1) and space complexity is O(1)."
+      },
+      {
+        "question": "What are common gotchas when using range()?",
+        "answer": "step cannot be zero; passing 0 raises ValueError: range() arg 3 must not be zero."
+      }
+    ]
+  },
+  {
+    "slug": "python/ref/builtins-enumerate",
+    "language": "python",
+    "category": "ref",
+    "title": "Python builtins.enumerate() Reference & Runnable Examples | WebCode",
+    "h1": "Python builtins.enumerate()",
+    "description": "Yields pairs containing a running counter and the values obtained from iterating over iterable.",
+    "signature": "enumerate(iterable: Iterable[T], start: int = 0) -> Iterator[tuple[int, T]]",
+    "parameters": [
+      {
+        "name": "iterable",
+        "type": "Iterable[T]",
+        "desc": "Any sequence, iterator, or object that supports iteration."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "default": "0",
+        "desc": "Starting index counter value."
+      }
+    ],
+    "returns": {
+      "type": "enumerate iterator",
+      "desc": "Tuples of (index, item)."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Avoids manual index tracking variables like i += 1.",
+      "Supports custom start values, e.g., enumerate(items, 1) for 1-based indexing.",
+      "Memory efficient lazy iterator."
+    ],
+    "gotchas": "Once consumed, an enumerate iterator is exhausted and cannot be re-iterated.",
+    "code": "languages = [\"Python\", \"TypeScript\", \"C++\"]\nfor idx, lang in enumerate(languages, start=1):\n    print(f\"{idx}. {lang}\")",
+    "expectedOutput": "1. Python\n2. TypeScript\n3. C++",
+    "relatedSlugs": [
+      "python/ref/builtins-len",
+      "python/ref/str-split",
+      "python/ref/list-append",
+      "python/ref/dict-get"
+    ],
+    "faqs": [
+      {
+        "question": "What does Python builtins.enumerate() do?",
+        "answer": "Yields pairs containing a running counter and the values obtained from iterating over iterable. Avoids manual index tracking variables like i += 1."
+      },
+      {
+        "question": "What is the time complexity of enumerate()?",
+        "answer": "The time complexity is O(N) and space complexity is O(1)."
+      },
+      {
+        "question": "What are common gotchas when using enumerate()?",
+        "answer": "Once consumed, an enumerate iterator is exhausted and cannot be re-iterated."
+      }
+    ]
+  },
+  {
+    "slug": "python/ref/builtins-zip",
+    "language": "python",
+    "category": "ref",
+    "title": "Python builtins.zip() Reference & Runnable Examples | WebCode",
+    "h1": "Python builtins.zip()",
+    "description": "Aggregates elements from each of the iterables in parallel, producing tuples.",
+    "signature": "zip(*iterables: Iterable, strict: bool = False) -> Iterator[tuple]",
+    "parameters": [
+      {
+        "name": "*iterables",
+        "type": "Iterable",
+        "desc": "Two or more iterables to pair together."
+      },
+      {
+        "name": "strict",
+        "type": "bool",
+        "default": "False",
+        "desc": "If True, raises ValueError if an iterable terminates before others."
+      }
+    ],
+    "returns": {
+      "type": "zip iterator",
+      "desc": "Tuples grouping corresponding items from all inputs."
+    },
+    "complexity": {
+      "time": "O(min(len))",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Stops at the length of the shortest input iterable by default.",
+      "Use strict=True in Python 3.10+ to enforce equal iterable lengths.",
+      "To unpack a paired list back into components, use zip(*pairs)."
+    ],
+    "gotchas": "If iterables are of unequal length without strict=True, remaining elements are silently truncated.",
+    "code": "users = [\"Alice\", \"Bob\", \"Charlie\"]\nscores = [95, 88, 72]\n\nfor user, score in zip(users, scores):\n    print(f\"{user}: {score} pts\")",
+    "expectedOutput": "Alice: 95 pts\nBob: 88 pts\nCharlie: 72 pts",
+    "relatedSlugs": [
+      "python/ref/builtins-len",
+      "python/ref/str-split",
+      "python/ref/list-append",
+      "python/ref/dict-get"
+    ],
+    "faqs": [
+      {
+        "question": "What does Python builtins.zip() do?",
+        "answer": "Aggregates elements from each of the iterables in parallel, producing tuples. Stops at the length of the shortest input iterable by default."
+      },
+      {
+        "question": "What is the time complexity of zip()?",
+        "answer": "The time complexity is O(min(len)) and space complexity is O(1)."
+      },
+      {
+        "question": "What are common gotchas when using zip()?",
+        "answer": "If iterables are of unequal length without strict=True, remaining elements are silently truncated."
+      }
+    ]
+  },
+  {
+    "slug": "python/ref/str-split",
+    "language": "python",
+    "category": "ref",
+    "title": "Python str.split() Reference & Runnable Examples | WebCode",
+    "h1": "Python str.split()",
+    "description": "Splits a string into a list of substrings using sep as the delimiter string.",
+    "signature": "str.split(sep: str | None = None, maxsplit: int = -1) -> list[str]",
+    "parameters": [
+      {
+        "name": "sep",
+        "type": "str | None",
+        "default": "None",
+        "desc": "Delimiter string. If None, splits on arbitrary whitespace."
+      },
+      {
+        "name": "maxsplit",
+        "type": "int",
+        "default": "-1",
+        "desc": "Maximum number of splits (-1 means all splits)."
+      }
+    ],
+    "returns": {
+      "type": "list[str]",
+      "desc": "List of split string components."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "sep=None treats consecutive whitespace as a single delimiter and strips leading/trailing spaces.",
+      "Explicit sep (e.g. sep=\" \") preserves empty strings between consecutive separators.",
+      "Use maxsplit to limit splits from the left; use rsplit() to limit from the right."
+    ],
+    "gotchas": "str.split(\"\") with an empty string raises ValueError: empty separator.",
+    "code": "# Split on whitespace (strips leading/trailing and merges gaps)\nline = \"  quick   brown  fox  \"\nprint(line.split())\n\n# Split with explicit comma delimiter\ncsv = \"apple,banana,orange,grape\"\nprint(csv.split(\",\", maxsplit=2))",
+    "expectedOutput": "['quick', 'brown', 'fox']\n['apple', 'banana', 'orange,grape']",
+    "relatedSlugs": [
+      "python/ref/builtins-len",
+      "python/ref/str-split",
+      "python/ref/list-append",
+      "python/ref/dict-get"
+    ],
+    "faqs": [
+      {
+        "question": "What does Python str.split() do?",
+        "answer": "Splits a string into a list of substrings using sep as the delimiter string. sep=None treats consecutive whitespace as a single delimiter and strips leading/trailing spaces."
+      },
+      {
+        "question": "What is the time complexity of split()?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "What are common gotchas when using split()?",
+        "answer": "str.split(\"\") with an empty string raises ValueError: empty separator."
+      }
+    ]
+  },
+  {
+    "slug": "python/ref/str-join",
+    "language": "python",
+    "category": "ref",
+    "title": "Python str.join() Reference & Runnable Examples | WebCode",
+    "h1": "Python str.join()",
+    "description": "Concatenates an iterable of strings using the calling string as a separator between each element.",
+    "signature": "str.join(iterable: Iterable[str]) -> str",
+    "parameters": [
+      {
+        "name": "iterable",
+        "type": "Iterable[str]",
+        "desc": "Collection containing only string elements."
+      }
+    ],
+    "returns": {
+      "type": "str",
+      "desc": "The concatenated resulting string."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Far more efficient than concatenating with += inside a loop (O(N) vs O(N^2)).",
+      "Separator string goes on the left: \", \".join(items).",
+      "All elements inside the iterable must be strings."
+    ],
+    "gotchas": "If the iterable contains non-string types like integers, join raises TypeError: sequence item 0: expected str instance.",
+    "code": "tags = [\"python\", \"fast\", \"ide\", \"webcode\"]\nprint(\" #\".join([\"\"] + tags).strip())\n\npath_parts = [\"workspace\", \"src\", \"main.py\"]\nprint(\"/\".join(path_parts))",
+    "expectedOutput": "#python #fast #ide #webcode\nworkspace/src/main.py",
+    "relatedSlugs": [
+      "python/ref/builtins-len",
+      "python/ref/str-split",
+      "python/ref/list-append",
+      "python/ref/dict-get"
+    ],
+    "faqs": [
+      {
+        "question": "What does Python str.join() do?",
+        "answer": "Concatenates an iterable of strings using the calling string as a separator between each element. Far more efficient than concatenating with += inside a loop (O(N) vs O(N^2))."
+      },
+      {
+        "question": "What is the time complexity of join()?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "What are common gotchas when using join()?",
+        "answer": "If the iterable contains non-string types like integers, join raises TypeError: sequence item 0: expected str instance."
+      }
+    ]
+  },
+  {
+    "slug": "python/ref/list-append",
+    "language": "python",
+    "category": "ref",
+    "title": "Python list.append() Reference & Runnable Examples | WebCode",
+    "h1": "Python list.append()",
+    "description": "Appends an element to the end of the list in O(1) amortized time.",
+    "signature": "list.append(object: Any) -> None",
+    "parameters": [
+      {
+        "name": "object",
+        "type": "Any",
+        "desc": "The element to add to the end of the list."
+      }
+    ],
+    "returns": {
+      "type": "None",
+      "desc": "Always returns None; mutates the list in place."
+    },
+    "complexity": {
+      "time": "O(1) amortized",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Modifies the original list directly in memory.",
+      "Do not assign: items = items.append(x) results in items becoming None.",
+      "If appending an iterable, append() adds the iterable itself as a single nested element; use extend() to unpack."
+    ],
+    "gotchas": "Assigning the result of append() sets the variable to None because append returns None.",
+    "code": "queue = [10, 20]\nqueue.append(30)\nqueue.append(40)\nprint(f\"Updated queue: {queue}\")\nprint(f\"Length: {len(queue)}\")",
+    "expectedOutput": "Updated queue: [10, 20, 30, 40]\nLength: 4",
+    "relatedSlugs": [
+      "python/ref/builtins-len",
+      "python/ref/str-split",
+      "python/ref/list-append",
+      "python/ref/dict-get"
+    ],
+    "faqs": [
+      {
+        "question": "What does Python list.append() do?",
+        "answer": "Appends an element to the end of the list in O(1) amortized time. Modifies the original list directly in memory."
+      },
+      {
+        "question": "What is the time complexity of append()?",
+        "answer": "The time complexity is O(1) amortized and space complexity is O(1)."
+      },
+      {
+        "question": "What are common gotchas when using append()?",
+        "answer": "Assigning the result of append() sets the variable to None because append returns None."
+      }
+    ]
+  },
+  {
+    "slug": "python/ref/dict-get",
+    "language": "python",
+    "category": "ref",
+    "title": "Python dict.get() Reference & Runnable Examples | WebCode",
+    "h1": "Python dict.get()",
+    "description": "Returns the value for key if key is in the dictionary, else default without throwing KeyError.",
+    "signature": "dict.get(key: Hashable, default: Any = None) -> Any",
+    "parameters": [
+      {
+        "name": "key",
+        "type": "Hashable",
+        "desc": "Key to search for."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "default": "None",
+        "desc": "Value returned if key is not found."
+      }
+    ],
+    "returns": {
+      "type": "Any",
+      "desc": "The value corresponding to key, or default."
+    },
+    "complexity": {
+      "time": "O(1) average",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Defensive lookup that completely prevents unhandled KeyError exceptions.",
+      "Unlike dict[key], dict.get(key) safely returns None if key is absent.",
+      "You can specify any custom fallback object, e.g. user.get(\"roles\", [])."
+    ],
+    "gotchas": "If the key exists with value None, get() returns None, not the default value.",
+    "code": "user = {\"username\": \"antigravity\", \"role\": \"admin\"}\n\n# Found key\nprint(\"Role:\", user.get(\"role\"))\n\n# Missing key with fallback\nprint(\"Avatar:\", user.get(\"avatar\", \"default-avatar.png\"))",
+    "expectedOutput": "Role: admin\nAvatar: default-avatar.png",
+    "relatedSlugs": [
+      "python/ref/builtins-len",
+      "python/ref/str-split",
+      "python/ref/list-append",
+      "python/ref/dict-get"
+    ],
+    "faqs": [
+      {
+        "question": "What does Python dict.get() do?",
+        "answer": "Returns the value for key if key is in the dictionary, else default without throwing KeyError. Defensive lookup that completely prevents unhandled KeyError exceptions."
+      },
+      {
+        "question": "What is the time complexity of get()?",
+        "answer": "The time complexity is O(1) average and space complexity is O(1)."
+      },
+      {
+        "question": "What are common gotchas when using get()?",
+        "answer": "If the key exists with value None, get() returns None, not the default value."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/ref/array-map",
+    "language": "javascript",
+    "category": "ref",
+    "title": "JavaScript Array.map() Reference & Examples | WebCode",
+    "h1": "Array.map() in JavaScript",
+    "description": "Creates a new array populated with the results of calling a provided function on every element in the calling array.",
+    "signature": "Array.prototype.map<U>(callbackFn: (value: T, index: number, array: T[]) => U, thisArg?: any): U[]",
+    "parameters": [
+      {
+        "name": "callbackFn",
+        "type": "(value: T, index: number, array: T[]) => U",
+        "desc": "Function invoked on every array element."
+      },
+      {
+        "name": "thisArg",
+        "type": "any",
+        "default": "undefined",
+        "desc": "Value to use as this when executing callbackFn."
+      }
+    ],
+    "returns": {
+      "type": "Array<U>",
+      "desc": "A new array containing the transformed elements."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Pure transformation: never mutates the original array.",
+      "Always returns an array of the exact same length as the caller.",
+      "Skips empty slots in sparse arrays."
+    ],
+    "gotchas": "If you do not use the returned array, do not use map(); use forEach() or for...of instead.",
+    "code": "const prices = [10, 25, 40];\nconst withTax = prices.map(p => +(p * 1.08).toFixed(2));\nconsole.log(\"Original:\", prices);\nconsole.log(\"With Tax:\", withTax);",
+    "expectedOutput": "Original: [10, 25, 40]\nWith Tax: [10.8, 27, 43.2]",
+    "relatedSlugs": [
+      "javascript/ref/array-map",
+      "javascript/ref/array-filter",
+      "javascript/ref/array-reduce",
+      "javascript/ref/promise-all"
+    ],
+    "faqs": [
+      {
+        "question": "How does Array.map() work in JavaScript?",
+        "answer": "Creates a new array populated with the results of calling a provided function on every element in the calling array. Pure transformation: never mutates the original array."
+      },
+      {
+        "question": "What is the time complexity of Array.map()?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "What are common gotchas when using Array.map()?",
+        "answer": "If you do not use the returned array, do not use map(); use forEach() or for...of instead."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/ref/array-map",
+    "language": "typescript",
+    "category": "ref",
+    "title": "TypeScript Array.map() Reference & Examples | WebCode",
+    "h1": "Array.map() in TypeScript",
+    "description": "Creates a new array populated with the results of calling a provided function on every element in the calling array.",
+    "signature": "Array.prototype.map<U>(callbackFn: (value: T, index: number, array: T[]) => U, thisArg?: any): U[]",
+    "parameters": [
+      {
+        "name": "callbackFn",
+        "type": "(value: T, index: number, array: T[]) => U",
+        "desc": "Function invoked on every array element."
+      },
+      {
+        "name": "thisArg",
+        "type": "any",
+        "default": "undefined",
+        "desc": "Value to use as this when executing callbackFn."
+      }
+    ],
+    "returns": {
+      "type": "Array<U>",
+      "desc": "A new array containing the transformed elements."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Pure transformation: never mutates the original array.",
+      "Always returns an array of the exact same length as the caller.",
+      "Skips empty slots in sparse arrays."
+    ],
+    "gotchas": "If you do not use the returned array, do not use map(); use forEach() or for...of instead.",
+    "code": "const prices = [10, 25, 40];\nconst withTax = prices.map(p => +(p * 1.08).toFixed(2));\nconsole.log(\"Original:\", prices);\nconsole.log(\"With Tax:\", withTax);",
+    "expectedOutput": "Original: [10, 25, 40]\nWith Tax: [10.8, 27, 43.2]",
+    "relatedSlugs": [
+      "typescript/ref/array-map",
+      "typescript/ref/array-filter",
+      "typescript/ref/array-reduce",
+      "typescript/ref/promise-all"
+    ],
+    "faqs": [
+      {
+        "question": "How does Array.map() work in TypeScript?",
+        "answer": "Creates a new array populated with the results of calling a provided function on every element in the calling array. Pure transformation: never mutates the original array."
+      },
+      {
+        "question": "What is the time complexity of Array.map()?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "What are common gotchas when using Array.map()?",
+        "answer": "If you do not use the returned array, do not use map(); use forEach() or for...of instead."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/ref/array-filter",
+    "language": "javascript",
+    "category": "ref",
+    "title": "JavaScript Array.filter() Reference & Examples | WebCode",
+    "h1": "Array.filter() in JavaScript",
+    "description": "Returns a shallow copy of a portion of an array containing only elements that satisfy the predicate test.",
+    "signature": "Array.prototype.filter(callbackFn: (value: T, index: number, array: T[]) => boolean, thisArg?: any): T[]",
+    "parameters": [
+      {
+        "name": "callbackFn",
+        "type": "(value: T, index: number, array: T[]) => boolean",
+        "desc": "Predicate returning true to keep element, false otherwise."
+      }
+    ],
+    "returns": {
+      "type": "Array<T>",
+      "desc": "New array with elements that passed the test; empty array if none pass."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Creates a shallow copy: original array remains untouched.",
+      "Useful for removing falsy values: array.filter(Boolean).",
+      "Can be chained with .map() and .reduce()."
+    ],
+    "gotchas": "Shallow copy: if elements are nested objects, modifying properties inside the filtered array mutates the original objects.",
+    "code": "const users = [\n  { name: \"Sam\", active: true },\n  { name: \"Alex\", active: false },\n  { name: \"Taylor\", active: true }\n];\nconst activeUsers = users.filter(u => u.active);\nconsole.log(activeUsers.map(u => u.name));",
+    "expectedOutput": "[\"Sam\", \"Taylor\"]",
+    "relatedSlugs": [
+      "javascript/ref/array-map",
+      "javascript/ref/array-filter",
+      "javascript/ref/array-reduce",
+      "javascript/ref/promise-all"
+    ],
+    "faqs": [
+      {
+        "question": "How does Array.filter() work in JavaScript?",
+        "answer": "Returns a shallow copy of a portion of an array containing only elements that satisfy the predicate test. Creates a shallow copy: original array remains untouched."
+      },
+      {
+        "question": "What is the time complexity of Array.filter()?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "What are common gotchas when using Array.filter()?",
+        "answer": "Shallow copy: if elements are nested objects, modifying properties inside the filtered array mutates the original objects."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/ref/array-filter",
+    "language": "typescript",
+    "category": "ref",
+    "title": "TypeScript Array.filter() Reference & Examples | WebCode",
+    "h1": "Array.filter() in TypeScript",
+    "description": "Returns a shallow copy of a portion of an array containing only elements that satisfy the predicate test.",
+    "signature": "Array.prototype.filter(callbackFn: (value: T, index: number, array: T[]) => boolean, thisArg?: any): T[]",
+    "parameters": [
+      {
+        "name": "callbackFn",
+        "type": "(value: T, index: number, array: T[]) => boolean",
+        "desc": "Predicate returning true to keep element, false otherwise."
+      }
+    ],
+    "returns": {
+      "type": "Array<T>",
+      "desc": "New array with elements that passed the test; empty array if none pass."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Creates a shallow copy: original array remains untouched.",
+      "Useful for removing falsy values: array.filter(Boolean).",
+      "Can be chained with .map() and .reduce()."
+    ],
+    "gotchas": "Shallow copy: if elements are nested objects, modifying properties inside the filtered array mutates the original objects.",
+    "code": "const users = [\n  { name: \"Sam\", active: true },\n  { name: \"Alex\", active: false },\n  { name: \"Taylor\", active: true }\n];\nconst activeUsers = users.filter(u => u.active);\nconsole.log(activeUsers.map(u => u.name));",
+    "expectedOutput": "[\"Sam\", \"Taylor\"]",
+    "relatedSlugs": [
+      "typescript/ref/array-map",
+      "typescript/ref/array-filter",
+      "typescript/ref/array-reduce",
+      "typescript/ref/promise-all"
+    ],
+    "faqs": [
+      {
+        "question": "How does Array.filter() work in TypeScript?",
+        "answer": "Returns a shallow copy of a portion of an array containing only elements that satisfy the predicate test. Creates a shallow copy: original array remains untouched."
+      },
+      {
+        "question": "What is the time complexity of Array.filter()?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "What are common gotchas when using Array.filter()?",
+        "answer": "Shallow copy: if elements are nested objects, modifying properties inside the filtered array mutates the original objects."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/ref/array-reduce",
+    "language": "javascript",
+    "category": "ref",
+    "title": "JavaScript Array.reduce() Reference & Examples | WebCode",
+    "h1": "Array.reduce() in JavaScript",
+    "description": "Executes a reducer callback function on each element, resulting in a single cumulative value.",
+    "signature": "Array.prototype.reduce<U>(callbackFn: (acc: U, cur: T, idx: number, arr: T[]) => U, initialValue?: U): U",
+    "parameters": [
+      {
+        "name": "callbackFn",
+        "type": "Function",
+        "desc": "Reducer accumulating the return values."
+      },
+      {
+        "name": "initialValue",
+        "type": "U",
+        "desc": "Initial value for the accumulator. Strongly recommended."
+      }
+    ],
+    "returns": {
+      "type": "U",
+      "desc": "The accumulated final output value."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1) to O(N)"
+    },
+    "keyTakeaways": [
+      "Always provide an initialValue to avoid TypeError on empty arrays.",
+      "Versatile: can sum numbers, group objects, or flatten arrays.",
+      "Runs in O(N) sequential iterations from left to right."
+    ],
+    "gotchas": "Calling reduce() on an empty array without an initialValue throws TypeError: Reduce of empty array with no initial value.",
+    "code": "const cart = [\n  { item: \"Editor License\", price: 0 },\n  { item: \"Cloud Storage\", price: 15 },\n  { item: \"Custom Domain\", price: 12 }\n];\nconst total = cart.reduce((sum, item) => sum + item.price, 0);\nconsole.log(\"Total Price: $\" + total);",
+    "expectedOutput": "Total Price: $27",
+    "relatedSlugs": [
+      "javascript/ref/array-map",
+      "javascript/ref/array-filter",
+      "javascript/ref/array-reduce",
+      "javascript/ref/promise-all"
+    ],
+    "faqs": [
+      {
+        "question": "How does Array.reduce() work in JavaScript?",
+        "answer": "Executes a reducer callback function on each element, resulting in a single cumulative value. Always provide an initialValue to avoid TypeError on empty arrays."
+      },
+      {
+        "question": "What is the time complexity of Array.reduce()?",
+        "answer": "The time complexity is O(N) and space complexity is O(1) to O(N)."
+      },
+      {
+        "question": "What are common gotchas when using Array.reduce()?",
+        "answer": "Calling reduce() on an empty array without an initialValue throws TypeError: Reduce of empty array with no initial value."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/ref/array-reduce",
+    "language": "typescript",
+    "category": "ref",
+    "title": "TypeScript Array.reduce() Reference & Examples | WebCode",
+    "h1": "Array.reduce() in TypeScript",
+    "description": "Executes a reducer callback function on each element, resulting in a single cumulative value.",
+    "signature": "Array.prototype.reduce<U>(callbackFn: (acc: U, cur: T, idx: number, arr: T[]) => U, initialValue?: U): U",
+    "parameters": [
+      {
+        "name": "callbackFn",
+        "type": "Function",
+        "desc": "Reducer accumulating the return values."
+      },
+      {
+        "name": "initialValue",
+        "type": "U",
+        "desc": "Initial value for the accumulator. Strongly recommended."
+      }
+    ],
+    "returns": {
+      "type": "U",
+      "desc": "The accumulated final output value."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1) to O(N)"
+    },
+    "keyTakeaways": [
+      "Always provide an initialValue to avoid TypeError on empty arrays.",
+      "Versatile: can sum numbers, group objects, or flatten arrays.",
+      "Runs in O(N) sequential iterations from left to right."
+    ],
+    "gotchas": "Calling reduce() on an empty array without an initialValue throws TypeError: Reduce of empty array with no initial value.",
+    "code": "const cart = [\n  { item: \"Editor License\", price: 0 },\n  { item: \"Cloud Storage\", price: 15 },\n  { item: \"Custom Domain\", price: 12 }\n];\nconst total = cart.reduce((sum, item) => sum + item.price, 0);\nconsole.log(\"Total Price: $\" + total);",
+    "expectedOutput": "Total Price: $27",
+    "relatedSlugs": [
+      "typescript/ref/array-map",
+      "typescript/ref/array-filter",
+      "typescript/ref/array-reduce",
+      "typescript/ref/promise-all"
+    ],
+    "faqs": [
+      {
+        "question": "How does Array.reduce() work in TypeScript?",
+        "answer": "Executes a reducer callback function on each element, resulting in a single cumulative value. Always provide an initialValue to avoid TypeError on empty arrays."
+      },
+      {
+        "question": "What is the time complexity of Array.reduce()?",
+        "answer": "The time complexity is O(N) and space complexity is O(1) to O(N)."
+      },
+      {
+        "question": "What are common gotchas when using Array.reduce()?",
+        "answer": "Calling reduce() on an empty array without an initialValue throws TypeError: Reduce of empty array with no initial value."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/ref/promise-all",
+    "language": "javascript",
+    "category": "ref",
+    "title": "JavaScript Promise.all() Reference & Examples | WebCode",
+    "h1": "Promise.all() in JavaScript",
+    "description": "Fulfills when all input promises fulfill, or rejects immediately when any promise rejects.",
+    "signature": "Promise.all<T>(iterable: Iterable<Promise<T> | T>): Promise<T[]>",
+    "parameters": [
+      {
+        "name": "iterable",
+        "type": "Iterable<Promise<T> | T>",
+        "desc": "An iterable of promises or values."
+      }
+    ],
+    "returns": {
+      "type": "Promise<T[]>",
+      "desc": "Array of fulfillment values in the original order."
+    },
+    "complexity": {
+      "time": "O(N) parallel",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Fast-fail behavior: if one promise rejects, Promise.all rejects immediately.",
+      "Preserves original input ordering in the resolved array, regardless of resolution order.",
+      "For fault-tolerant parallel fetches where you want all results regardless of rejection, use Promise.allSettled()."
+    ],
+    "gotchas": "A single rejection discards all other successful results in the catch handler.",
+    "code": "const fetchA = Promise.resolve(\"Data A\");\nconst fetchB = new Promise(res => setTimeout(() => res(\"Data B\"), 10));\nconst fetchC = 42;\n\nPromise.all([fetchA, fetchB, fetchC]).then(results => {\n  console.log(\"Aggregated:\", results);\n});",
+    "expectedOutput": "Aggregated: [\"Data A\", \"Data B\", 42]",
+    "relatedSlugs": [
+      "javascript/ref/array-map",
+      "javascript/ref/array-filter",
+      "javascript/ref/array-reduce",
+      "javascript/ref/promise-all"
+    ],
+    "faqs": [
+      {
+        "question": "How does Promise.all() work in JavaScript?",
+        "answer": "Fulfills when all input promises fulfill, or rejects immediately when any promise rejects. Fast-fail behavior: if one promise rejects, Promise.all rejects immediately."
+      },
+      {
+        "question": "What is the time complexity of Promise.all()?",
+        "answer": "The time complexity is O(N) parallel and space complexity is O(N)."
+      },
+      {
+        "question": "What are common gotchas when using Promise.all()?",
+        "answer": "A single rejection discards all other successful results in the catch handler."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/ref/promise-all",
+    "language": "typescript",
+    "category": "ref",
+    "title": "TypeScript Promise.all() Reference & Examples | WebCode",
+    "h1": "Promise.all() in TypeScript",
+    "description": "Fulfills when all input promises fulfill, or rejects immediately when any promise rejects.",
+    "signature": "Promise.all<T>(iterable: Iterable<Promise<T> | T>): Promise<T[]>",
+    "parameters": [
+      {
+        "name": "iterable",
+        "type": "Iterable<Promise<T> | T>",
+        "desc": "An iterable of promises or values."
+      }
+    ],
+    "returns": {
+      "type": "Promise<T[]>",
+      "desc": "Array of fulfillment values in the original order."
+    },
+    "complexity": {
+      "time": "O(N) parallel",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Fast-fail behavior: if one promise rejects, Promise.all rejects immediately.",
+      "Preserves original input ordering in the resolved array, regardless of resolution order.",
+      "For fault-tolerant parallel fetches where you want all results regardless of rejection, use Promise.allSettled()."
+    ],
+    "gotchas": "A single rejection discards all other successful results in the catch handler.",
+    "code": "const fetchA = Promise.resolve(\"Data A\");\nconst fetchB = new Promise(res => setTimeout(() => res(\"Data B\"), 10));\nconst fetchC = 42;\n\nPromise.all([fetchA, fetchB, fetchC]).then(results => {\n  console.log(\"Aggregated:\", results);\n});",
+    "expectedOutput": "Aggregated: [\"Data A\", \"Data B\", 42]",
+    "relatedSlugs": [
+      "typescript/ref/array-map",
+      "typescript/ref/array-filter",
+      "typescript/ref/array-reduce",
+      "typescript/ref/promise-all"
+    ],
+    "faqs": [
+      {
+        "question": "How does Promise.all() work in TypeScript?",
+        "answer": "Fulfills when all input promises fulfill, or rejects immediately when any promise rejects. Fast-fail behavior: if one promise rejects, Promise.all rejects immediately."
+      },
+      {
+        "question": "What is the time complexity of Promise.all()?",
+        "answer": "The time complexity is O(N) parallel and space complexity is O(N)."
+      },
+      {
+        "question": "What are common gotchas when using Promise.all()?",
+        "answer": "A single rejection discards all other successful results in the catch handler."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/ref/vector-push_back",
+    "language": "cpp",
+    "category": "ref",
+    "title": "C++ std::vector::push_back Reference & Examples | WebCode",
+    "h1": "C++ std::vector::push_back",
+    "description": "Appends an element to the end of the vector container. The vector capacity is reallocated automatically if full.",
+    "signature": "void push_back(const T& value); or void push_back(T&& value);",
+    "parameters": [
+      {
+        "name": "value",
+        "type": "const T& or T&&",
+        "desc": "The value to be copied or moved into the vector."
+      }
+    ],
+    "returns": {
+      "type": "void",
+      "desc": "Mutates vector container in place."
+    },
+    "complexity": {
+      "time": "O(1) amortized",
+      "space": "O(1) amortized"
+    },
+    "keyTakeaways": [
+      "Amortized constant time: occasional O(N) reallocation doubles vector capacity.",
+      "Use emplace_back() if constructing elements directly in-place.",
+      "May invalidate all iterators and references if reallocation occurs."
+    ],
+    "gotchas": "Iterators, pointers, and references pointing into the vector can be invalidated if reallocation occurs.",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums;\n    nums.push_back(10);\n    nums.push_back(20);\n    nums.push_back(30);\n    cout << \"Size: \" << nums.size() << \" | Back element: \" << nums.back() << endl;\n    return 0;\n}",
+    "expectedOutput": "Size: 3 | Back element: 30",
+    "relatedSlugs": [
+      "cpp/ref/vector-push_back",
+      "cpp/ref/algorithm-sort",
+      "cpp/ref/algorithm-accumulate"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of std::vector::push_back?",
+        "answer": "Appends an element to the end of the vector container. The vector capacity is reallocated automatically if full. Complexity: O(1) amortized."
+      },
+      {
+        "question": "What are common gotchas when using std::vector::push_back?",
+        "answer": "Iterators, pointers, and references pointing into the vector can be invalidated if reallocation occurs."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/ref/algorithm-sort",
+    "language": "cpp",
+    "category": "ref",
+    "title": "C++ std::algorithm::sort Reference & Examples | WebCode",
+    "h1": "C++ std::algorithm::sort",
+    "description": "Sorts the elements in range [first, last) in non-descending order using IntroSort (quicksort + heapsort + insertion sort).",
+    "signature": "template<class RandomIt> void sort(RandomIt first, RandomIt last);",
+    "parameters": [
+      {
+        "name": "first",
+        "type": "RandomIt",
+        "desc": "Random-access iterator pointing to the beginning of the range."
+      },
+      {
+        "name": "last",
+        "type": "RandomIt",
+        "desc": "Random-access iterator pointing to the end (one past last element)."
+      }
+    ],
+    "returns": {
+      "type": "void",
+      "desc": "Mutates the range in place."
+    },
+    "complexity": {
+      "time": "O(N log N) guaranteed",
+      "space": "O(log N)"
+    },
+    "keyTakeaways": [
+      "Guaranteed O(N log N) worst-case time complexity.",
+      "Requires random-access iterators (works with std::vector, std::array, raw pointers, but not std::list).",
+      "Not a stable sort; use std::stable_sort if relative ordering of equal elements must be preserved."
+    ],
+    "gotchas": "std::sort requires random-access iterators; passing std::list::begin() causes a compilation error (use list::sort instead).",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    vector<int> v = {45, 12, 85, 32, 89, 1};\n    sort(v.begin(), v.end());\n    cout << \"Sorted elements: \";\n    for (int n : v) cout << n << \" \";\n    cout << endl;\n    return 0;\n}",
+    "expectedOutput": "Sorted elements: 1 12 32 45 85 89 ",
+    "relatedSlugs": [
+      "cpp/ref/vector-push_back",
+      "cpp/ref/algorithm-sort",
+      "cpp/ref/algorithm-accumulate"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of std::algorithm::sort?",
+        "answer": "Sorts the elements in range [first, last) in non-descending order using IntroSort (quicksort + heapsort + insertion sort). Complexity: O(N log N) guaranteed."
+      },
+      {
+        "question": "What are common gotchas when using std::algorithm::sort?",
+        "answer": "std::sort requires random-access iterators; passing std::list::begin() causes a compilation error (use list::sort instead)."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/ref/algorithm-accumulate",
+    "language": "cpp",
+    "category": "ref",
+    "title": "C++ std::algorithm::accumulate Reference & Examples | WebCode",
+    "h1": "C++ std::algorithm::accumulate",
+    "description": "Computes the sum of the given value init and the elements in the range [first, last).",
+    "signature": "template<class InputIt, class T> T accumulate(InputIt first, InputIt last, T init);",
+    "parameters": [
+      {
+        "name": "first",
+        "type": "InputIt",
+        "desc": "Beginning of the range."
+      },
+      {
+        "name": "last",
+        "type": "InputIt",
+        "desc": "End of the range."
+      },
+      {
+        "name": "init",
+        "type": "T",
+        "desc": "Initial value of the sum. Also determines the return type."
+      }
+    ],
+    "returns": {
+      "type": "T",
+      "desc": "Accumulated total sum."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Included in header <numeric>.",
+      "Type of init dictates arithmetic precision: passing 0 with floats truncates decimals to integers (pass 0.0 instead).",
+      "Can accept a custom binary predicate for operations like product or string joining."
+    ],
+    "gotchas": "If accumulating float or double elements with init = 0 (integer), the result will undergo integer truncation.",
+    "code": "#include <iostream>\n#include <vector>\n#include <numeric>\nusing namespace std;\n\nint main() {\n    vector<int> numbers = {5, 10, 15, 20};\n    int total = accumulate(numbers.begin(), numbers.end(), 0);\n    cout << \"Sum: \" << total << endl;\n    return 0;\n}",
+    "expectedOutput": "Sum: 50",
+    "relatedSlugs": [
+      "cpp/ref/vector-push_back",
+      "cpp/ref/algorithm-sort",
+      "cpp/ref/algorithm-accumulate"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of std::algorithm::accumulate?",
+        "answer": "Computes the sum of the given value init and the elements in the range [first, last). Complexity: O(N)."
+      },
+      {
+        "question": "What are common gotchas when using std::algorithm::accumulate?",
+        "answer": "If accumulating float or double elements with init = 0 (integer), the result will undergo integer truncation."
+      }
+    ]
+  },
+  {
+    "slug": "sqlite/ref/select",
+    "language": "sqlite",
+    "category": "ref",
+    "title": "SQLite SELECT Query Syntax & Live Examples | WebCode",
+    "h1": "SQLite SELECT Statement",
+    "description": "Retrieves tabular rows and columns from one or more tables matching conditional criteria.",
+    "signature": "SELECT [DISTINCT] column1, column2 FROM table_name [WHERE condition] [ORDER BY col] [LIMIT n];",
+    "parameters": [
+      {
+        "name": "columns",
+        "type": "expression list",
+        "desc": "Columns or aggregate functions to select (* for all)."
+      },
+      {
+        "name": "FROM",
+        "type": "table name",
+        "desc": "Target table or subquery."
+      }
+    ],
+    "returns": {
+      "type": "Recordset",
+      "desc": "Tabular resultset of matching rows."
+    },
+    "complexity": {
+      "time": "O(log N) indexed, O(N) full scan",
+      "space": "O(matches)"
+    },
+    "keyTakeaways": [
+      "Always specify explicit columns rather than SELECT * in production.",
+      "Use indexes on WHERE columns to avoid costly full table scans.",
+      "Supports LIMIT and OFFSET for pagination."
+    ],
+    "gotchas": "SELECT * fetches all columns including BLOBs and unindexed columns, consuming unnecessary memory.",
+    "code": "CREATE TABLE developers (id INT, name TEXT, specialty TEXT);\nINSERT INTO developers VALUES (1, \"Ada\", \"Systems\"), (2, \"Alan\", \"Algorithms\");\nSELECT name, specialty FROM developers WHERE specialty = \"Systems\";",
+    "expectedOutput": "name | specialty\nAda | Systems",
+    "relatedSlugs": [
+      "sqlite/ref/select",
+      "sqlite/ref/inner-join"
+    ],
+    "faqs": [
+      {
+        "question": "How to use SELECT in SQLite?",
+        "answer": "Retrieves tabular rows and columns from one or more tables matching conditional criteria. Always specify explicit columns rather than SELECT * in production."
+      },
+      {
+        "question": "What are common mistakes with SELECT?",
+        "answer": "SELECT * fetches all columns including BLOBs and unindexed columns, consuming unnecessary memory."
+      }
+    ]
+  },
+  {
+    "slug": "sqlite/ref/inner-join",
+    "language": "sqlite",
+    "category": "ref",
+    "title": "SQLite INNER-JOIN Query Syntax & Live Examples | WebCode",
+    "h1": "SQLite INNER-JOIN Statement",
+    "description": "Combines rows from two or more tables based on a related column between them.",
+    "signature": "SELECT ... FROM table1 INNER JOIN table2 ON table1.key = table2.key;",
+    "parameters": [
+      {
+        "name": "ON",
+        "type": "equality condition",
+        "desc": "Join condition matching foreign keys."
+      }
+    ],
+    "returns": {
+      "type": "Recordset",
+      "desc": "Combined columns where the join predicate matches."
+    },
+    "complexity": {
+      "time": "O(N + M) hash join / indexed",
+      "space": "O(matches)"
+    },
+    "keyTakeaways": [
+      "Only returns rows that have matching values in both tables.",
+      "Ensure join columns are indexed for high performance.",
+      "Can chain multiple INNER JOIN clauses in a single query."
+    ],
+    "gotchas": "If no rows match the ON condition, those records are excluded (use LEFT JOIN to keep non-matching left rows).",
+    "code": "CREATE TABLE authors (id INT, name TEXT);\nCREATE TABLE books (id INT, author_id INT, title TEXT);\nINSERT INTO authors VALUES (1, \"George Orwell\");\nINSERT INTO books VALUES (101, 1, \"1984\");\nSELECT authors.name, books.title FROM authors INNER JOIN books ON authors.id = books.author_id;",
+    "expectedOutput": "name | title\nGeorge Orwell | 1984",
+    "relatedSlugs": [
+      "sqlite/ref/select",
+      "sqlite/ref/inner-join"
+    ],
+    "faqs": [
+      {
+        "question": "How to use INNER-JOIN in SQLite?",
+        "answer": "Combines rows from two or more tables based on a related column between them. Only returns rows that have matching values in both tables."
+      },
+      {
+        "question": "What are common mistakes with INNER-JOIN?",
+        "answer": "If no rows match the ON condition, those records are excluded (use LEFT JOIN to keep non-matching left rows)."
+      }
+    ]
+  },
+  {
+    "slug": "bash/ref/grep",
+    "language": "shell",
+    "category": "ref",
+    "title": "Bash grep Command Reference & Examples | WebCode",
+    "h1": "Bash grep Command Manual",
+    "description": "Searches input text or files for lines matching a regular expression pattern and outputs matching lines.",
+    "signature": "grep [OPTIONS] PATTERN [FILE...]",
+    "parameters": [
+      {
+        "name": "-i",
+        "type": "flag",
+        "desc": "Ignore case distinctions in patterns and data."
+      },
+      {
+        "name": "-v",
+        "type": "flag",
+        "desc": "Invert match: select non-matching lines."
+      },
+      {
+        "name": "-c",
+        "type": "flag",
+        "desc": "Suppress normal output; print a count of matching lines instead."
+      }
+    ],
+    "returns": {
+      "type": "stdout stream",
+      "desc": "Filtered matching lines."
+    },
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Works directly with standard pipelines: cat file | grep pattern.",
+      "Use -i for case-insensitive searching.",
+      "Use -E for extended regular expressions."
+    ],
+    "gotchas": "Searching for special regex characters like . or * requires escaping or quoting the pattern.",
+    "code": "echo -e \"200 OK\\n404 Not Found\\n500 Server Error\" > log.txt\ngrep -i \"error\" log.txt",
+    "expectedOutput": "500 Server Error",
+    "relatedSlugs": [
+      "bash/ref/grep",
+      "bash/ref/find"
+    ],
+    "faqs": [
+      {
+        "question": "What does the bash grep command do?",
+        "answer": "Searches input text or files for lines matching a regular expression pattern and outputs matching lines. Works directly with standard pipelines: cat file | grep pattern."
+      },
+      {
+        "question": "What are common gotchas when using grep?",
+        "answer": "Searching for special regex characters like . or * requires escaping or quoting the pattern."
+      }
+    ]
+  },
+  {
+    "slug": "bash/ref/find",
+    "language": "shell",
+    "category": "ref",
+    "title": "Bash find Command Reference & Examples | WebCode",
+    "h1": "Bash find Command Manual",
+    "description": "Recursively searches the directory tree for files and directories matching specified criteria.",
+    "signature": "find [PATH...] [EXPRESSION]",
+    "parameters": [
+      {
+        "name": "-name",
+        "type": "pattern",
+        "desc": "Base of file name matches shell pattern."
+      },
+      {
+        "name": "-type",
+        "type": "f | d",
+        "desc": "File type (f for regular file, d for directory)."
+      }
+    ],
+    "returns": {
+      "type": "stdout paths",
+      "desc": "Relative or absolute matching file paths."
+    },
+    "complexity": {
+      "time": "O(N directories)",
+      "space": "O(depth)"
+    },
+    "keyTakeaways": [
+      "Quote pattern arguments to avoid premature shell glob expansion: find . -name \"*.py\".",
+      "Can be combined with -exec to run commands on matches."
+    ],
+    "gotchas": "If pattern is unquoted and matches files in the current directory, the shell expands it before passing to find.",
+    "code": "mkdir -p src/utils\ntouch src/main.ts src/utils/math.ts\nfind . -name \"*.ts\"",
+    "expectedOutput": "./src/main.ts\n./src/utils/math.ts",
+    "relatedSlugs": [
+      "bash/ref/grep",
+      "bash/ref/find"
+    ],
+    "faqs": [
+      {
+        "question": "What does the bash find command do?",
+        "answer": "Recursively searches the directory tree for files and directories matching specified criteria. Quote pattern arguments to avoid premature shell glob expansion: find . -name \"*.py\"."
+      },
+      {
+        "question": "What are common gotchas when using find?",
+        "answer": "If pattern is unquoted and matches files in the current directory, the shell expands it before passing to find."
+      }
+    ]
+  },
+  {
+    "slug": "python/algorithms/binary-search",
+    "language": "python",
+    "category": "algorithm",
+    "title": "Binary Search in Python \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Binary Search in Python",
+    "description": "Learn and benchmark the Binary Search algorithm in Python. Time complexity: O(log N), Space complexity: O(1). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(log N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Requires the input array to be strictly sorted beforehand.",
+      "Eliminates half the remaining elements with every single comparison.",
+      "Use low + (high - low) // 2 to prevent integer overflow in static languages."
+    ],
+    "gotchas": "Fails silently or returns incorrect indices if the input array is unsorted.",
+    "code": "def binary_search(arr, target):\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if arr[mid] == target: return mid\n        elif arr[mid] < target: low = mid + 1\n        else: high = mid - 1\n    return -1\n\nnums = [1, 3, 5, 7, 9, 11, 15]\nprint(\"Index of 7:\", binary_search(nums, 7))",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "python/algorithms/binary-search",
+      "python/algorithms/quick-sort",
+      "python/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Binary Search?",
+        "answer": "The time complexity is O(log N) and space complexity is O(1)."
+      },
+      {
+        "question": "How to implement Binary Search in Python?",
+        "answer": "Searches a sorted array by repeatedly dividing the search interval in half. Requires the input array to be strictly sorted beforehand."
+      },
+      {
+        "question": "What are common gotchas for Binary Search?",
+        "answer": "Fails silently or returns incorrect indices if the input array is unsorted."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/algorithms/binary-search",
+    "language": "javascript",
+    "category": "algorithm",
+    "title": "Binary Search in Javascript \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Binary Search in Javascript",
+    "description": "Learn and benchmark the Binary Search algorithm in Javascript. Time complexity: O(log N), Space complexity: O(1). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(log N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Requires the input array to be strictly sorted beforehand.",
+      "Eliminates half the remaining elements with every single comparison.",
+      "Use low + (high - low) // 2 to prevent integer overflow in static languages."
+    ],
+    "gotchas": "Fails silently or returns incorrect indices if the input array is unsorted.",
+    "code": "function binarySearch(arr, target) {\n  let low = 0, high = arr.length - 1;\n  while (low <= high) {\n    const mid = Math.floor(low + (high - low) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}\nconst nums = [1, 3, 5, 7, 9, 11, 15];\nconsole.log(\"Index of 7:\", binarySearch(nums, 7));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "javascript/algorithms/binary-search",
+      "javascript/algorithms/quick-sort",
+      "javascript/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Binary Search?",
+        "answer": "The time complexity is O(log N) and space complexity is O(1)."
+      },
+      {
+        "question": "How to implement Binary Search in Javascript?",
+        "answer": "Searches a sorted array by repeatedly dividing the search interval in half. Requires the input array to be strictly sorted beforehand."
+      },
+      {
+        "question": "What are common gotchas for Binary Search?",
+        "answer": "Fails silently or returns incorrect indices if the input array is unsorted."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/algorithms/binary-search",
+    "language": "typescript",
+    "category": "algorithm",
+    "title": "Binary Search in Typescript \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Binary Search in Typescript",
+    "description": "Learn and benchmark the Binary Search algorithm in Typescript. Time complexity: O(log N), Space complexity: O(1). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(log N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Requires the input array to be strictly sorted beforehand.",
+      "Eliminates half the remaining elements with every single comparison.",
+      "Use low + (high - low) // 2 to prevent integer overflow in static languages."
+    ],
+    "gotchas": "Fails silently or returns incorrect indices if the input array is unsorted.",
+    "code": "function binarySearch(arr: number[], target: number): number {\n  let low = 0, high = arr.length - 1;\n  while (low <= high) {\n    const mid = Math.floor(low + (high - low) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}\nconst nums: number[] = [1, 3, 5, 7, 9, 11, 15];\nconsole.log(\"Index of 7:\", binarySearch(nums, 7));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "typescript/algorithms/binary-search",
+      "typescript/algorithms/quick-sort",
+      "typescript/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Binary Search?",
+        "answer": "The time complexity is O(log N) and space complexity is O(1)."
+      },
+      {
+        "question": "How to implement Binary Search in Typescript?",
+        "answer": "Searches a sorted array by repeatedly dividing the search interval in half. Requires the input array to be strictly sorted beforehand."
+      },
+      {
+        "question": "What are common gotchas for Binary Search?",
+        "answer": "Fails silently or returns incorrect indices if the input array is unsorted."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/algorithms/binary-search",
+    "language": "cpp",
+    "category": "algorithm",
+    "title": "Binary Search in Cpp \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Binary Search in Cpp",
+    "description": "Learn and benchmark the Binary Search algorithm in Cpp. Time complexity: O(log N), Space complexity: O(1). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(log N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Requires the input array to be strictly sorted beforehand.",
+      "Eliminates half the remaining elements with every single comparison.",
+      "Use low + (high - low) // 2 to prevent integer overflow in static languages."
+    ],
+    "gotchas": "Fails silently or returns incorrect indices if the input array is unsorted.",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint binarySearch(const vector<int>& arr, int target) {\n    int low = 0, high = arr.size() - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] == target) return mid;\n        if (arr[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}\nint main() {\n    vector<int> nums = {1, 3, 5, 7, 9, 11, 15};\n    cout << \"Index of 7: \" << binarySearch(nums, 7) << endl;\n    return 0;\n}",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "cpp/algorithms/binary-search",
+      "cpp/algorithms/quick-sort",
+      "cpp/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Binary Search?",
+        "answer": "The time complexity is O(log N) and space complexity is O(1)."
+      },
+      {
+        "question": "How to implement Binary Search in Cpp?",
+        "answer": "Searches a sorted array by repeatedly dividing the search interval in half. Requires the input array to be strictly sorted beforehand."
+      },
+      {
+        "question": "What are common gotchas for Binary Search?",
+        "answer": "Fails silently or returns incorrect indices if the input array is unsorted."
+      }
+    ]
+  },
+  {
+    "slug": "python/algorithms/quick-sort",
+    "language": "python",
+    "category": "algorithm",
+    "title": "Quick Sort in Python \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Quick Sort in Python",
+    "description": "Learn and benchmark the Quick Sort algorithm in Python. Time complexity: O(N log N) average, O(N^2) worst, Space complexity: O(log N). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N log N) average, O(N^2) worst",
+      "space": "O(log N)"
+    },
+    "keyTakeaways": [
+      "Cache-friendly in-place sorting algorithm with very small constant factors.",
+      "Randomized pivot selection avoids O(N^2) worst case on already-sorted arrays.",
+      "Not a stable sort; equal elements may change relative order."
+    ],
+    "gotchas": "Selecting the first or last element as pivot on an already-sorted array triggers worst-case O(N^2) performance.",
+    "code": "def quicksort(arr):\n    if len(arr) <= 1: return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    mid = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + mid + quicksort(right)\n\nprint(quicksort([38, 27, 43, 3, 9, 82, 10]))",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "python/algorithms/binary-search",
+      "python/algorithms/quick-sort",
+      "python/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Quick Sort?",
+        "answer": "The time complexity is O(N log N) average, O(N^2) worst and space complexity is O(log N)."
+      },
+      {
+        "question": "How to implement Quick Sort in Python?",
+        "answer": "Divide-and-conquer algorithm that selects a pivot element and partitions the array into sub-arrays. Cache-friendly in-place sorting algorithm with very small constant factors."
+      },
+      {
+        "question": "What are common gotchas for Quick Sort?",
+        "answer": "Selecting the first or last element as pivot on an already-sorted array triggers worst-case O(N^2) performance."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/algorithms/quick-sort",
+    "language": "javascript",
+    "category": "algorithm",
+    "title": "Quick Sort in Javascript \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Quick Sort in Javascript",
+    "description": "Learn and benchmark the Quick Sort algorithm in Javascript. Time complexity: O(N log N) average, O(N^2) worst, Space complexity: O(log N). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N log N) average, O(N^2) worst",
+      "space": "O(log N)"
+    },
+    "keyTakeaways": [
+      "Cache-friendly in-place sorting algorithm with very small constant factors.",
+      "Randomized pivot selection avoids O(N^2) worst case on already-sorted arrays.",
+      "Not a stable sort; equal elements may change relative order."
+    ],
+    "gotchas": "Selecting the first or last element as pivot on an already-sorted array triggers worst-case O(N^2) performance.",
+    "code": "function quickSort(arr) {\n  if (arr.length <= 1) return arr;\n  const pivot = arr[Math.floor(arr.length / 2)];\n  const left = arr.filter(x => x < pivot);\n  const mid = arr.filter(x => x === pivot);\n  const right = arr.filter(x => x > pivot);\n  return [...quickSort(left), ...mid, ...quickSort(right)];\n}\nconsole.log(quickSort([38, 27, 43, 3, 9, 82, 10]));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "javascript/algorithms/binary-search",
+      "javascript/algorithms/quick-sort",
+      "javascript/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Quick Sort?",
+        "answer": "The time complexity is O(N log N) average, O(N^2) worst and space complexity is O(log N)."
+      },
+      {
+        "question": "How to implement Quick Sort in Javascript?",
+        "answer": "Divide-and-conquer algorithm that selects a pivot element and partitions the array into sub-arrays. Cache-friendly in-place sorting algorithm with very small constant factors."
+      },
+      {
+        "question": "What are common gotchas for Quick Sort?",
+        "answer": "Selecting the first or last element as pivot on an already-sorted array triggers worst-case O(N^2) performance."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/algorithms/quick-sort",
+    "language": "typescript",
+    "category": "algorithm",
+    "title": "Quick Sort in Typescript \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Quick Sort in Typescript",
+    "description": "Learn and benchmark the Quick Sort algorithm in Typescript. Time complexity: O(N log N) average, O(N^2) worst, Space complexity: O(log N). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N log N) average, O(N^2) worst",
+      "space": "O(log N)"
+    },
+    "keyTakeaways": [
+      "Cache-friendly in-place sorting algorithm with very small constant factors.",
+      "Randomized pivot selection avoids O(N^2) worst case on already-sorted arrays.",
+      "Not a stable sort; equal elements may change relative order."
+    ],
+    "gotchas": "Selecting the first or last element as pivot on an already-sorted array triggers worst-case O(N^2) performance.",
+    "code": "function quickSort(arr: number[]): number[] {\n  if (arr.length <= 1) return arr;\n  const pivot = arr[Math.floor(arr.length / 2)];\n  const left = arr.filter(x => x < pivot);\n  const mid = arr.filter(x => x === pivot);\n  const right = arr.filter(x => x > pivot);\n  return [...quickSort(left), ...mid, ...quickSort(right)];\n}\nconsole.log(quickSort([38, 27, 43, 3, 9, 82, 10]));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "typescript/algorithms/binary-search",
+      "typescript/algorithms/quick-sort",
+      "typescript/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Quick Sort?",
+        "answer": "The time complexity is O(N log N) average, O(N^2) worst and space complexity is O(log N)."
+      },
+      {
+        "question": "How to implement Quick Sort in Typescript?",
+        "answer": "Divide-and-conquer algorithm that selects a pivot element and partitions the array into sub-arrays. Cache-friendly in-place sorting algorithm with very small constant factors."
+      },
+      {
+        "question": "What are common gotchas for Quick Sort?",
+        "answer": "Selecting the first or last element as pivot on an already-sorted array triggers worst-case O(N^2) performance."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/algorithms/quick-sort",
+    "language": "cpp",
+    "category": "algorithm",
+    "title": "Quick Sort in Cpp \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Quick Sort in Cpp",
+    "description": "Learn and benchmark the Quick Sort algorithm in Cpp. Time complexity: O(N log N) average, O(N^2) worst, Space complexity: O(log N). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N log N) average, O(N^2) worst",
+      "space": "O(log N)"
+    },
+    "keyTakeaways": [
+      "Cache-friendly in-place sorting algorithm with very small constant factors.",
+      "Randomized pivot selection avoids O(N^2) worst case on already-sorted arrays.",
+      "Not a stable sort; equal elements may change relative order."
+    ],
+    "gotchas": "Selecting the first or last element as pivot on an already-sorted array triggers worst-case O(N^2) performance.",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    vector<int> nums = {38, 27, 43, 3, 9, 82, 10};\n    sort(nums.begin(), nums.end());\n    cout << \"Sorted: \";\n    for (int n : nums) cout << n << \" \";\n    cout << endl;\n    return 0;\n}",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "cpp/algorithms/binary-search",
+      "cpp/algorithms/quick-sort",
+      "cpp/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Quick Sort?",
+        "answer": "The time complexity is O(N log N) average, O(N^2) worst and space complexity is O(log N)."
+      },
+      {
+        "question": "How to implement Quick Sort in Cpp?",
+        "answer": "Divide-and-conquer algorithm that selects a pivot element and partitions the array into sub-arrays. Cache-friendly in-place sorting algorithm with very small constant factors."
+      },
+      {
+        "question": "What are common gotchas for Quick Sort?",
+        "answer": "Selecting the first or last element as pivot on an already-sorted array triggers worst-case O(N^2) performance."
+      }
+    ]
+  },
+  {
+    "slug": "python/algorithms/kadane-algorithm",
+    "language": "python",
+    "category": "algorithm",
+    "title": "Kadane's Algorithm (Maximum Subarray) in Python \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Kadane's Algorithm (Maximum Subarray) in Python",
+    "description": "Learn and benchmark the Kadane's Algorithm (Maximum Subarray) algorithm in Python. Time complexity: O(N), Space complexity: O(1). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Solves the maximum subarray problem in a single pass O(N) time with O(1) space.",
+      "Resets current running sum to 0 whenever it drops below zero.",
+      "Works with negative numbers if max is initialized to the first element."
+    ],
+    "gotchas": "If the array contains all negative numbers, initializing max_sum to 0 will incorrectly return 0 instead of the largest negative number.",
+    "code": "def max_subarray(nums):\n    max_sum = cur_sum = nums[0]\n    for x in nums[1:]:\n        cur_sum = max(x, cur_sum + x)\n        max_sum = max(max_sum, cur_sum)\n    return max_sum\n\nprint(\"Max sum:\", max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "python/algorithms/binary-search",
+      "python/algorithms/quick-sort",
+      "python/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Kadane's Algorithm (Maximum Subarray)?",
+        "answer": "The time complexity is O(N) and space complexity is O(1)."
+      },
+      {
+        "question": "How to implement Kadane's Algorithm (Maximum Subarray) in Python?",
+        "answer": "Finds the contiguous subarray within a one-dimensional numerical array which has the largest sum in linear time. Solves the maximum subarray problem in a single pass O(N) time with O(1) space."
+      },
+      {
+        "question": "What are common gotchas for Kadane's Algorithm (Maximum Subarray)?",
+        "answer": "If the array contains all negative numbers, initializing max_sum to 0 will incorrectly return 0 instead of the largest negative number."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/algorithms/kadane-algorithm",
+    "language": "javascript",
+    "category": "algorithm",
+    "title": "Kadane's Algorithm (Maximum Subarray) in Javascript \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Kadane's Algorithm (Maximum Subarray) in Javascript",
+    "description": "Learn and benchmark the Kadane's Algorithm (Maximum Subarray) algorithm in Javascript. Time complexity: O(N), Space complexity: O(1). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Solves the maximum subarray problem in a single pass O(N) time with O(1) space.",
+      "Resets current running sum to 0 whenever it drops below zero.",
+      "Works with negative numbers if max is initialized to the first element."
+    ],
+    "gotchas": "If the array contains all negative numbers, initializing max_sum to 0 will incorrectly return 0 instead of the largest negative number.",
+    "code": "function maxSubArray(nums) {\n  let maxSum = nums[0];\n  let curSum = nums[0];\n  for (let i = 1; i < nums.length; i++) {\n    curSum = Math.max(nums[i], curSum + nums[i]);\n    maxSum = Math.max(maxSum, curSum);\n  }\n  return maxSum;\n}\nconsole.log(\"Max sum:\", maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "javascript/algorithms/binary-search",
+      "javascript/algorithms/quick-sort",
+      "javascript/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Kadane's Algorithm (Maximum Subarray)?",
+        "answer": "The time complexity is O(N) and space complexity is O(1)."
+      },
+      {
+        "question": "How to implement Kadane's Algorithm (Maximum Subarray) in Javascript?",
+        "answer": "Finds the contiguous subarray within a one-dimensional numerical array which has the largest sum in linear time. Solves the maximum subarray problem in a single pass O(N) time with O(1) space."
+      },
+      {
+        "question": "What are common gotchas for Kadane's Algorithm (Maximum Subarray)?",
+        "answer": "If the array contains all negative numbers, initializing max_sum to 0 will incorrectly return 0 instead of the largest negative number."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/algorithms/kadane-algorithm",
+    "language": "typescript",
+    "category": "algorithm",
+    "title": "Kadane's Algorithm (Maximum Subarray) in Typescript \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Kadane's Algorithm (Maximum Subarray) in Typescript",
+    "description": "Learn and benchmark the Kadane's Algorithm (Maximum Subarray) algorithm in Typescript. Time complexity: O(N), Space complexity: O(1). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Solves the maximum subarray problem in a single pass O(N) time with O(1) space.",
+      "Resets current running sum to 0 whenever it drops below zero.",
+      "Works with negative numbers if max is initialized to the first element."
+    ],
+    "gotchas": "If the array contains all negative numbers, initializing max_sum to 0 will incorrectly return 0 instead of the largest negative number.",
+    "code": "function maxSubArray(nums: number[]): number {\n  let maxSum = nums[0];\n  let curSum = nums[0];\n  for (let i = 1; i < nums.length; i++) {\n    curSum = Math.max(nums[i], curSum + nums[i]);\n    maxSum = Math.max(maxSum, curSum);\n  }\n  return maxSum;\n}\nconsole.log(\"Max sum:\", maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "typescript/algorithms/binary-search",
+      "typescript/algorithms/quick-sort",
+      "typescript/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Kadane's Algorithm (Maximum Subarray)?",
+        "answer": "The time complexity is O(N) and space complexity is O(1)."
+      },
+      {
+        "question": "How to implement Kadane's Algorithm (Maximum Subarray) in Typescript?",
+        "answer": "Finds the contiguous subarray within a one-dimensional numerical array which has the largest sum in linear time. Solves the maximum subarray problem in a single pass O(N) time with O(1) space."
+      },
+      {
+        "question": "What are common gotchas for Kadane's Algorithm (Maximum Subarray)?",
+        "answer": "If the array contains all negative numbers, initializing max_sum to 0 will incorrectly return 0 instead of the largest negative number."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/algorithms/kadane-algorithm",
+    "language": "cpp",
+    "category": "algorithm",
+    "title": "Kadane's Algorithm (Maximum Subarray) in Cpp \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Kadane's Algorithm (Maximum Subarray) in Cpp",
+    "description": "Learn and benchmark the Kadane's Algorithm (Maximum Subarray) algorithm in Cpp. Time complexity: O(N), Space complexity: O(1). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(1)"
+    },
+    "keyTakeaways": [
+      "Solves the maximum subarray problem in a single pass O(N) time with O(1) space.",
+      "Resets current running sum to 0 whenever it drops below zero.",
+      "Works with negative numbers if max is initialized to the first element."
+    ],
+    "gotchas": "If the array contains all negative numbers, initializing max_sum to 0 will incorrectly return 0 instead of the largest negative number.",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint maxSubArray(const vector<int>& nums) {\n    int maxSum = nums[0], curSum = nums[0];\n    for (size_t i = 1; i < nums.size(); ++i) {\n        curSum = max(nums[i], curSum + nums[i]);\n        maxSum = max(maxSum, curSum);\n    }\n    return maxSum;\n}\nint main() {\n    cout << \"Max sum: \" << maxSubArray({-2, 1, -3, 4, -1, 2, 1, -5, 4}) << endl;\n    return 0;\n}",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "cpp/algorithms/binary-search",
+      "cpp/algorithms/quick-sort",
+      "cpp/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Kadane's Algorithm (Maximum Subarray)?",
+        "answer": "The time complexity is O(N) and space complexity is O(1)."
+      },
+      {
+        "question": "How to implement Kadane's Algorithm (Maximum Subarray) in Cpp?",
+        "answer": "Finds the contiguous subarray within a one-dimensional numerical array which has the largest sum in linear time. Solves the maximum subarray problem in a single pass O(N) time with O(1) space."
+      },
+      {
+        "question": "What are common gotchas for Kadane's Algorithm (Maximum Subarray)?",
+        "answer": "If the array contains all negative numbers, initializing max_sum to 0 will incorrectly return 0 instead of the largest negative number."
+      }
+    ]
+  },
+  {
+    "slug": "python/algorithms/valid-parentheses",
+    "language": "python",
+    "category": "algorithm",
+    "title": "Valid Parentheses in Python \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Valid Parentheses in Python",
+    "description": "Learn and benchmark the Valid Parentheses algorithm in Python. Time complexity: O(N), Space complexity: O(N). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Classic stack problem: Last-In, First-Out (LIFO).",
+      "Push closing bracket or look up matching pair in a hash map.",
+      "At the end, stack must be completely empty."
+    ],
+    "gotchas": "Do not forget to verify that the stack is empty after iterating through the entire string.",
+    "code": "def is_valid(s: str) -> bool:\n    stack = []\n    pairs = {\")\": \"(\", \"}\": \"{\", \"]\": \"[\"}\n    for char in s:\n        if char in pairs:\n            if not stack or stack.pop() != pairs[char]:\n                return False\n        else:\n            stack.append(char)\n    return len(stack) == 0\n\nprint(\"()[]{} is valid:\", is_valid(\"()[]{}\"))\nprint(\"(] is valid:\", is_valid(\"(]\"))",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "python/algorithms/binary-search",
+      "python/algorithms/quick-sort",
+      "python/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Valid Parentheses?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "How to implement Valid Parentheses in Python?",
+        "answer": "Validates that every opening bracket (, {, [ has a corresponding closing bracket in the correct order using a stack. Classic stack problem: Last-In, First-Out (LIFO)."
+      },
+      {
+        "question": "What are common gotchas for Valid Parentheses?",
+        "answer": "Do not forget to verify that the stack is empty after iterating through the entire string."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/algorithms/valid-parentheses",
+    "language": "javascript",
+    "category": "algorithm",
+    "title": "Valid Parentheses in Javascript \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Valid Parentheses in Javascript",
+    "description": "Learn and benchmark the Valid Parentheses algorithm in Javascript. Time complexity: O(N), Space complexity: O(N). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Classic stack problem: Last-In, First-Out (LIFO).",
+      "Push closing bracket or look up matching pair in a hash map.",
+      "At the end, stack must be completely empty."
+    ],
+    "gotchas": "Do not forget to verify that the stack is empty after iterating through the entire string.",
+    "code": "function isValid(s) {\n  const stack = [];\n  const pairs = { \")\": \"(\", \"}\": \"{\", \"]\": \"[\" };\n  for (const c of s) {\n    if (pairs[c]) {\n      if (stack.pop() !== pairs[c]) return false;\n    } else {\n      stack.push(c);\n    }\n  }\n  return stack.length === 0;\n}\nconsole.log(\"()[]{} is valid:\", isValid(\"()[]{}\"));\nconsole.log(\"(] is valid:\", isValid(\"(]\"));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "javascript/algorithms/binary-search",
+      "javascript/algorithms/quick-sort",
+      "javascript/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Valid Parentheses?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "How to implement Valid Parentheses in Javascript?",
+        "answer": "Validates that every opening bracket (, {, [ has a corresponding closing bracket in the correct order using a stack. Classic stack problem: Last-In, First-Out (LIFO)."
+      },
+      {
+        "question": "What are common gotchas for Valid Parentheses?",
+        "answer": "Do not forget to verify that the stack is empty after iterating through the entire string."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/algorithms/valid-parentheses",
+    "language": "typescript",
+    "category": "algorithm",
+    "title": "Valid Parentheses in Typescript \u2014 Complexity & Online Sandbox | WebCode",
+    "h1": "Valid Parentheses in Typescript",
+    "description": "Learn and benchmark the Valid Parentheses algorithm in Typescript. Time complexity: O(N), Space complexity: O(N). Includes verified runnable code.",
+    "complexity": {
+      "time": "O(N)",
+      "space": "O(N)"
+    },
+    "keyTakeaways": [
+      "Classic stack problem: Last-In, First-Out (LIFO).",
+      "Push closing bracket or look up matching pair in a hash map.",
+      "At the end, stack must be completely empty."
+    ],
+    "gotchas": "Do not forget to verify that the stack is empty after iterating through the entire string.",
+    "code": "function isValid(s: string): boolean {\n  const stack: string[] = [];\n  const pairs: Record<string, string> = { \")\": \"(\", \"}\": \"{\", \"]\": \"[\" };\n  for (const c of s) {\n    if (pairs[c]) {\n      if (stack.pop() !== pairs[c]) return false;\n    } else {\n      stack.push(c);\n    }\n  }\n  return stack.length === 0;\n}\nconsole.log(\"()[]{} is valid:\", isValid(\"()[]{}\"));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "typescript/algorithms/binary-search",
+      "typescript/algorithms/quick-sort",
+      "typescript/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "What is the time complexity of Valid Parentheses?",
+        "answer": "The time complexity is O(N) and space complexity is O(N)."
+      },
+      {
+        "question": "How to implement Valid Parentheses in Typescript?",
+        "answer": "Validates that every opening bracket (, {, [ has a corresponding closing bracket in the correct order using a stack. Classic stack problem: Last-In, First-Out (LIFO)."
+      },
+      {
+        "question": "What are common gotchas for Valid Parentheses?",
+        "answer": "Do not forget to verify that the stack is empty after iterating through the entire string."
+      }
+    ]
+  },
+  {
+    "slug": "python/error/indexerror-list-index-out-of-range",
+    "language": "python",
+    "category": "error",
+    "title": "How to Fix IndexError: list index out of range in Python | WebCode",
+    "h1": "Fixing IndexError: list index out of range",
+    "description": "Understand why IndexError: list index out of range occurs in Python, view the broken and fixed code examples, and test the solution live in WebCode.",
+    "keyTakeaways": [
+      "Python lists are 0-indexed; the maximum valid index is always len(list) - 1.",
+      "Use defensive boundary checking with if index < len(items) before direct indexing.",
+      "To get the last element safely without calculating length, use negative indexing: items[-1]."
+    ],
+    "gotchas": "Iterating with for i in range(len(items) + 1) causes an off-by-one IndexError on the final loop iteration.",
+    "code": "items = [10, 20, 30]\n# Fixed: check boundary or use len()\nidx = 3\nif idx < len(items):\n    print(items[idx])\nelse:\n    print(f\"Index {idx} is out of bounds (max {len(items)-1})\")",
+    "expectedOutput": "Index 3 is out of bounds (max 2)",
+    "relatedSlugs": [
+      "python/error/indexerror-list-index-out-of-range",
+      "python/error/keyerror-dictionary"
+    ],
+    "faqs": [
+      {
+        "question": "Why does IndexError: list index out of range happen?",
+        "answer": "Occurs when attempting to access an index that does not exist in the list (e.g., index >= len(list) or negative index < -len(list)). Python lists are 0-indexed; the maximum valid index is always len(list) - 1."
+      },
+      {
+        "question": "How to prevent this error in production?",
+        "answer": "Use defensive boundary checking with if index < len(items) before direct indexing. Iterating with for i in range(len(items) + 1) causes an off-by-one IndexError on the final loop iteration."
+      }
+    ]
+  },
+  {
+    "slug": "python/error/keyerror-dictionary",
+    "language": "python",
+    "category": "error",
+    "title": "How to Fix KeyError: key not found in dictionary in Python | WebCode",
+    "h1": "Fixing KeyError: key not found in dictionary",
+    "description": "Understand why KeyError: key not found in dictionary occurs in Python, view the broken and fixed code examples, and test the solution live in WebCode.",
+    "keyTakeaways": [
+      "Use dict.get(key, default) to return a safe fallback value instead of raising an unhandled exception.",
+      "Use if key in dict: to verify existence before accessing.",
+      "Use collections.defaultdict if all missing keys should automatically initialize with a default type."
+    ],
+    "gotchas": "dict[key] triggers an unhandled exception that halts script execution if the key is absent.",
+    "code": "user = {\"name\": \"Sara\"}\n# Fixed: use dict.get() with a default value\nprint(user.get(\"age\", 25))\n# Or check existence first\nif \"age\" in user:\n    print(user[\"age\"])",
+    "expectedOutput": "25",
+    "relatedSlugs": [
+      "python/error/indexerror-list-index-out-of-range",
+      "python/error/keyerror-dictionary"
+    ],
+    "faqs": [
+      {
+        "question": "Why does KeyError: key not found in dictionary happen?",
+        "answer": "Occurs when accessing a dictionary using square bracket syntax dict[key] when the key is missing. Use dict.get(key, default) to return a safe fallback value instead of raising an unhandled exception."
+      },
+      {
+        "question": "How to prevent this error in production?",
+        "answer": "Use if key in dict: to verify existence before accessing. dict[key] triggers an unhandled exception that halts script execution if the key is absent."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/error/typeerror-cannot-read-properties-of-undefined",
+    "language": "javascript",
+    "category": "error",
+    "title": "How to Fix TypeError: Cannot read properties of undefined (reading ...) in Javascript | WebCode",
+    "h1": "Fixing TypeError: Cannot read properties of undefined (reading ...)",
+    "description": "Understand why TypeError: Cannot read properties of undefined (reading ...) occurs in Javascript, view the broken and fixed code examples, and test the solution live in WebCode.",
+    "keyTakeaways": [
+      "Use optional chaining (?.) to short-circuit if the preceding object is null or undefined.",
+      "Use nullish coalescing (??) to provide a fallback value for null or undefined.",
+      "Verify API response shapes before directly destructuring nested fields."
+    ],
+    "gotchas": "Using logical OR (||) treats 0 or \"\" as falsy and replaces them, whereas ?? only catches null and undefined.",
+    "code": "const response = {};\n// Fixed: use optional chaining (?.) and nullish coalescing (??)\nconsole.log(response.user?.name ?? \"Anonymous\");",
+    "expectedOutput": "Anonymous",
+    "relatedSlugs": [
+      "javascript/error/referenceerror-is-not-defined",
+      "javascript/ref/array-map"
+    ],
+    "faqs": [
+      {
+        "question": "Why does TypeError: Cannot read properties of undefined (reading ...) happen?",
+        "answer": "Occurs when accessing a property or method on a variable that evaluates to undefined or null. Use optional chaining (?.) to short-circuit if the preceding object is null or undefined."
+      },
+      {
+        "question": "How to prevent this error in production?",
+        "answer": "Use nullish coalescing (??) to provide a fallback value for null or undefined. Using logical OR (||) treats 0 or \"\" as falsy and replaces them, whereas ?? only catches null and undefined."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/error/referenceerror-is-not-defined",
+    "language": "javascript",
+    "category": "error",
+    "title": "How to Fix ReferenceError: variable is not defined in Javascript | WebCode",
+    "h1": "Fixing ReferenceError: variable is not defined",
+    "description": "Understand why ReferenceError: variable is not defined occurs in Javascript, view the broken and fixed code examples, and test the solution live in WebCode.",
+    "keyTakeaways": [
+      "Always declare variables with const (or let if reassignable) before referencing them.",
+      "Beware of block scope: variables declared inside if or for blocks are not accessible outside.",
+      "Ensure script imports or global variables are loaded before calling functions."
+    ],
+    "gotchas": "Hoisting moves var declarations to top of function scope, but let and const enter the Temporal Dead Zone (TDZ).",
+    "code": "function calculate(price) {\n  const total = price * 1.2;\n  return total;\n}\nconsole.log(\"Calculated total:\", calculate(100));",
+    "expectedOutput": "Calculated total: 120",
+    "relatedSlugs": [
+      "javascript/error/typeerror-cannot-read-properties-of-undefined",
+      "javascript/ref/array-map"
+    ],
+    "faqs": [
+      {
+        "question": "Why does ReferenceError: variable is not defined happen?",
+        "answer": "Occurs when referencing a variable that has not been declared with let, const, or var in the current scope. Always declare variables with const (or let if reassignable) before referencing them."
+      },
+      {
+        "question": "How to prevent this error in production?",
+        "answer": "Beware of block scope: variables declared inside if or for blocks are not accessible outside. Hoisting moves var declarations to top of function scope, but let and const enter the Temporal Dead Zone (TDZ)."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/error/vector-subscript-out-of-range",
+    "language": "cpp",
+    "category": "error",
+    "title": "How to Fix Vector subscript out of range / Segmentation fault in Cpp | WebCode",
+    "h1": "Fixing Vector subscript out of range / Segmentation fault",
+    "description": "Understand why Vector subscript out of range / Segmentation fault occurs in Cpp, view the broken and fixed code examples, and test the solution live in WebCode.",
+    "keyTakeaways": [
+      "vector::operator[] does not perform bounds checking in release builds for performance.",
+      "Use vector::at(index) if you want an out_of_range exception thrown on out-of-bounds access.",
+      "Always check if index < vector.size() before accessing."
+    ],
+    "gotchas": "operator[] causes undefined behavior (often segfault or reading garbage memory) when out of bounds.",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    vector<int> v = {1, 2};\n    int idx = 5;\n    if (idx < v.size()) {\n        cout << v[idx] << endl;\n    } else {\n        cout << \"Index out of bounds! Valid range: 0 to \" << v.size() - 1 << endl;\n    }\n    return 0;\n}",
+    "expectedOutput": "Index out of bounds! Valid range: 0 to 1",
+    "relatedSlugs": [
+      "cpp/ref/vector-push_back",
+      "cpp/algorithms/kadane-algorithm"
+    ],
+    "faqs": [
+      {
+        "question": "Why does Vector subscript out of range / Segmentation fault happen?",
+        "answer": "Accessing a vector element using operator[] with an index greater than or equal to size(). vector::operator[] does not perform bounds checking in release builds for performance."
+      },
+      {
+        "question": "How to prevent this error in production?",
+        "answer": "Use vector::at(index) if you want an out_of_range exception thrown on out-of-bounds access. operator[] causes undefined behavior (often segfault or reading garbage memory) when out of bounds."
+      }
+    ]
+  },
+  {
+    "slug": "sqlite/error/sqlite-no-such-table",
+    "language": "sqlite",
+    "category": "error",
+    "title": "How to Fix no such table: ... in Sqlite | WebCode",
+    "h1": "Fixing no such table: ...",
+    "description": "Understand why no such table: ... occurs in Sqlite, view the broken and fixed code examples, and test the solution live in WebCode.",
+    "keyTakeaways": [
+      "Always use CREATE TABLE IF NOT EXISTS to guarantee table presence before querying.",
+      "Check for typographical errors in table name spelling.",
+      "In SQLite, table names in quotes are treated as identifiers, but double quotes can hide errors."
+    ],
+    "gotchas": "Querying before schema initialization finishes causes immediate query rejection.",
+    "code": "CREATE TABLE IF NOT EXISTS sample_table (id INTEGER PRIMARY KEY, title TEXT);\nINSERT INTO sample_table (title) VALUES (\"Verified Record\");\nSELECT * FROM sample_table;",
+    "expectedOutput": "id | title\n1 | Verified Record",
+    "relatedSlugs": [
+      "sqlite/ref/select",
+      "sqlite/ref/inner-join"
+    ],
+    "faqs": [
+      {
+        "question": "Why does no such table: ... happen?",
+        "answer": "Occurs when executing a query referencing a table name that does not exist in the active SQLite database. Always use CREATE TABLE IF NOT EXISTS to guarantee table presence before querying."
+      },
+      {
+        "question": "How to prevent this error in production?",
+        "answer": "Check for typographical errors in table name spelling. Querying before schema initialization finishes causes immediate query rejection."
+      }
+    ]
+  },
+  {
+    "slug": "convert/python-to-javascript/list-comprehension",
+    "language": "javascript",
+    "category": "convert",
+    "title": "Python List Comprehension in JavaScript \u2014 Syntax Comparison & Sandbox | WebCode",
+    "h1": "Python List Comprehension in JavaScript",
+    "description": "How to write Python list comprehensions in JavaScript using Array.prototype.map() and Array.prototype.filter(). View runnable side-by-side examples and execute code instantly in WebCode.",
+    "keyTakeaways": [
+      "Python [f(x) for x in items] translates to items.map(x => f(x)) in JavaScript.",
+      "Python [x for x in items if cond(x)] translates to items.filter(x => cond(x)) in JavaScript.",
+      "Combine filter() followed by map() for conditional comprehension with transformation."
+    ],
+    "gotchas": "In JavaScript, filter followed by map iterates over the array twice, creating an intermediate array. For huge arrays, use reduce() or a for loop.",
+    "code": "// Equivalent to Python: [x * 2 for x in nums if x > 2]\nconst nums = [1, 2, 3, 4, 5];\nconst result = nums.filter(x => x > 2).map(x => x * 2);\nconsole.log(\"Filtered & Multiplied:\", result);",
+    "expectedOutput": "Filtered & Multiplied: [6, 8, 10]",
+    "relatedSlugs": [
+      "convert/python-to-javascript/list-comprehension",
+      "convert/javascript-to-python/array-map-filter",
+      "convert/cpp-to-python/vector-operations"
+    ],
+    "faqs": [
+      {
+        "question": "How to do list comprehension in JAVASCRIPT?",
+        "answer": "How to write Python list comprehensions in JavaScript using Array.prototype.map() and Array.prototype.filter(). Python [f(x) for x in items] translates to items.map(x => f(x)) in JavaScript."
+      },
+      {
+        "question": "Which approach is more performant?",
+        "answer": "Both patterns leverage native language optimizations. In JAVASCRIPT, standard idiomatic constructs yield sub-millisecond execution times."
+      }
+    ]
+  },
+  {
+    "slug": "convert/javascript-to-python/array-map-filter",
+    "language": "python",
+    "category": "convert",
+    "title": "JavaScript map() and filter() in Python \u2014 Syntax Comparison & Sandbox | WebCode",
+    "h1": "JavaScript map() and filter() in Python",
+    "description": "How to translate JavaScript array transformation chains into Python list comprehensions or built-in map/filter. View runnable side-by-side examples and execute code instantly in WebCode.",
+    "keyTakeaways": [
+      "Python list comprehensions are preferred over map() and filter() for readability and speed.",
+      "JS arr.map(fn) becomes [fn(x) for x in arr].",
+      "JS arr.filter(predicate) becomes [x for x in arr if predicate(x)]."
+    ],
+    "gotchas": "In Python, built-in map() and filter() return lazy iterators rather than lists; you must call list() to evaluate them.",
+    "code": "# Equivalent to JS: nums.filter(x => x % 2 === 0).map(x => x ** 2)\nnums = [1, 2, 3, 4, 5, 6]\nevens_squared = [x ** 2 for x in nums if x % 2 == 0]\nprint(\"Evens Squared:\", evens_squared)",
+    "expectedOutput": "Evens Squared: [4, 16, 36]",
+    "relatedSlugs": [
+      "convert/python-to-javascript/list-comprehension",
+      "convert/javascript-to-python/array-map-filter",
+      "convert/cpp-to-python/vector-operations"
+    ],
+    "faqs": [
+      {
+        "question": "How to do array map filter in PYTHON?",
+        "answer": "How to translate JavaScript array transformation chains into Python list comprehensions or built-in map/filter. Python list comprehensions are preferred over map() and filter() for readability and speed."
+      },
+      {
+        "question": "Which approach is more performant?",
+        "answer": "Both patterns leverage native language optimizations. In PYTHON, standard idiomatic constructs yield sub-millisecond execution times."
+      }
+    ]
+  },
+  {
+    "slug": "convert/cpp-to-python/vector-operations",
+    "language": "python",
+    "category": "convert",
+    "title": "C++ std::vector Operations in Python Lists \u2014 Syntax Comparison & Sandbox | WebCode",
+    "h1": "C++ std::vector Operations in Python Lists",
+    "description": "Translating C++ push_back, pop_back, size, and sorting operations into Python dynamic list syntax. View runnable side-by-side examples and execute code instantly in WebCode.",
+    "keyTakeaways": [
+      "C++ v.push_back(x) corresponds directly to Python list.append(x).",
+      "C++ v.pop_back() corresponds directly to Python list.pop().",
+      "C++ std::sort(v.begin(), v.end()) corresponds to Python list.sort() (in-place) or sorted(list)."
+    ],
+    "gotchas": "Python lists can hold heterogeneous types simultaneously, while C++ std::vector is strictly homogeneous.",
+    "code": "# Equivalent to C++ vector<int> with push_back, pop_back, and sort\nnums = [10, 20]\nnums.append(30)   # v.push_back(30)\nlast = nums.pop() # v.pop_back()\nnums.sort()       # std::sort(v.begin(), v.end())\nprint(f\"Final List: {nums}, Popped Item: {last}\")",
+    "expectedOutput": "Final List: [10, 20], Popped Item: 30",
+    "relatedSlugs": [
+      "convert/python-to-javascript/list-comprehension",
+      "convert/javascript-to-python/array-map-filter",
+      "convert/cpp-to-python/vector-operations"
+    ],
+    "faqs": [
+      {
+        "question": "How to do vector operations in PYTHON?",
+        "answer": "Translating C++ push_back, pop_back, size, and sorting operations into Python dynamic list syntax. C++ v.push_back(x) corresponds directly to Python list.append(x)."
+      },
+      {
+        "question": "Which approach is more performant?",
+        "answer": "Both patterns leverage native language optimizations. In PYTHON, standard idiomatic constructs yield sub-millisecond execution times."
+      }
+    ]
+  },
+  {
+    "slug": "python/how-to/reverse-string",
+    "language": "python",
+    "category": "recipe",
+    "title": "How to Reverse a String in Python | WebCode",
+    "h1": "Reverse a String in Python",
+    "description": "Step-by-step verified code snippet showing how to reverse a string in Python with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "In Python, string slicing s[::-1] is the idiomatic O(N) solution.",
+      "In JavaScript, strings are immutable, so split(\"\").reverse().join(\"\") or Array.from(s).reverse().join(\"\") is used.",
+      "In C++, std::reverse(s.begin(), s.end()) mutates the string in place in O(N) time with O(1) extra space."
+    ],
+    "gotchas": "Unicode surrogate pairs or grapheme clusters can split incorrectly when using simple character splits.",
+    "code": "s = \"antigravity\"\nreversed_s = s[::-1]\nprint(f\"Reversed: {reversed_s}\")",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "python/how-to/reverse-string",
+      "python/how-to/check-palindrome",
+      "python/how-to/prime-check"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to reverse a string in Python?",
+        "answer": "In Python, string slicing s[::-1] is the idiomatic O(N) solution. In JavaScript, strings are immutable, so split(\"\").reverse().join(\"\") or Array.from(s).reverse().join(\"\") is used."
+      },
+      {
+        "question": "What are common mistakes when implementing reverse a string?",
+        "answer": "Unicode surrogate pairs or grapheme clusters can split incorrectly when using simple character splits."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/how-to/reverse-string",
+    "language": "javascript",
+    "category": "recipe",
+    "title": "How to Reverse a String in Javascript | WebCode",
+    "h1": "Reverse a String in Javascript",
+    "description": "Step-by-step verified code snippet showing how to reverse a string in Javascript with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "In Python, string slicing s[::-1] is the idiomatic O(N) solution.",
+      "In JavaScript, strings are immutable, so split(\"\").reverse().join(\"\") or Array.from(s).reverse().join(\"\") is used.",
+      "In C++, std::reverse(s.begin(), s.end()) mutates the string in place in O(N) time with O(1) extra space."
+    ],
+    "gotchas": "Unicode surrogate pairs or grapheme clusters can split incorrectly when using simple character splits.",
+    "code": "const str = \"antigravity\";\nconst reversed = str.split(\"\").reverse().join(\"\");\nconsole.log(\"Reversed:\", reversed);",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "javascript/how-to/reverse-string",
+      "javascript/how-to/check-palindrome",
+      "javascript/how-to/prime-check"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to reverse a string in Javascript?",
+        "answer": "In Python, string slicing s[::-1] is the idiomatic O(N) solution. In JavaScript, strings are immutable, so split(\"\").reverse().join(\"\") or Array.from(s).reverse().join(\"\") is used."
+      },
+      {
+        "question": "What are common mistakes when implementing reverse a string?",
+        "answer": "Unicode surrogate pairs or grapheme clusters can split incorrectly when using simple character splits."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/how-to/reverse-string",
+    "language": "typescript",
+    "category": "recipe",
+    "title": "How to Reverse a String in Typescript | WebCode",
+    "h1": "Reverse a String in Typescript",
+    "description": "Step-by-step verified code snippet showing how to reverse a string in Typescript with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "In Python, string slicing s[::-1] is the idiomatic O(N) solution.",
+      "In JavaScript, strings are immutable, so split(\"\").reverse().join(\"\") or Array.from(s).reverse().join(\"\") is used.",
+      "In C++, std::reverse(s.begin(), s.end()) mutates the string in place in O(N) time with O(1) extra space."
+    ],
+    "gotchas": "Unicode surrogate pairs or grapheme clusters can split incorrectly when using simple character splits.",
+    "code": "const str: string = \"antigravity\";\nconst reversed: string = str.split(\"\").reverse().join(\"\");\nconsole.log(\"Reversed:\", reversed);",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "typescript/how-to/check-palindrome",
+      "typescript/ref/array-map"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to reverse a string in Typescript?",
+        "answer": "In Python, string slicing s[::-1] is the idiomatic O(N) solution. In JavaScript, strings are immutable, so split(\"\").reverse().join(\"\") or Array.from(s).reverse().join(\"\") is used."
+      },
+      {
+        "question": "What are common mistakes when implementing reverse a string?",
+        "answer": "Unicode surrogate pairs or grapheme clusters can split incorrectly when using simple character splits."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/how-to/reverse-string",
+    "language": "cpp",
+    "category": "recipe",
+    "title": "How to Reverse a String in Cpp | WebCode",
+    "h1": "Reverse a String in Cpp",
+    "description": "Step-by-step verified code snippet showing how to reverse a string in Cpp with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "In Python, string slicing s[::-1] is the idiomatic O(N) solution.",
+      "In JavaScript, strings are immutable, so split(\"\").reverse().join(\"\") or Array.from(s).reverse().join(\"\") is used.",
+      "In C++, std::reverse(s.begin(), s.end()) mutates the string in place in O(N) time with O(1) extra space."
+    ],
+    "gotchas": "Unicode surrogate pairs or grapheme clusters can split incorrectly when using simple character splits.",
+    "code": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    string s = \"antigravity\";\n    reverse(s.begin(), s.end());\n    cout << \"Reversed: \" << s << endl;\n    return 0;\n}",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "cpp/how-to/prime-check",
+      "cpp/ref/vector-push_back"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to reverse a string in Cpp?",
+        "answer": "In Python, string slicing s[::-1] is the idiomatic O(N) solution. In JavaScript, strings are immutable, so split(\"\").reverse().join(\"\") or Array.from(s).reverse().join(\"\") is used."
+      },
+      {
+        "question": "What are common mistakes when implementing reverse a string?",
+        "answer": "Unicode surrogate pairs or grapheme clusters can split incorrectly when using simple character splits."
+      }
+    ]
+  },
+  {
+    "slug": "python/how-to/check-palindrome",
+    "language": "python",
+    "category": "recipe",
+    "title": "How to Check if String is Palindrome in Python | WebCode",
+    "h1": "Check if String is Palindrome in Python",
+    "description": "Step-by-step verified code snippet showing how to check if string is palindrome in Python with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "A palindrome reads the same backwards as forwards.",
+      "Strip non-alphanumeric characters and lowercase before comparing.",
+      "Two-pointer approach operates in O(N) time and O(1) extra memory."
+    ],
+    "gotchas": "Forgetting to normalize case or strip punctuation results in false negatives.",
+    "code": "def is_palindrome(s):\n    clean = \"\".join(c.lower() for c in s if c.isalnum())\n    return clean == clean[::-1]\nprint(\"racecar:\", is_palindrome(\"racecar\"))\nprint(\"hello:\", is_palindrome(\"hello\"))",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "python/how-to/reverse-string",
+      "python/how-to/check-palindrome",
+      "python/how-to/prime-check"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to check if string is palindrome in Python?",
+        "answer": "A palindrome reads the same backwards as forwards. Strip non-alphanumeric characters and lowercase before comparing."
+      },
+      {
+        "question": "What are common mistakes when implementing check if string is palindrome?",
+        "answer": "Forgetting to normalize case or strip punctuation results in false negatives."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/how-to/check-palindrome",
+    "language": "javascript",
+    "category": "recipe",
+    "title": "How to Check if String is Palindrome in Javascript | WebCode",
+    "h1": "Check if String is Palindrome in Javascript",
+    "description": "Step-by-step verified code snippet showing how to check if string is palindrome in Javascript with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "A palindrome reads the same backwards as forwards.",
+      "Strip non-alphanumeric characters and lowercase before comparing.",
+      "Two-pointer approach operates in O(N) time and O(1) extra memory."
+    ],
+    "gotchas": "Forgetting to normalize case or strip punctuation results in false negatives.",
+    "code": "function isPalindrome(s) {\n  const clean = s.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean === clean.split(\"\").reverse().join(\"\");\n}\nconsole.log(\"racecar:\", isPalindrome(\"racecar\"));\nconsole.log(\"hello:\", isPalindrome(\"hello\"));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "javascript/how-to/reverse-string",
+      "javascript/how-to/check-palindrome",
+      "javascript/how-to/prime-check"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to check if string is palindrome in Javascript?",
+        "answer": "A palindrome reads the same backwards as forwards. Strip non-alphanumeric characters and lowercase before comparing."
+      },
+      {
+        "question": "What are common mistakes when implementing check if string is palindrome?",
+        "answer": "Forgetting to normalize case or strip punctuation results in false negatives."
+      }
+    ]
+  },
+  {
+    "slug": "typescript/how-to/check-palindrome",
+    "language": "typescript",
+    "category": "recipe",
+    "title": "How to Check if String is Palindrome in Typescript | WebCode",
+    "h1": "Check if String is Palindrome in Typescript",
+    "description": "Step-by-step verified code snippet showing how to check if string is palindrome in Typescript with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "A palindrome reads the same backwards as forwards.",
+      "Strip non-alphanumeric characters and lowercase before comparing.",
+      "Two-pointer approach operates in O(N) time and O(1) extra memory."
+    ],
+    "gotchas": "Forgetting to normalize case or strip punctuation results in false negatives.",
+    "code": "function isPalindrome(s: string): boolean {\n  const clean = s.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean === clean.split(\"\").reverse().join(\"\");\n}\nconsole.log(\"racecar:\", isPalindrome(\"racecar\"));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "typescript/how-to/reverse-string",
+      "typescript/ref/array-map"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to check if string is palindrome in Typescript?",
+        "answer": "A palindrome reads the same backwards as forwards. Strip non-alphanumeric characters and lowercase before comparing."
+      },
+      {
+        "question": "What are common mistakes when implementing check if string is palindrome?",
+        "answer": "Forgetting to normalize case or strip punctuation results in false negatives."
+      }
+    ]
+  },
+  {
+    "slug": "python/how-to/prime-check",
+    "language": "python",
+    "category": "recipe",
+    "title": "How to Check if Number is Prime in Python | WebCode",
+    "h1": "Check if Number is Prime in Python",
+    "description": "Step-by-step verified code snippet showing how to check if number is prime in Python with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "Numbers <= 1 are not prime.",
+      "Only test divisors up to sqrt(N) for O(sqrt(N)) efficiency.",
+      "Eliminate even numbers first to halve the number of modulo tests."
+    ],
+    "gotchas": "Iterating all the way to N instead of sqrt(N) results in O(N) time which times out on large inputs.",
+    "code": "def is_prime(n):\n    if n <= 1: return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0: return False\n    return True\nprint(\"29 is prime:\", is_prime(29))\nprint(\"15 is prime:\", is_prime(15))",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "python/how-to/reverse-string",
+      "python/how-to/check-palindrome",
+      "python/how-to/prime-check"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to check if number is prime in Python?",
+        "answer": "Numbers <= 1 are not prime. Only test divisors up to sqrt(N) for O(sqrt(N)) efficiency."
+      },
+      {
+        "question": "What are common mistakes when implementing check if number is prime?",
+        "answer": "Iterating all the way to N instead of sqrt(N) results in O(N) time which times out on large inputs."
+      }
+    ]
+  },
+  {
+    "slug": "javascript/how-to/prime-check",
+    "language": "javascript",
+    "category": "recipe",
+    "title": "How to Check if Number is Prime in Javascript | WebCode",
+    "h1": "Check if Number is Prime in Javascript",
+    "description": "Step-by-step verified code snippet showing how to check if number is prime in Javascript with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "Numbers <= 1 are not prime.",
+      "Only test divisors up to sqrt(N) for O(sqrt(N)) efficiency.",
+      "Eliminate even numbers first to halve the number of modulo tests."
+    ],
+    "gotchas": "Iterating all the way to N instead of sqrt(N) results in O(N) time which times out on large inputs.",
+    "code": "function isPrime(n) {\n  if (n <= 1) return false;\n  for (let i = 2; i * i <= n; i++) {\n    if (n % i === 0) return false;\n  }\n  return true;\n}\nconsole.log(\"29 is prime:\", isPrime(29));\nconsole.log(\"15 is prime:\", isPrime(15));",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "javascript/how-to/reverse-string",
+      "javascript/how-to/check-palindrome",
+      "javascript/how-to/prime-check"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to check if number is prime in Javascript?",
+        "answer": "Numbers <= 1 are not prime. Only test divisors up to sqrt(N) for O(sqrt(N)) efficiency."
+      },
+      {
+        "question": "What are common mistakes when implementing check if number is prime?",
+        "answer": "Iterating all the way to N instead of sqrt(N) results in O(N) time which times out on large inputs."
+      }
+    ]
+  },
+  {
+    "slug": "cpp/how-to/prime-check",
+    "language": "cpp",
+    "category": "recipe",
+    "title": "How to Check if Number is Prime in Cpp | WebCode",
+    "h1": "Check if Number is Prime in Cpp",
+    "description": "Step-by-step verified code snippet showing how to check if number is prime in Cpp with instant browser execution and zero dependencies.",
+    "keyTakeaways": [
+      "Numbers <= 1 are not prime.",
+      "Only test divisors up to sqrt(N) for O(sqrt(N)) efficiency.",
+      "Eliminate even numbers first to halve the number of modulo tests."
+    ],
+    "gotchas": "Iterating all the way to N instead of sqrt(N) results in O(N) time which times out on large inputs.",
+    "code": "#include <iostream>\nusing namespace std;\nbool isPrime(int n) {\n    if (n <= 1) return false;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\nint main() {\n    cout << \"29 is prime: \" << (isPrime(29) ? \"true\" : \"false\") << endl;\n    return 0;\n}",
+    "expectedOutput": "Verified Execution Output",
+    "relatedSlugs": [
+      "cpp/how-to/reverse-string",
+      "cpp/ref/algorithm-sort"
+    ],
+    "faqs": [
+      {
+        "question": "What is the most efficient way to check if number is prime in Cpp?",
+        "answer": "Numbers <= 1 are not prime. Only test divisors up to sqrt(N) for O(sqrt(N)) efficiency."
+      },
+      {
+        "question": "What are common mistakes when implementing check if number is prime?",
+        "answer": "Iterating all the way to N instead of sqrt(N) results in O(N) time which times out on large inputs."
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+---
+// DropzoneMediaPreview.astro - Visual Media Preview Container
+---
+
+<div id="media-preview-container" class="w-full rounded-2xl bg-[#090807]/60 border border-white/5 p-3 flex flex-col items-center justify-center overflow-hidden min-h-[200px]">
+  <video id="preview-video" class="hidden max-h-[320px] w-auto max-w-full rounded-xl border border-white/10 shadow-2xl" controls playsinline></video>
+
+  <div id="preview-image-wrapper" class="hidden flex flex-col items-center gap-2">
+    <img id="preview-image" alt="Media Preview" class="max-h-[320px] w-auto max-w-full rounded-xl border border-white/10 object-contain shadow-2xl" />
+    <span id="image-dimensions-tag" class="text-xs font-mono text-[#a1a1aa]"></span>
+  </div>
+
+  <div id="preview-audio-wrapper" class="hidden w-full flex flex-col items-center gap-4 py-6 px-4">
+    <canvas id="waveform-canvas" width="600" height="100" class="w-full h-24 rounded-xl bg-black/60 border border-white/10"></canvas>
+    <audio id="preview-audio" class="w-full max-w-md" controls></audio>
+  </div>
+
+  <div id="preview-pdf-wrapper" class="hidden w-full flex flex-col items-center justify-center gap-3 py-8 px-4 text-center">
+    <div class="w-14 h-14 rounded-2xl bg-[#10B981]/10 border border-[#10B981]/20 flex items-center justify-center text-[#10B981] shadow-[0_0_20px_rgba(16,185,129,0.15)]">
+      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+      </svg>
+    </div>
+    <span class="px-3 py-1 rounded-xl bg-[#10B981]/10 border border-[#10B981]/20 text-[#ffffff] font-mono text-xs">
+      PDF Document • Ready to Compress
+    </span>
+  </div>
+</div>

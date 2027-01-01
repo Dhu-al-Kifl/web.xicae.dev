@@ -1,0 +1,587 @@
+---
+import RootLayout from "../layouts/RootLayout.astro";
+import TransferStudio from "../components/TransferStudio.astro";
+---
+
+<RootLayout
+  title="WebDrop — Send files and notes between devices"
+  description="Send files, folders, and notes directly between devices in your browser. No account or cloud storage."
+>
+  <section class="wd-page-section">
+    <div class="max-w-3xl mx-auto px-4 text-center mb-6 space-y-1.5">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#ebe3d5]">
+        Direct File &amp; Note Sharing
+      </h1>
+      <p class="text-xs sm:text-sm text-[#8c877e]">
+        Files move directly between browsers. No account. No cloud storage. Large files need free memory on the receiving device.
+      </p>
+    </div>
+
+    <TransferStudio />
+  </section>
+</RootLayout>
+
+<script>
+  import { WebRTCTransport } from "../lib/transport/WebRTCTransport";
+  import { formatBytes, formatSpeed, formatETA } from "../lib/utils/formatters";
+  import { getOrCreateDeviceProfile } from "../lib/utils/device";
+  import { createZipBundle } from "../lib/utils/zip-streamer";
+  import { playReceiveChime, playSendChime } from "../lib/utils/audio";
+  import { getInboxItems, addInboxItem, clearInboxItems, extractFirstUrl, escapeHtml } from "../lib/inbox";
+  import { initWebDropMcp } from "../mcp/connector";
+  import type { PeerDevice, TransferSession } from "../lib/types";
+  import QRCode from "qrcode";
+
+  const transport = new WebRTCTransport();
+  const peersMap = new Map<string, PeerDevice>();
+  let queuedFiles: File[] = [];
+  let currentSession: TransferSession | null = null;
+
+  const myProfile: PeerDevice = getOrCreateDeviceProfile();
+
+  let myPin = localStorage.getItem("webdrop_active_pin");
+  if (!myPin || myPin.length !== 6) {
+    myPin = Math.floor(100000 + Math.random() * 900000).toString();
+    localStorage.setItem("webdrop_active_pin", myPin);
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlRoom = urlParams.get("room")?.trim() || null;
+  const urlPin = urlParams.get("pin")?.trim() || null;
+
+  let activeRoomId: string | undefined = urlRoom
+    ? urlRoom
+    : urlPin
+    ? `pin-${urlPin}`
+    : undefined;
+
+  const studioName = document.getElementById("studioDeviceName");
+  const statusDot = document.getElementById("studioStatusDot");
+  const networkLabel = document.getElementById("studioNetworkLabel");
+  const pinBadge = document.getElementById("roomPinBadge");
+  const pinBadgeText = document.getElementById("activePinText");
+  const btnLeavePin = document.getElementById("btnLeavePin");
+  const btnRename = document.getElementById("btnRenameDevice");
+  const inlineRenameBox = document.getElementById("inlineRenameBox");
+  const inputRenameDevice = document.getElementById("inputRenameDevice") as HTMLInputElement;
+  const btnSaveRename = document.getElementById("btnSaveRename");
+  const btnCancelRename = document.getElementById("btnCancelRename");
+
+  const dropZone = document.getElementById("dropZoneArea");
+  const fileInput = document.getElementById("studioFileInput") as HTMLInputElement;
+  const folderInput = document.getElementById("studioFolderInput") as HTMLInputElement;
+  const btnPickFiles = document.getElementById("btnPickFiles");
+  const btnPickFolder = document.getElementById("btnPickFolder");
+  const filesStrip = document.getElementById("selectedFilesStrip");
+  const devicesGrid = document.getElementById("studioDevicesGrid");
+  const searchingBox = document.getElementById("searchingStateBox");
+  const devicesCount = document.getElementById("devicesCount");
+  const btnRefresh = document.getElementById("btnScanRefreshStudio");
+
+  const activeBar = document.getElementById("activeTransferBar");
+  const activeFileName = document.getElementById("activeTransferTitle");
+  const activePercent = document.getElementById("activeTransferPercent");
+  const activeFill = document.getElementById("activeTransferFill");
+  const activeSpeed = document.getElementById("activeSpeed");
+  const activeEta = document.getElementById("activeEta");
+  const btnCancel = document.getElementById("btnCancelTransfer");
+
+  const incomingBanner = document.getElementById("incomingTransferBanner");
+  const senderNameEl = document.getElementById("incomingSenderName");
+  const summaryEl = document.getElementById("incomingFileSummary");
+  const btnAccept = document.getElementById("btnAcceptTransfer");
+  const btnDecline = document.getElementById("btnDeclineTransfer");
+
+  const quickNoteInput = document.getElementById("studioQuickNoteInput") as HTMLInputElement;
+  const btnStudioSendNote = document.getElementById("btnStudioSendNote");
+  const inboxSection = document.getElementById("studioInboxSection");
+  const inboxList = document.getElementById("studioInboxList");
+  const btnClearInbox = document.getElementById("btnClearStudioInbox");
+
+  const btnOpenPairModal = document.getElementById("btnOpenPairModal");
+  const pairModalOverlay = document.getElementById("pairModalOverlay");
+  const btnClosePairModal = document.getElementById("btnClosePairModal");
+  const modalThisPinDisplay = document.getElementById("modalThisPinDisplay");
+  const btnCopyPairLink = document.getElementById("btnCopyPairLink");
+  const modalQrCanvas = document.getElementById("modalQrCanvas") as HTMLCanvasElement;
+  const inputPeerPin = document.getElementById("inputPeerPin") as HTMLInputElement;
+  const btnConnectPeerPin = document.getElementById("btnConnectPeerPin");
+  const pairModalError = document.getElementById("pairModalError");
+
+  const toastEl = document.getElementById("inAppToast");
+  const toastMsg = document.getElementById("toastMessage");
+
+  if (studioName) studioName.textContent = myProfile.name;
+
+  function showToast(msg: string) {
+    if (!toastEl || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toastEl.classList.remove("translate-y-20", "opacity-0");
+    setTimeout(() => {
+      toastEl.classList.add("translate-y-20", "opacity-0");
+    }, 3200);
+  }
+
+  function updateRoomBadge() {
+    if (activeRoomId) {
+      pinBadge?.classList.remove("hidden");
+      pinBadge?.classList.add("flex");
+      const displayLabel = activeRoomId.startsWith("pin-")
+        ? activeRoomId.slice(4)
+        : activeRoomId;
+      if (pinBadgeText) pinBadgeText.textContent = displayLabel;
+    } else {
+      pinBadge?.classList.add("hidden");
+      pinBadge?.classList.remove("flex");
+    }
+  }
+  updateRoomBadge();
+
+  function setStatus(state: "connecting" | "connected" | "reconnecting") {
+    if (statusDot) {
+      statusDot.classList.remove("is-connecting", "is-connected", "is-offline");
+      statusDot.classList.add(
+        state === "connected" ? "is-connected" : state === "connecting" ? "is-connecting" : "is-offline"
+      );
+    }
+    if (networkLabel) {
+      if (state === "connected") {
+        networkLabel.textContent = activeRoomId ? "Connected in private room" : "Connected on local network";
+      } else if (state === "connecting") {
+        networkLabel.textContent = "Connecting...";
+      } else {
+        networkLabel.textContent = "Reconnecting...";
+      }
+    }
+  }
+
+  function renderInbox() {
+    if (!inboxSection || !inboxList) return;
+    const items = getInboxItems();
+    if (items.length === 0) {
+      inboxSection.classList.add("hidden");
+      inboxList.innerHTML = "";
+      return;
+    }
+    inboxSection.classList.remove("hidden");
+    inboxList.innerHTML = items
+      .map((item) => {
+        const url = item.kind === "note" ? extractFirstUrl(item.content) : null;
+        const time = new Date(item.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        return `
+          <div class="p-3 rounded-xl bg-black border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 text-[11px] font-mono text-[#8c877e]">
+                <span class="text-[#f59e0b]">${escapeHtml(item.peerName)}</span>
+                <span>&middot;</span>
+                <span>${item.kind === "file" ? "File" : "Note"}</span>
+                <span>&middot;</span>
+                <span>${time}</span>
+              </div>
+              <p class="text-xs text-[#ebe3d5] mt-1 break-words">${escapeHtml(item.content)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${
+                item.kind === "note"
+                  ? `<button type="button" data-copy-id="${item.id}" class="wd-btn-secondary !min-h-[36px] !py-1 !px-3 text-[11px]">Copy</button>`
+                  : ""
+              }
+              ${
+                url
+                  ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="wd-btn-primary !min-h-[36px] !py-1 !px-3 text-[11px]">Open</a>`
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    inboxList.querySelectorAll("[data-copy-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = (btn as HTMLElement).dataset.copyId;
+        const found = items.find((i) => i.id === id);
+        if (found) {
+          navigator.clipboard?.writeText(found.content);
+          showToast("Copied to clipboard");
+        }
+      });
+    });
+  }
+  renderInbox();
+
+  btnClearInbox?.addEventListener("click", () => {
+    clearInboxItems();
+    renderInbox();
+  });
+
+  // Inline Device Rename
+  btnRename?.addEventListener("click", () => {
+    inlineRenameBox?.classList.remove("hidden");
+    if (inputRenameDevice) {
+      inputRenameDevice.value = myProfile.name;
+      inputRenameDevice.focus();
+    }
+  });
+  btnCancelRename?.addEventListener("click", () => {
+    inlineRenameBox?.classList.add("hidden");
+  });
+  btnSaveRename?.addEventListener("click", () => {
+    const next = inputRenameDevice?.value.trim();
+    if (next) {
+      myProfile.name = next;
+      localStorage.setItem("webdrop_device_name", myProfile.name);
+      if (studioName) studioName.textContent = myProfile.name;
+      transport.scanNearbyPeers();
+      showToast(`Renamed to ${myProfile.name}`);
+    }
+    inlineRenameBox?.classList.add("hidden");
+  });
+
+  // Pair / Room Modal
+  function openPairModal() {
+    pairModalOverlay?.classList.remove("hidden");
+    pairModalError?.classList.add("hidden");
+    if (modalThisPinDisplay) {
+      modalThisPinDisplay.textContent = `${myPin!.slice(0, 3)} ${myPin!.slice(3)}`;
+    }
+    const base = window.location.pathname.startsWith("/webdrop") ? "/webdrop" : "";
+    const pairUrl = `${window.location.origin}${base}/?pin=${myPin}`;
+    if (modalQrCanvas) {
+      QRCode.toCanvas(modalQrCanvas, pairUrl, {
+        width: 144,
+        margin: 1,
+        color: { dark: "#000000", light: "#ffffff" },
+      }).catch(() => {});
+    }
+    // Automatically join own PIN room when opening Pair modal so scanner lands in same room
+    if (!activeRoomId) {
+      activeRoomId = `pin-${myPin}`;
+      transport.joinRoom(activeRoomId);
+      updateRoomBadge();
+    }
+  }
+
+  btnOpenPairModal?.addEventListener("click", openPairModal);
+  btnClosePairModal?.addEventListener("click", () => pairModalOverlay?.classList.add("hidden"));
+  pairModalOverlay?.addEventListener("click", (e) => {
+    if (e.target === pairModalOverlay) pairModalOverlay.classList.add("hidden");
+  });
+
+  btnCopyPairLink?.addEventListener("click", () => {
+    const base = window.location.pathname.startsWith("/webdrop") ? "/webdrop" : "";
+    const pairUrl = `${window.location.origin}${base}/?pin=${myPin}`;
+    navigator.clipboard?.writeText(pairUrl);
+    showToast("Pairing link copied");
+  });
+
+  btnConnectPeerPin?.addEventListener("click", () => {
+    const raw = inputPeerPin.value.trim();
+    if (!raw) {
+      if (pairModalError) {
+        pairModalError.textContent = "Enter a 6-digit PIN or room name.";
+        pairModalError.classList.remove("hidden");
+      }
+      return;
+    }
+    pairModalError?.classList.add("hidden");
+    const isSixDigits = /^\d{6}$/.test(raw);
+    activeRoomId = isSixDigits ? `pin-${raw}` : raw;
+    const base = window.location.pathname.startsWith("/webdrop") ? "/webdrop" : "";
+    const param = isSixDigits ? `pin=${raw}` : `room=${encodeURIComponent(raw)}`;
+    window.history.pushState(null, "", `${base}/?${param}`);
+    peersMap.clear();
+    renderDevices();
+    transport.joinRoom(activeRoomId);
+    updateRoomBadge();
+    pairModalOverlay?.classList.add("hidden");
+    showToast(`Joined ${isSixDigits ? `PIN ${raw}` : raw}`);
+  });
+
+  btnLeavePin?.addEventListener("click", () => {
+    activeRoomId = undefined;
+    transport.joinRoom();
+    const base = window.location.pathname.startsWith("/webdrop") ? "/webdrop" : "";
+    window.history.pushState(null, "", `${base}/`);
+    updateRoomBadge();
+    if (networkLabel) networkLabel.textContent = "Connected on local network";
+    peersMap.clear();
+    renderDevices();
+    showToast("Returned to local network");
+  });
+
+  function renderDevices() {
+    if (!devicesGrid) return;
+    const peers = Array.from(peersMap.values());
+    if (devicesCount) devicesCount.textContent = peers.length.toString();
+
+    devicesGrid.querySelectorAll(".peer-device-card").forEach((c) => c.remove());
+
+    if (peers.length === 0) {
+      if (searchingBox) searchingBox.style.display = "flex";
+      return;
+    }
+    if (searchingBox) searchingBox.style.display = "none";
+
+    peers.forEach((peer) => {
+      const card = document.createElement("div");
+      card.className = "peer-device-card wd-peer-card group";
+      card.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-black border border-white/10 flex items-center justify-center text-[#ebe3d5] font-mono font-bold text-xs shrink-0 group-hover:bg-[#d97706] group-hover:text-black transition-colors">
+            ${escapeHtml(peer.name.substring(0, 2).toUpperCase())}
+          </div>
+          <div class="min-w-0">
+            <span class="text-xs font-semibold text-[#ebe3d5] block truncate">${escapeHtml(peer.name)}</span>
+            <span class="text-[10px] text-[#8c877e] font-mono uppercase">${escapeHtml(peer.os || "Device")}</span>
+          </div>
+        </div>
+        <button type="button" class="wd-btn-secondary !min-h-[38px] !py-1 !px-3 shrink-0 group-hover:border-[#d97706] group-hover:text-[#f59e0b]">
+          ${queuedFiles.length > 0 ? `Send (${queuedFiles.length})` : "Send"}
+        </button>
+      `;
+
+      card.addEventListener("click", async () => {
+        if (queuedFiles.length > 0) {
+          let toSend = queuedFiles;
+          if (queuedFiles.length > 3) {
+            toSend = [await createZipBundle(queuedFiles.map((f) => ({ name: f.name, blob: f })))];
+          }
+          transport.requestTransfer(peer.id, toSend).then((s) => {
+            currentSession = s;
+          });
+          queuedFiles = [];
+          renderSelectedFiles();
+        } else {
+          fileInput.onchange = () => {
+            if (fileInput.files?.length) {
+              transport.requestTransfer(peer.id, Array.from(fileInput.files)).then((s) => {
+                currentSession = s;
+              });
+              fileInput.value = "";
+            }
+          };
+          fileInput.click();
+        }
+      });
+
+      devicesGrid.appendChild(card);
+    });
+  }
+
+  function renderSelectedFiles() {
+    if (!filesStrip) return;
+    if (queuedFiles.length === 0) {
+      filesStrip.classList.add("hidden");
+      filesStrip.innerHTML = "";
+      return;
+    }
+    filesStrip.classList.remove("hidden");
+    filesStrip.innerHTML =
+      queuedFiles
+        .map(
+          (f) => `
+      <span class="px-2.5 py-1 rounded-lg bg-[#0d0d11] border border-white/10 text-[#ebe3d5] text-[11px] font-mono flex items-center gap-1.5">
+        ${escapeHtml(f.name)} <span class="text-[#f59e0b]">(${formatBytes(f.size)})</span>
+      </span>
+    `
+        )
+        .join("") +
+      `
+      <button id="btnClearQueuedFiles" type="button" class="text-[11px] text-rose-400 hover:underline px-2 py-1 cursor-pointer">Clear</button>
+    `;
+
+    document.getElementById("btnClearQueuedFiles")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      queuedFiles = [];
+      renderSelectedFiles();
+      renderDevices();
+    });
+  }
+
+  btnPickFiles?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    fileInput?.click();
+  });
+  btnPickFolder?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    folderInput?.click();
+  });
+  dropZone?.addEventListener("click", () => fileInput?.click());
+
+  fileInput?.addEventListener("change", () => {
+    if (fileInput.files?.length) {
+      queuedFiles = Array.from(fileInput.files);
+      renderSelectedFiles();
+      renderDevices();
+    }
+  });
+
+  folderInput?.addEventListener("change", () => {
+    if (folderInput.files?.length) {
+      queuedFiles = Array.from(folderInput.files);
+      renderSelectedFiles();
+      renderDevices();
+    }
+  });
+
+  ["dragenter", "dragover"].forEach((n) =>
+    window.addEventListener(n, (e) => {
+      e.preventDefault();
+      dropZone?.classList.add("is-dragover");
+    })
+  );
+  ["dragleave", "drop"].forEach((n) =>
+    window.addEventListener(n, (e) => {
+      e.preventDefault();
+      dropZone?.classList.remove("is-dragover");
+    })
+  );
+  window.addEventListener("drop", (e) => {
+    e.preventDefault();
+    if (e.dataTransfer?.files?.length) {
+      queuedFiles = Array.from(e.dataTransfer.files);
+      renderSelectedFiles();
+      renderDevices();
+    }
+  });
+
+  // Quick Note Send from Studio
+  btnStudioSendNote?.addEventListener("click", async () => {
+    const content = quickNoteInput?.value.trim();
+    if (!content) {
+      showToast("Enter a note or link first");
+      return;
+    }
+    const peers = Array.from(peersMap.values());
+    if (peers.length === 0) {
+      showToast("No connected peers yet");
+      return;
+    }
+    for (const p of peers) {
+      await transport.sendTextBeam(p.id, content);
+    }
+    playSendChime();
+    quickNoteInput.value = "";
+    showToast(`Note sent to ${peers.length} device${peers.length > 1 ? "s" : ""}`);
+  });
+
+  transport.init(
+    myProfile,
+    {
+      onPeerDiscovered: (p) => {
+        peersMap.set(p.id, p);
+        renderDevices();
+      },
+      onPeerLost: (id) => {
+        peersMap.delete(id);
+        renderDevices();
+      },
+      onTransferRequest: (session) => {
+        currentSession = session;
+        playReceiveChime();
+        if (senderNameEl) senderNameEl.textContent = session.peerName;
+        if (summaryEl) {
+          summaryEl.textContent = `${session.files.length} file${session.files.length > 1 ? "s" : ""} • ${formatBytes(session.totalBytes)}`;
+        }
+        incomingBanner?.classList.remove("hidden");
+      },
+      onTransferProgress: (session) => {
+        currentSession = session;
+        incomingBanner?.classList.add("hidden");
+        activeBar?.classList.remove("hidden");
+        if (activePercent) activePercent.textContent = `${session.progressPercent}%`;
+        if (activeFill) activeFill.style.width = `${session.progressPercent}%`;
+        if (activeFileName && session.files[session.currentFileIndex]) {
+          activeFileName.textContent = session.files[session.currentFileIndex].name;
+        }
+        if (activeSpeed) activeSpeed.textContent = formatSpeed(session.speedBps);
+        if (activeEta) activeEta.textContent = formatETA(session.etaSeconds);
+      },
+      onTransferComplete: (session) => {
+        if (session.direction === "outgoing") {
+          playSendChime();
+          showToast("Sent from this device");
+        } else {
+          playReceiveChime();
+          const names = session.files.map((f) => f.name).join(", ");
+          addInboxItem({
+            kind: "file",
+            peerName: session.peerName,
+            content: `${names} (${formatBytes(session.totalBytes)})`,
+          });
+          renderInbox();
+          showToast("File saved to downloads");
+        }
+        setTimeout(() => {
+          activeBar?.classList.add("hidden");
+        }, 1800);
+      },
+      onTransferFailed: (_, err) => {
+        incomingBanner?.classList.add("hidden");
+        activeBar?.classList.add("hidden");
+        showToast(err || "Transfer failed");
+      },
+      onTextReceived: (msg) => {
+        playReceiveChime();
+        addInboxItem({
+          kind: "note",
+          peerName: msg.peerName,
+          content: msg.content,
+        });
+        renderInbox();
+        showToast(`Note received from ${msg.peerName}`);
+      },
+    },
+    activeRoomId,
+    (room) => {
+      if (room && room !== "global") {
+        activeRoomId = room;
+        updateRoomBadge();
+      }
+      if (networkLabel) {
+        networkLabel.textContent = activeRoomId ? "Connected in private room" : "Connected on local network";
+      }
+    },
+    (status) => setStatus(status)
+  );
+
+  btnAccept?.addEventListener("click", () => {
+    if (currentSession) transport.acceptTransfer(currentSession.id);
+  });
+  btnDecline?.addEventListener("click", () => {
+    if (currentSession) transport.rejectTransfer(currentSession.id);
+    incomingBanner?.classList.add("hidden");
+  });
+  btnCancel?.addEventListener("click", () => {
+    if (currentSession) transport.cancelTransfer(currentSession.id);
+    activeBar?.classList.add("hidden");
+  });
+  btnRefresh?.addEventListener("click", () => {
+    transport.scanNearbyPeers();
+    showToast("Scanning for peers...");
+  });
+
+  initWebDropMcp({
+    transport,
+    peersMap,
+    getRoom: () => activeRoomId,
+    joinRoomByCode: (raw: string) => {
+      activeRoomId = /^\d{6}$/.test(raw) ? `pin-${raw}` : raw;
+      peersMap.clear();
+      renderDevices();
+      transport.joinRoom(activeRoomId);
+      updateRoomBadge();
+      return activeRoomId;
+    },
+    getCurrentSession: () => currentSession,
+    acceptCurrent: async () => {
+      if (currentSession) await transport.acceptTransfer(currentSession.id);
+    },
+    declineCurrent: async () => {
+      if (currentSession) await transport.rejectTransfer(currentSession.id);
+      incomingBanner?.classList.add("hidden");
+    },
+    refreshInbox: renderInbox,
+  });
+</script>

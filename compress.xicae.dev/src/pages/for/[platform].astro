@@ -1,0 +1,91 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ThreeBackground from '../../components/ThreeBackground.astro';
+import VideoStudio from '../../components/video-studio/VideoStudio.astro';
+import Footer from '../../components/Footer.astro';
+import { PLATFORM_PRESETS } from '../../data/seo-matrix';
+import { generateSoftwareAppSchema, generateFaqSchema } from '../../utils/schema-generator';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  return PLATFORM_PRESETS.map((preset) => ({
+    params: { platform: preset.slug },
+    props: { preset },
+  }));
+}
+
+interface Props {
+  preset: (typeof PLATFORM_PRESETS)[number];
+}
+
+const { preset } = Astro.props;
+const currentUrl = `https://compress.xicae.dev/for/${preset.slug}`;
+const title = `${preset.name} (${preset.limitMb}MB Limit) — compress.xicae.dev`;
+const description = `Hit the exact ${preset.limitMb}MB upload cap for ${preset.platform} without losing clarity. Drop your clip and export ready to post.`;
+const faqs = [
+  {
+    q: `What is ${preset.platform}'s upload limit?`,
+    a: `${preset.platform} enforces a ${preset.limitMb}MB threshold on standard uploads. Pick the ${preset.limitMb}MB target and export cleanly.`,
+  },
+  {
+    q: `Will ${preset.platform} re-compress my file?`,
+    a: `Pre-sizing to ${preset.limitMb}MB avoids aggressive platform re-encoding and keeps motion sharp.`,
+  },
+];
+
+const appSchema = generateSoftwareAppSchema({ name: preset.name, url: currentUrl, description });
+const faqSchema = generateFaqSchema(faqs);
+---
+
+<Layout title={title} description={description} canonical={currentUrl}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <ThreeBackground />
+  <Header />
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 relative z-10">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <nav class="flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#10B981] uppercase font-bold">{preset.platform} • {preset.limitMb}MB</span>
+        </nav>
+
+        <a href="/" class="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors">
+          <span>←</span>
+          <span>All tools</span>
+        </a>
+      </div>
+
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-headline">
+          {preset.h1}
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl leading-relaxed">
+          {description}
+        </p>
+      </div>
+    </div>
+
+    <VideoStudio format={preset.format} />
+
+    <section class="pt-4 border-t border-white/10 space-y-3">
+      <h2 class="text-sm font-bold text-white tracking-tight">Quick Answers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {faqs.map((item) => (
+          <div class="p-4 rounded-2xl bg-[#09090b] border border-white/10 space-y-1.5">
+            <h3 class="text-xs font-bold text-white">{item.q}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer lang="en" />
+</Layout>

@@ -1,0 +1,71 @@
+---
+// CuteNavbar.astro — Xicae Minimalist Pill Navigation (< 80 lines)
+// Hub previews use /<site>/, standalone builds render this page at /.
+const base = Astro.url.pathname.replace(/\/+$/, '');
+---
+
+<header class="fixed top-3 sm:top-4 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
+  <div class="max-w-3xl mx-auto">
+    <nav class="pointer-events-auto w-full h-[52px] sm:h-[56px] rounded-full border border-white/10 bg-black/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between shadow-xl">
+
+    <!-- Brand Logo -->
+    <a href={`${base || '/'}`} class="flex items-center gap-2.5 group shrink-0" title="WebCode IDE">
+      <div class="w-8 h-8 rounded-full bg-white/[0.04] border border-white/15 flex items-center justify-center text-white group-hover:border-white/40 transition-all">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-bold text-sm sm:text-base tracking-tight text-white">webcode<span class="text-neutral-500">.xicae</span></span>
+      </div>
+    </a>
+
+    <!-- Navigation Anchors -->
+    <div class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
+      <a href="/editor/" class="hover:text-white transition-colors">Editor</a>
+      <a href="/editor/?mode=notebook" class="hover:text-white transition-colors">Notebook</a>
+      <a
+        href="https://xicae.org"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-white transition-colors flex items-center gap-1"
+      >
+        <span>xicae.org</span>
+        <span class="text-[10px] opacity-60">↗</span>
+      </a>
+    </div>
+
+    <!-- Projects Action -->
+    <div class="flex items-center gap-2 shrink-0">
+      <a
+        id="navbar-studio-btn"
+        href="/editor/#projects"
+        class="season-btn h-8 sm:h-8.5 px-3.5 sm:px-4 rounded-full active:scale-95 text-xs font-semibold tracking-tight flex items-center gap-1.5 transition-all cursor-pointer"
+        title="Project files"
+      >
+        <span class="whitespace-nowrap">Projects</span>
+      </a>
+    </div>
+
+    </nav>
+  </div>
+</header>
+
+<style>
+  .season-nav {
+    background: var(--season-card-bg);
+    border-color: var(--season-card-border);
+    box-shadow: var(--season-card-shadow);
+  }
+  .season-logo-disc {
+    background: var(--season-accent-gradient);
+  }
+  .season-brand-text {
+    color: var(--season-text-title);
+  }
+  .season-btn {
+    background: var(--season-accent-gradient);
+    color: var(--season-accent-text, #ffffff);
+  }
+</style>

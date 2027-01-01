@@ -1,0 +1,119 @@
+---
+---
+
+<aside id="workspaceSidebar" class="fixed inset-y-0 left-0 z-40 w-64 border-r stylus-surface px-1 flex flex-col transition-transform duration-200 -translate-x-full md:translate-x-0 select-none">
+  <!-- Top Workspace Header -->
+  <div class="h-14 px-4 flex items-center justify-between shrink-0">
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-full bg-white/[0.04] border border-white/15 flex items-center justify-center p-1.5" style="color: var(--stylus-ink);">
+        <svg viewBox="0 0 32 32" fill="none" class="w-full h-full">
+          <path d="M7 25L10 19L21 8C21.8 7.2 23.2 7.2 24 8L24 8C24.8 8.8 24.8 10.2 24 11L13 22L7 25Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="7.5" cy="24.5" r="2.2" fill="#d97706"/>
+        </svg>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-bold tracking-tight text-sm text-ink-primary dark:text-white">Stylus</span>
+        <span class="text-[9px] font-mono uppercase px-1 py-0.5 rounded bg-black/5 dark:bg-white/10 text-ink-muted">Workspace</span>
+      </div>
+    </div>
+
+    <!-- Close Sidebar Button (Mobile) -->
+    <button id="closeSidebarBtn" class="md:hidden w-11 h-11 rounded-lg flex items-center justify-center text-ink-muted hover:text-ink-primary dark:hover:text-white text-lg" aria-label="Close sidebar">
+      &times;
+    </button>
+  </div>
+
+  <!-- Quick Action Buttons -->
+  <div class="px-3 pb-2 space-y-1.5 shrink-0">
+    <!-- Search Trigger -->
+    <button id="quickSearchBtn" aria-label="Search pages" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl border border-black/10 dark:border-white/10 text-xs text-ink-secondary dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+      <div class="flex items-center gap-2">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span>Search</span>
+      </div>
+      <kbd class="text-[10px] font-mono px-1 rounded bg-black/5 dark:bg-white/10">⌘K</kbd>
+    </button>
+
+    <!-- New Page and Template Buttons -->
+    <div class="flex items-center gap-1.5">
+      <button id="sidebarNewPageBtn" aria-label="New Page" class="flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[40px] sm:min-h-[34px]" style="background: var(--stylus-elevated); color: var(--stylus-ink); border: 1px solid var(--stylus-border-strong);">
+        <span class="text-sm leading-none">+</span>
+        <span>New Page</span>
+      </button>
+
+      <div class="relative">
+        <button id="sidebarTemplateBtn" type="button" aria-label="Browse templates" class="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/10 text-xs font-semibold text-ink-secondary dark:text-gray-300 transition-colors" title="Browse templates">
+          <span>+ Template</span>
+        </button>
+
+        <div id="sidebarTemplateMenu" class="hidden absolute left-0 sm:right-0 mt-1 w-52 rounded-xl stylus-panel border p-1 text-xs select-none z-50">
+          <div class="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-muted">Starter Templates</div>
+          <button data-sidebar-tpl="rfc" type="button" class="w-full flex items-center gap-2 p-2 rounded-lg text-left hover:bg-black/5 dark:hover:bg-white/10 text-ink-primary dark:text-white">
+            <span>📐</span> Engineering RFC
+          </button>
+          <button data-sidebar-tpl="taskboard" type="button" class="w-full flex items-center gap-2 p-2 rounded-lg text-left hover:bg-black/5 dark:hover:bg-white/10 text-ink-primary dark:text-white">
+            <span>📋</span> Daily Taskboard
+          </button>
+          <button data-sidebar-tpl="meeting" type="button" class="w-full flex items-center gap-2 p-2 rounded-lg text-left hover:bg-black/5 dark:hover:bg-white/10 text-ink-primary dark:text-white">
+            <span>👥</span> Meeting Notes
+          </button>
+          <button data-sidebar-tpl="research" type="button" class="w-full flex items-center gap-2 p-2 rounded-lg text-left hover:bg-black/5 dark:hover:bg-white/10 text-ink-primary dark:text-white">
+            <span>🔬</span> Research Tracker
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Tree List -->
+  <div class="flex-1 overflow-y-auto p-2 min-h-0">
+    <div class="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-muted mb-1">Pages</div>
+    <div id="sidebarPageTree" class="space-y-0.5">
+      <!-- Dynamic page nodes rendered by sidebarManager.ts -->
+    </div>
+  </div>
+
+  <!-- Bottom Utility Strip: Trash, Graph, Backup -->
+  <div class="px-3 py-2.5 text-[11px] text-ink-muted flex items-center justify-between gap-2 shrink-0">
+    <button id="sidebarTrashBtn" type="button" class="px-2 py-1 rounded-lg hover:bg-white/10 hover:text-white transition-colors font-mono text-[11px]">
+      Trash (<span id="sidebarTrashCount">0</span>)
+    </button>
+    <button id="sidebarGraphBtn" type="button" class="px-2 py-1 rounded-lg hover:bg-white/10 hover:text-white transition-colors font-mono text-[11px]">
+      Graph
+    </button>
+    <button id="exportAllJsonBtn" aria-label="Export complete JSON backup" class="px-2 py-1 rounded-lg hover:bg-white/10 hover:text-white transition-colors font-mono text-[11px]" title="Export complete backup">
+      JSON
+    </button>
+  </div>
+</aside>
+
+<!-- Mobile Overlay Backdrop -->
+<div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-black/75 hidden md:hidden"></div>
+
+<script>
+  const tplBtn = document.getElementById('sidebarTemplateBtn');
+  const tplMenu = document.getElementById('sidebarTemplateMenu');
+  if (tplBtn && tplMenu) {
+    tplBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      tplMenu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      tplMenu.classList.add('hidden');
+    });
+
+    tplMenu.querySelectorAll('[data-sidebar-tpl]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const tplId = (btn as HTMLElement).dataset.sidebarTpl;
+        if (tplId) {
+          window.dispatchEvent(new CustomEvent('create-from-template', { detail: { templateId: tplId } }));
+        }
+        tplMenu.classList.add('hidden');
+      });
+    });
+  }
+</script>

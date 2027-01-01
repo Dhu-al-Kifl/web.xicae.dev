@@ -1,0 +1,38 @@
+---
+const pathname = Astro.url.pathname;
+const isSubpath = pathname.startsWith('/webdrop');
+const base = isSubpath ? '/webdrop' : '';
+
+const cleanPath = isSubpath ? (pathname.replace(/^\/webdrop/, '') || '/') : pathname;
+
+const navLinks = [
+  { label: 'Files', href: `${base}/`, active: cleanPath === '/' || cleanPath === '' },
+  { label: 'Notes', href: `${base}/text`, active: cleanPath.startsWith('/text') },
+  { label: 'Pair', href: `${base}/qr`, active: cleanPath.startsWith('/qr') },
+];
+---
+
+<header class="wd-header">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <a href={`${base}/`} class="flex items-center gap-2.5 group min-h-[44px]">
+      <div class="wd-logo-badge transition-transform group-hover:scale-105">
+        W
+      </div>
+      <div class="flex items-baseline gap-1">
+        <span class="font-bold text-[15px] tracking-tight text-[#ebe3d5]">webdrop</span>
+        <span class="font-mono text-xs text-[#8c877e]">.xicae</span>
+      </div>
+    </a>
+
+    <nav class="flex items-center gap-1" aria-label="Primary">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={['wd-nav-link', link.active ? 'is-active' : '']}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

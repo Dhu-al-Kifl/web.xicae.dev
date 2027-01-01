@@ -1,0 +1,32 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import IdeWorkbench from '../components/ide/IdeWorkbench.astro';
+import { getIdeById } from '../data/ideList';
+
+const ide = getIdeById('typescript')!;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TypeScript notebook — Xicae",
+  "url": "https://typescript.xicae.dev/editor/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Modern Web Browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Open a TypeScript cell, edit it and run it. Swipe between files or use the arrow controls to move through the notebook."
+};
+---
+
+<RootLayout title="TypeScript notebook editor | Xicae" description="Open a TypeScript cell, edit it and run it. Swipe between files or use the arrow controls to move through the notebook." forceTheme="dark">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <div class="relative z-10 w-full h-screen overflow-hidden bg-black text-white">
+    <IdeWorkbench 
+      defaultLangId={ide.langId} 
+      defaultExtension={ide.ext} 
+      defaultCode={ide.defaultCode} 
+      projectId="typescript"
+    />
+  </div>
+</RootLayout>

@@ -1,0 +1,125 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ThreeBackground from '../../components/ThreeBackground.astro';
+import VideoStudio from '../../components/video-studio/VideoStudio.astro';
+import ImageStudio from '../../components/image-studio/ImageStudio.astro';
+import UniversalDropzone from '../../components/UniversalDropzone.astro';
+import PdfControls from '../../components/PdfControls.astro';
+import AudioStudioView from '../../components/studio/AudioStudioView.astro';
+import ResultSection from '../../components/ResultSection.astro';
+import Footer from '../../components/Footer.astro';
+import masterPresets from '../../data/master-presets.json';
+import { generateSoftwareAppSchema, generateFaqSchema } from '../../utils/schema-generator';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  return (masterPresets as any[]).map((preset) => ({
+    params: { slug: preset.slug },
+    props: { preset },
+  }));
+}
+
+interface Props {
+  preset: any;
+}
+
+const { preset } = Astro.props;
+const currentUrl = `https://compress.xicae.dev/tool/${preset.slug}`;
+const title = preset.titles?.en || `${preset.slug.replace(/-/g, ' ')} — compress.xicae.dev`;
+const description = preset.descriptions?.en || 'Precision file size control with sharp output.';
+const h1 = title.split('•')[0].trim();
+const mediaType = preset.mediaType || 'video';
+const targetKb = preset.targetSizeBytes ? Math.round(preset.targetSizeBytes / 1024) : null;
+const targetLabel = targetKb ? (targetKb >= 1024 ? `${(targetKb / 1024).toFixed(1)}MB` : `${targetKb}KB`) : 'your exact target size';
+const cleanDescription = `Compress ${(preset.inputFormat || mediaType).toUpperCase()} to ${targetLabel} with crisp output and exact size control. Zero accounts, zero waiting.`;
+const faqs: { q: string; a: string }[] = [
+  {
+    q: `How do I hit ${targetLabel} without ruining quality?`,
+    a: `Drop your ${(preset.inputFormat || mediaType).toUpperCase()} file above, select the ${targetLabel} preset, and export. Invisible bloat is stripped first so visible detail stays intact.`,
+  },
+  {
+    q: `Do I need an account or upload wait time?`,
+    a: `No. Drop your file, tune the target if needed, and download the result immediately.`,
+  },
+];
+
+const appSchema = generateSoftwareAppSchema({ name: h1, url: currentUrl, description: cleanDescription });
+const faqSchema = generateFaqSchema(faqs);
+---
+
+<Layout title={title} description={cleanDescription} canonical={currentUrl}>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, follow" />
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  </Fragment>
+
+  <ThreeBackground />
+  <Header />
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 relative z-10">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <nav class="flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#10B981] uppercase font-bold">{preset.inputFormat || mediaType}</span>
+          {targetKb && (
+            <>
+              <span>/</span>
+              <span class="text-white">{targetKb >= 1024 ? `${(targetKb / 1024).toFixed(1)}MB` : `${targetKb}KB`}</span>
+            </>
+          )}
+        </nav>
+
+        <a href="/" class="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors">
+          <span>←</span>
+          <span>All tools</span>
+        </a>
+      </div>
+
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-headline">
+          {h1}
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl leading-relaxed">
+          {cleanDescription}
+        </p>
+      </div>
+    </div>
+
+    {mediaType === 'video' && <VideoStudio format={preset.outputFormat || 'mp4'} />}
+    {mediaType === 'image' && <ImageStudio />}
+    {mediaType === 'pdf' && (
+      <>
+        <UniversalDropzone isLaunchpad={false} />
+        <PdfControls />
+        <ResultSection />
+      </>
+    )}
+    {mediaType === 'audio' && (
+      <>
+        <UniversalDropzone isLaunchpad={false} />
+        <AudioStudioView />
+        <ResultSection />
+      </>
+    )}
+
+    {faqs.length > 0 && (
+      <section class="pt-4 border-t border-white/10 space-y-3">
+        <h2 class="text-sm font-bold text-white tracking-tight">Quick Answers</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {faqs.slice(0, 4).map((item) => (
+            <div class="p-4 rounded-2xl bg-[#09090b] border border-white/10 space-y-1.5">
+              <h3 class="text-xs font-bold text-white">{item.q}</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+
+  <Footer lang="en" />
+</Layout>

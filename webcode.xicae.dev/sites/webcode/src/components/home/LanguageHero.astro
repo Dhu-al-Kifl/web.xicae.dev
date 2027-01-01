@@ -1,0 +1,91 @@
+---
+/**
+ * LanguageHero.astro — Cold, Unapologetic Developer Hero (< 140 lines)
+ */
+import type { IdeConfig } from '../../data/ideList';
+
+interface Props {
+  ide: IdeConfig;
+  editorUrl?: string;
+}
+
+const { ide, editorUrl = '/editor/' } = Astro.props;
+---
+
+<section class="relative z-10 pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full select-none">
+  
+  <!-- Intro Header -->
+  <div class="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto mb-10">
+
+    <!-- Main Headline -->
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-3 font-sans">
+      {ide.name}
+    </h1>
+
+    <!-- Cold Headline -->
+    <p class="text-base sm:text-lg font-medium text-zinc-300 max-w-lg mx-auto mb-2 tracking-tight">
+      {ide.headline}
+    </p>
+
+    <!-- Plain Description -->
+    <p class="text-xs sm:text-sm text-zinc-500 max-w-md mx-auto mb-7 leading-relaxed">
+      {ide.desc}
+    </p>
+
+    <!-- Call to Action -->
+    <div class="flex items-center justify-center">
+      <a 
+        id="hero-editor-btn"
+        href={editorUrl} 
+        data-astro-prefetch="hover"
+        class="h-11 px-8 rounded-full text-black hover:opacity-95 active:scale-95 text-xs sm:text-sm font-bold tracking-tight flex items-center gap-2 transition-all cursor-pointer shadow-lg"
+        style={`background: ${ide.accent}; box-shadow: 0 4px 24px ${ide.glow};`}
+      >
+        <span>Enter Editor</span>
+        <span class="text-sm">→</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Code Sandbox Capsule -->
+  <div class="max-w-xl mx-auto rounded-3xl border border-white/10 overflow-hidden text-left bg-[#0c0c10] shadow-2xl">
+    
+    <!-- Window Bar -->
+    <div class="h-10 px-4 border-b border-white/10 flex items-center justify-between bg-black/40">
+      <div class="flex items-center gap-2">
+        <div class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
+        <div class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+        <span class="font-mono text-xs font-medium ml-2 text-zinc-400">{ide.capsuleFile}</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-[11px] font-mono text-zinc-500">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>Armed</span>
+      </div>
+    </div>
+
+    <!-- Code Content -->
+    <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed text-zinc-300 overflow-x-auto whitespace-pre-wrap">{ide.capsuleSnippet}</pre>
+
+    <!-- Output Footer -->
+    <div class="px-4 py-2.5 border-t border-white/10 font-mono text-xs flex items-center justify-between bg-black/60">
+      <div class="font-semibold flex items-center gap-2" style={`color: ${ide.accent};`}>
+        <span>›</span>
+        <span>{ide.capsuleOutput}</span>
+      </div>
+      <span class="text-[10px] font-mono text-zinc-500">Exit 0</span>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      const btn = document.getElementById('hero-editor-btn') as HTMLAnchorElement | null;
+      if (btn) btn.click();
+    }
+  });
+</script>

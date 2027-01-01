@@ -1,0 +1,2 @@
+// Neutralized
+export function initCuteAnimalsInteractions() {}

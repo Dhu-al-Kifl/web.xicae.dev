@@ -1,0 +1,120 @@
+---
+// ImageStudio.astro - Dedicated Image Compression Studio
+import ImageDropzone from './ImageDropzone.astro';
+import AutoModePanel from './AutoModePanel.astro';
+import BasicModePanel from './BasicModePanel.astro';
+import AdvancedModePanel from './AdvancedModePanel.astro';
+import ImageComparisonSlider from './ImageComparisonSlider.astro';
+import ImageResultCard from './ImageResultCard.astro';
+---
+
+<div class="w-full flex flex-col gap-6" id="image-studio-root">
+  <!-- Navigation Header & Breadcrumb -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 text-xs font-mono text-[#a1a1aa] hover:text-[#f7efe9] transition-colors"
+      id="back-home-link"
+    >
+      <span class="text-sm">←</span>
+      <span>Upload another file</span>
+    </a>
+
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/25 text-[11px] font-mono text-[#ffe4e6]">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#f43f5e] shadow-[0_0_6px_#f43f5e]"></span>
+      <span>Image Compression Studio</span>
+    </div>
+  </div>
+
+  <!-- State 1: Dropzone Surface (Active when no image is loaded) -->
+  <div id="studio-dropzone-container">
+    <ImageDropzone />
+  </div>
+
+  <!-- State 2: Active Workspace -->
+  <div id="studio-workspace" class="flex flex-col gap-6">
+    <!-- Image Header Strip (Active when image loaded) -->
+    <div id="studio-header-strip" class="hidden rounded-2xl bg-[#1b0710]/90 border border-rose-500/20 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 backdrop-blur-2xl">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-black/60 border border-rose-500/20 overflow-hidden flex items-center justify-center">
+          <img id="studio-thumb-preview" alt="Thumbnail" class="w-full h-full object-cover hidden" />
+          <span id="studio-thumb-fallback" class="text-lg">🖼️</span>
+        </div>
+
+        <div class="space-y-0.5">
+          <h2 id="studio-file-name" class="text-xs sm:text-sm font-bold text-white font-mono truncate max-w-[200px] sm:max-w-md">
+            image.jpg
+          </h2>
+          <div class="flex items-center gap-2 text-[11px] font-mono text-rose-200/60">
+            <span id="studio-file-size">-- KB</span>
+            <span>•</span>
+            <span id="studio-file-dims">-- x -- px</span>
+            <span>•</span>
+            <span id="studio-file-ext" class="uppercase text-[#f43f5e] font-bold">JPG</span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="btn-change-image"
+        class="px-4 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-rose-500/20 text-xs font-mono text-rose-200/70 hover:text-white transition-all cursor-pointer"
+      >
+        Change Photo
+      </button>
+    </div>
+
+    <!-- 3-Tier Mode Switcher (AUTO | BASIC | ADVANCED) -->
+    <div class="grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-full bg-[#0e0407] border border-rose-500/20 w-full sm:w-fit" role="tablist">
+      <button
+        type="button"
+        data-mode="auto"
+        class="studio-mode-tab active min-h-[38px] flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all cursor-pointer bg-gradient-to-r from-[#10B981] to-[#f43f5e] text-white shadow-[0_2px_12px_rgba(244,63,94,0.35)] text-center"
+      >
+        AUTO
+      </button>
+      <button
+        type="button"
+        data-mode="basic"
+        class="studio-mode-tab min-h-[38px] flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all cursor-pointer text-rose-200/60 hover:text-white text-center"
+      >
+        BASIC
+      </button>
+      <button
+        type="button"
+        data-mode="advanced"
+        class="studio-mode-tab min-h-[38px] flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all cursor-pointer text-rose-200/60 hover:text-white text-center"
+      >
+        ADVANCED
+      </button>
+    </div>
+
+    <!-- Mode Panels Container -->
+    <div class="space-y-4">
+      <AutoModePanel />
+      <BasicModePanel />
+      <AdvancedModePanel />
+    </div>
+
+    <!-- Before / After Interactive Split Slider -->
+    <div id="studio-comparison-wrap" class="hidden">
+      <ImageComparisonSlider />
+    </div>
+
+    <!-- Result Card & Download -->
+    <div id="studio-result-wrap" class="hidden">
+      <ImageResultCard />
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initImageStudio } from '../../utils/image-studio-controller';
+
+  // Initialize on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initImageStudio());
+  } else {
+    initImageStudio();
+  }
+</script>

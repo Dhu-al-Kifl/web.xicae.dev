@@ -1,0 +1,67 @@
+---
+// VideoProgressCard.astro - Real-time video transcoding progress and telemetry
+---
+
+<div
+  id="video-progress-card"
+  class="hidden w-full rounded-[32px] bg-[#09090b]/90 border border-rose-500/20 p-5 sm:p-7 flex flex-col gap-4 backdrop-blur-2xl shadow-[0_20px_50px_rgba(8,2,5,0.7)] transition-all duration-300"
+  role="region"
+  aria-label="Encoding Progress"
+>
+  <!-- Header -->
+  <div class="flex items-center justify-between gap-2 pb-2 border-b border-rose-500/15">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#f43f5e] shadow-[0_0_8px_#f43f5e] animate-pulse"></span>
+      <h3 class="text-xs sm:text-sm font-bold tracking-wide text-white uppercase font-mono">
+        Compressing Video
+      </h3>
+    </div>
+    <span id="video-progress-percent" class="text-sm font-mono font-black text-[#ffe4e6]">
+      0%
+    </span>
+  </div>
+
+  <!-- Animated Progress Track -->
+  <div class="relative w-full h-3 rounded-full bg-white/[0.04] border border-rose-500/15 overflow-hidden">
+    <div
+      id="video-progress-bar"
+      class="h-full rounded-full bg-gradient-to-r from-[#10B981] via-[#f43f5e] to-[#be123c] transition-all duration-200 shadow-[0_0_16px_rgba(244,63,94,0.5)] relative overflow-hidden"
+      style="width: 0%;"
+    >
+      <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+    </div>
+  </div>
+
+  <!-- Telemetry Row -->
+  <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-rose-200/60 pt-1">
+    <div class="flex items-center gap-2">
+      <span id="video-progress-stage" class="text-rose-100">Compressing...</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span id="video-progress-fps" class="text-rose-100">0.0 FPS</span>
+      <span class="text-rose-500/30">•</span>
+      <span id="video-progress-eta" class="text-[#ffe4e6]">Estimating...</span>
+    </div>
+  </div>
+
+  <!-- Abort Action -->
+  <div class="pt-2 flex justify-end">
+    <button
+      type="button"
+      id="video-abort-btn"
+      class="px-4 py-1.5 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-xs font-mono text-rose-300 border border-rose-500/25 transition-all cursor-pointer active:scale-95"
+    >
+      Cancel Transcode
+    </button>
+  </div>
+</div>
+
+<script>
+  import { SoundSynthesizer } from '../../utils/audio-synthesizer';
+
+  document.getElementById('video-abort-btn')?.addEventListener('click', () => {
+    SoundSynthesizer.playPop();
+    window.dispatchEvent(new CustomEvent('video-studio:abort-compression', { bubbles: true }));
+  });
+</script>

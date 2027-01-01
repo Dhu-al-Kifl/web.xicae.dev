@@ -1,0 +1,4 @@
+# Ensure Unix line endings for version files and shell scripts in CI
+.nvmrc text eol=lf
+.node-version text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,51 @@
+---
+interface Step {
+  name: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  steps: Step[];
+}
+
+const { title, steps } = Astro.props;
+const cleanTitle = title.split('•')[0].trim();
+---
+
+<section 
+  class="seo-deferred-howto p-6 sm:p-8 rounded-3xl bg-[#1b0710]/70 border border-rose-500/20 backdrop-blur-xl space-y-6"
+  aria-labelledby="howto-heading"
+>
+  <div class="space-y-1">
+    <h2 id="howto-heading" class="text-xl sm:text-2xl font-bold text-white font-headline">
+      How to {cleanTitle}
+    </h2>
+    <p class="text-xs sm:text-sm text-[#fecdd3]/70 font-sans">
+      Follow these steps to compress and convert your media:
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    {steps.map((step, idx) => (
+      <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3 transition-colors hover:border-rose-500/30">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-500/20 text-rose-300 font-mono text-xs font-bold ring-1 ring-rose-500/30">
+            {idx + 1}
+          </span>
+          <h3 class="font-bold text-white text-sm font-headline">{step.name}</h3>
+        </div>
+        <p class="text-xs text-[#fecdd3]/75 leading-relaxed font-sans pl-1">
+          {step.text}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .seo-deferred-howto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 220px;
+  }
+</style>

@@ -1,0 +1,165 @@
+---
+// ToolsDirectory.astro - Compact directory of tools matching xicae.org signature styling
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+
+function getToolHref(basePath: string): string {
+  if (basePath === '/compress/pdf' || basePath === '/studio/audio') return basePath;
+  if (!lang || lang === 'en') return basePath;
+  return `/${lang}${basePath}`;
+}
+
+const categories = [
+  {
+    title: 'Size Targets',
+    tools: [
+      { name: 'PDF to 100KB', href: getToolHref('/tool/compress-pdf-to-100kb') },
+      { name: 'PDF to 200KB', href: getToolHref('/tool/compress-pdf-to-200kb') },
+      { name: 'MP4 to 25MB', href: getToolHref('/tool/compress-mp4-to-25mb') },
+      { name: 'JPG to 50KB', href: getToolHref('/tool/compress-jpg-to-50kb') },
+      { name: 'PNG to 100KB', href: getToolHref('/tool/compress-png-to-100kb') },
+      { name: 'MP4 to 10MB', href: getToolHref('/tool/compress-mp4-to-10mb') },
+    ]
+  },
+  {
+    title: 'Video',
+    tools: [
+      { name: 'MP4 Compressor', href: getToolHref('/compress/mp4') },
+      { name: 'Video to WebM', href: getToolHref('/convert/mp4-to-webm') },
+      { name: 'MOV to MP4', href: getToolHref('/convert/mov-to-mp4') },
+      { name: 'MKV to MP4', href: getToolHref('/convert/mkv-to-mp4') },
+      { name: '4K to 1080p Downscaler', href: getToolHref('/tool/4k-to-1080p-video-downscaler') },
+      { name: 'Video to GIF', href: getToolHref('/convert/mp4-to-gif') },
+    ]
+  },
+  {
+    title: 'Images',
+    tools: [
+      { name: 'WebP Compressor', href: getToolHref('/compress/webp') },
+      { name: 'PNG Compressor', href: getToolHref('/compress/png') },
+      { name: 'JPEG Compressor', href: getToolHref('/compress/jpeg') },
+      { name: 'AVIF Compressor', href: getToolHref('/tool/compress-avif-to-100kb') },
+      { name: 'HEIC to JPG', href: getToolHref('/tool/iphone-heic-photo-to-jpg-compressor') },
+      { name: 'HEIC to PNG', href: getToolHref('/convert/heic-to-png') },
+    ]
+  },
+  {
+    title: 'Audio',
+    tools: [
+      { name: 'Audio DSP Studio', href: getToolHref('/studio/audio') },
+      { name: 'WAV to MP3', href: getToolHref('/convert/wav-to-mp3') },
+      { name: '320k to 128k MP3', href: getToolHref('/tool/320kbps-to-128kbps-mp3-compressor') },
+      { name: 'Video to MP3', href: getToolHref('/convert/mp4-to-mp3') },
+      { name: 'FLAC to MP3', href: getToolHref('/convert/flac-to-mp3') },
+      { name: 'M4A to MP3', href: getToolHref('/convert/m4a-to-mp3') },
+    ]
+  },
+  {
+    title: 'Presets',
+    tools: [
+      { name: 'Discord 25MB', href: getToolHref('/tool/discord-video-compressor-25mb') },
+      { name: 'WhatsApp 16MB', href: getToolHref('/tool/whatsapp-video-compressor-16mb') },
+      { name: 'Gmail 25MB Attachment', href: getToolHref('/tool/gmail-attachment-compressor-25mb') },
+      { name: 'Instagram Reels Video', href: getToolHref('/tool/instagram-reels-video-compressor') },
+      { name: 'X / Twitter Video', href: getToolHref('/for/twitter-video-compressor') },
+      { name: 'Zoom Recording MP4', href: getToolHref('/tool/zoom-cloud-recording-compressor-mp4') },
+    ]
+  }
+];
+---
+
+<section id="tools" class="w-full flex flex-col gap-5 p-6 sm:p-8 rounded-[24px] bg-[#050505] border border-white/10 shadow-lg">
+  <!-- Header: Title & Instant Filter -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+    <div>
+      <h2 class="text-sm font-bold text-white font-headline">
+        Media Tools
+      </h2>
+      <p class="text-xs text-neutral-400">
+        Direct compression, conversion, and optimization.
+      </p>
+    </div>
+
+    <div class="relative w-full sm:w-60">
+      <input
+        type="search"
+        id="tools-directory-search-input"
+        placeholder="Filter tools..."
+        aria-label="Filter tools"
+        class="w-full bg-black border border-white/15 rounded-full px-4 py-2 pl-9 text-xs font-mono text-white placeholder-neutral-500 focus:outline-none focus:border-white/40 transition-colors"
+      />
+      <svg class="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Compact Categories Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {categories.map((cat) => (
+      <div class="tool-cat-block flex flex-col gap-2">
+        <span class="text-xs font-mono font-medium text-neutral-400 tracking-wide uppercase">
+          {cat.title}
+        </span>
+        <div class="flex flex-col gap-1.5">
+          {cat.tools.map((tool) => (
+            <a
+              href={tool.href}
+              class="tool-compact-link px-3.5 py-2.5 rounded-full bg-white/[0.02] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/25 text-xs text-neutral-200 hover:text-white transition-all duration-150 flex items-center justify-between group"
+            >
+              <span>{tool.name}</span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-white group-hover:translate-x-0.5 transition-transform duration-150">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Empty Search Result Indicator -->
+  <div id="tools-empty-state" class="hidden py-4 text-center text-xs font-mono text-neutral-400">
+    No tools match your search.
+  </div>
+</section>
+
+<script>
+  function setupToolsFilter() {
+    const searchInput = document.getElementById('tools-directory-search-input') as HTMLInputElement | null;
+    const emptyState = document.getElementById('tools-empty-state');
+    const catBlocks = document.querySelectorAll<HTMLElement>('.tool-cat-block');
+
+    searchInput?.addEventListener('input', () => {
+      const q = searchInput.value.toLowerCase().trim();
+      let totalVisible = 0;
+
+      catBlocks.forEach((block) => {
+        let blockVisible = 0;
+        const blockLinks = block.querySelectorAll<HTMLElement>('.tool-compact-link');
+        blockLinks.forEach((link) => {
+          const text = link.textContent?.toLowerCase() || '';
+          const match = !q || text.includes(q);
+          link.style.display = match ? 'flex' : 'none';
+          if (match) {
+            blockVisible++;
+            totalVisible++;
+          }
+        });
+        block.style.display = blockVisible > 0 ? 'flex' : 'none';
+      });
+
+      if (emptyState) {
+        emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
+      }
+    });
+  }
+
+  if (typeof window !== 'undefined') {
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', setupToolsFilter)
+      : setupToolsFilter();
+    document.addEventListener('astro:page-load', setupToolsFilter);
+  }
+</script>

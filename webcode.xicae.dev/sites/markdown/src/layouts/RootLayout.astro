@@ -1,0 +1,157 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  forceTheme?: 'light' | 'dark';
+}
+
+const {
+  title = "WebCode — Fast, Modern Code Editor",
+  description = "A lightweight, modern code editor. Run Python, JavaScript, TypeScript, SQLite, and Web projects instantly with high performance.",
+  keywords = "Markdown editor, Markdown notebook",
+  ogImage = "https://markdown.xicae.dev/og-image.jpg",
+  forceTheme
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://markdown.xicae.dev').href;
+const defaultHtmlClass = forceTheme === 'light' ? 'light' : 'dark';
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://xicae.org/#organization",
+  "name": "Xicae",
+  "url": "https://xicae.org",
+  "logo": "https://webcode.xicae.dev/favicon.svg"
+};
+---
+
+<!doctype html>
+<html lang="en" class={defaultHtmlClass}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Google Site Verification & Search Engine Directives -->
+    <meta name="google-site-verification" content="MqQHyilcFbIKvO7rDTBik4ATEg0v3QpHiaigQf0tq5s" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Instant Theme & Season Hydration -->
+    <script is:inline define:vars={{ forceTheme }}>
+      try {
+        if (forceTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        } else if (forceTheme === 'dark') {
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
+        } else {
+          const match = document.cookie.match(/(?:^|; )webcode_theme=([^;]*)/);
+          const cookieTheme = match ? decodeURIComponent(match[1]) : null;
+          const localTheme = localStorage.getItem('webcode_theme');
+          const theme = cookieTheme || localTheme || 'dark';
+          if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          } else {
+            document.documentElement.classList.remove('light');
+            document.documentElement.classList.add('dark');
+          }
+        }
+
+        const savedSeason = localStorage.getItem('webcode_season') || 'full';
+        document.documentElement.dataset.season = savedSeason;
+
+        const isOled = localStorage.getItem('webcode_oled_mode') === 'true';
+        if (isOled) {
+          document.documentElement.dataset.oled = 'true';
+          document.documentElement.classList.add('oled-mode');
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Xicae" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WebCode Code Editor" />
+    <meta property="og:site_name" content="WebCode • Modern Code Editor" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImage} />
+
+    <!-- Organization Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+
+    <!-- Fonts: JetBrains Mono & Inter -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+      <!-- Ecosystem Backend Cross-Links -->
+    <link rel="related" href="https://xicae.dev/" />
+    <link rel="related" href="https://miqat.xicae.dev/" />
+    <link rel="related" href="https://compress.xicae.dev/" />
+    <link rel="related" href="https://webcode.xicae.dev/" />
+    <link rel="related" href="https://weboffice.xicae.dev/" />
+    <link rel="related" href="https://stylus.xicae.dev/" />
+    <link rel="related" href="https://webdrop.xicae.dev/" />
+    <link rel="related" href="https://api.xicae.dev/" />
+  </head>
+  <body class="bg-[#000000] text-[#ffffff] antialiased selection:bg-white/20 selection:text-white min-h-screen flex flex-col font-['Inter',-apple-system,BlinkMacSystemFont,sans-serif] overflow-x-hidden">
+    <div id="spatial-page-root" class="w-full flex-1 flex flex-col">
+      <slot />
+    </div>
+
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((reg) => {
+            const urls = [reg.active?.scriptURL, reg.installing?.scriptURL, reg.waiting?.scriptURL];
+            if (urls.some((u) => u && u.endsWith('/sw.js'))) {
+              reg.unregister().catch(() => {});
+            }
+          });
+        }).catch(() => {});
+      }
+      if ('caches' in window) {
+        caches.keys().then((keys) => {
+          keys.filter((k) => /^webcode-cache-/.test(k)).forEach((k) => caches.delete(k));
+        }).catch(() => {});
+      }
+
+      // Suppress browser PWA prompt and route install requests to Google Play Store
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+      });
+    </script>
+  </body>
+</html>

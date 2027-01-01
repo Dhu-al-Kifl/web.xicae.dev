@@ -1,0 +1,53 @@
+---
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  faqs: FaqItem[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<section 
+  class="seo-deferred-faqs space-y-4"
+  aria-labelledby="faq-section-heading"
+>
+  <div class="space-y-1">
+    <h2 id="faq-section-heading" class="text-xl sm:text-2xl font-bold text-white font-headline">
+      Frequently Asked Questions
+    </h2>
+    <p class="text-xs sm:text-sm text-[#fecdd3]/70 font-sans">
+      Technical details, format compatibility, and encoding specifications.
+    </p>
+  </div>
+
+  <div class="space-y-3">
+    {faqs.map((faq, index) => (
+      <details 
+        class="p-5 rounded-2xl bg-[#1b0710]/70 border border-rose-500/20 backdrop-blur-xl group transition-all"
+        name="tool-faq"
+        open={index === 0}
+      >
+        <summary class="font-medium text-sm text-white cursor-pointer list-none flex items-center justify-between gap-4 select-none">
+          <span class="font-headline tracking-tight">{faq.q}</span>
+          <span class="text-rose-400 text-xs transition-transform duration-200 group-open:rotate-180 shrink-0">
+            ▼
+          </span>
+        </summary>
+        <div class="mt-3 text-xs sm:text-sm text-[#fecdd3]/80 leading-relaxed font-sans pt-3 border-t border-rose-500/10">
+          {faq.a}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .seo-deferred-faqs {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 250px;
+  }
+</style>

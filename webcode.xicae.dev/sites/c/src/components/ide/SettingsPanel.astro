@@ -1,0 +1,69 @@
+---
+// SettingsPanel.astro — Clean Hardware Settings (< 85 lines, wired cleanly by settingsManager.ts)
+---
+<div id="panel-settings" class="bottom-panel-content hidden w-full h-full flex flex-col overflow-y-auto overscroll-contain p-3 text-zinc-200 no-scrollbar space-y-2.5 select-none bg-[#07080c] touch-pan-y">
+
+  <!-- Section 1: OLED Pure Black -->
+  <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+    <div>
+      <div class="text-xs font-semibold text-white">OLED Pure Black</div>
+      <div class="text-[10px] text-zinc-400">Pure #000000 black canvas</div>
+    </div>
+    <button
+      type="button"
+      id="settings-oled-toggle"
+      class="w-11 h-6 rounded-full bg-white/10 p-0.5 transition-colors cursor-pointer flex items-center touch-manipulation shrink-0"
+      aria-label="Toggle OLED Mode"
+    >
+      <div id="oled-toggle-knob" class="w-5 h-5 rounded-full bg-white transition-transform translate-x-0 shadow-sm"></div>
+    </button>
+  </div>
+
+  <!-- Section 2: Tab Indentation -->
+  <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+    <div class="flex items-center justify-between">
+      <div class="text-xs font-semibold text-white">Tab Indentation</div>
+      <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md font-bold">Spaces</span>
+    </div>
+    <div class="grid grid-cols-2 gap-2" id="tab-size-buttons">
+      <button type="button" data-tab="2" class="tab-size-btn min-h-[32px] py-1.5 rounded-xl border border-white/10 bg-white/5 text-xs font-mono hover:bg-white/10 active:scale-95 transition-all cursor-pointer touch-manipulation flex items-center justify-center">2 Spaces</button>
+      <button type="button" data-tab="4" class="tab-size-btn min-h-[32px] py-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/20 text-white text-xs font-mono font-bold active:scale-95 transition-all cursor-pointer touch-manipulation flex items-center justify-center">4 Spaces</button>
+    </div>
+    <select id="settings-tab-size" class="hidden">
+      <option value="2">2</option>
+      <option value="4" selected>4</option>
+    </select>
+  </div>
+
+  <!-- Section 3: Audio Feedback -->
+  <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+    <div>
+      <div class="text-xs font-semibold text-white">Audio Feedback</div>
+      <div class="text-[10px] text-zinc-400">Tactile clicks on actions & execution</div>
+    </div>
+    <button
+      type="button"
+      id="settings-sound-toggle"
+      class="w-11 h-6 rounded-full bg-emerald-500/80 p-0.5 transition-colors cursor-pointer flex items-center touch-manipulation shrink-0"
+      aria-label="Toggle audio clicks"
+    >
+      <div id="sound-toggle-knob" class="w-5 h-5 rounded-full bg-white transition-transform translate-x-5 shadow-sm"></div>
+    </button>
+  </div>
+
+  <!-- Section 4: Reset Workspace -->
+  <div class="p-3 rounded-2xl bg-rose-500/5 border border-rose-500/20 flex items-center justify-between">
+    <div>
+      <div class="text-xs font-bold text-rose-400">Reset Workspace</div>
+      <div class="text-[10px] text-zinc-400">Restore default root files & clear local cache</div>
+    </div>
+    <button
+      type="button"
+      id="settings-reset-btn"
+      class="min-h-[32px] px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 active:scale-95 text-rose-300 border border-rose-500/30 text-xs font-semibold transition-all cursor-pointer touch-manipulation flex items-center justify-center"
+    >
+      Reset All
+    </button>
+  </div>
+
+</div>

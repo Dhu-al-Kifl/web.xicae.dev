@@ -1,0 +1,13 @@
+{
+  "name": "build-webcode-xicae-dev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WebCode & 14 Language IDE Build Workspace",
+  "scripts": {
+    "dev": "pnpm --filter webcode dev",
+    "build": "pnpm --filter webcode build",
+    "build:ides": "bash scripts/build-ides.sh",
+    "test": "pnpm --filter webcode test"
+  }
+}

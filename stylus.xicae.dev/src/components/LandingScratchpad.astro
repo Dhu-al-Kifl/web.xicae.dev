@@ -1,0 +1,58 @@
+<div id="landingScratchpadContainer" class="w-full text-left">
+  <!-- Minimalist Pitch-Black Document Studio -->
+  <div id="landingScratchpadCanvas" class="stylus-studio-card">
+    <div class="flex items-center justify-between gap-3">
+      <h1
+        id="scratchpadTitle"
+        contenteditable="true"
+        class="text-2xl sm:text-4xl font-bold tracking-tight outline-none min-h-[1.3em] flex-1"
+        style="color: var(--stylus-ink);"
+        data-placeholder="Untitled Note"
+      >
+        Quick Note
+      </h1>
+      <span id="scStatsBadge" class="font-mono shrink-0" style="font-size: 0.7rem; line-height: 1; color: var(--stylus-ink-muted); white-space: nowrap;">
+        0 words &bull; 3 blocks
+      </span>
+    </div>
+
+    <!-- Single-Line Floating Command Strip (Zero Awkward Wrapping) -->
+    <div class="stylus-studio-dock no-scrollbar text-xs font-mono" style="color: var(--stylus-ink-secondary);">
+      <button type="button" id="scUndoBtn" class="stylus-pill-btn opacity-40" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+      <button type="button" id="scRedoBtn" class="stylus-pill-btn opacity-40" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+      <span class="stylus-dock-sep"></span>
+      <button type="button" data-sc-cmd="bold" class="sc-tool-btn stylus-pill-btn font-bold" title="Bold">B</button>
+      <button type="button" data-sc-cmd="italic" class="sc-tool-btn stylus-pill-btn italic" title="Italic">I</button>
+      <button type="button" data-sc-cmd="underline" class="sc-tool-btn stylus-pill-btn underline" title="Underline">U</button>
+      <button type="button" data-sc-cmd="strikeThrough" class="sc-tool-btn stylus-pill-btn line-through" title="Strike">S</button>
+      <button type="button" data-sc-cmd="highlight" class="sc-tool-btn stylus-pill-btn" style="color: var(--stylus-accent);" title="Highlight">HL</button>
+      <button type="button" data-sc-cmd="code" class="sc-tool-btn stylus-pill-btn" title="Inline Code">&lt;/&gt;</button>
+      <span class="stylus-dock-sep"></span>
+      <button type="button" data-sc-add="heading_2" class="sc-add-btn stylus-pill-btn">+H2</button>
+      <button type="button" data-sc-add="todo" class="sc-add-btn stylus-pill-btn">+Todo</button>
+      <button type="button" data-sc-add="bullet_list" class="sc-add-btn stylus-pill-btn">+List</button>
+      <button type="button" data-sc-add="code" class="sc-add-btn stylus-pill-btn">+Code</button>
+      <button type="button" data-sc-add="math" class="sc-add-btn stylus-pill-btn" style="color: var(--stylus-accent);">+Math</button>
+      <button type="button" data-sc-add="quote" class="sc-add-btn stylus-pill-btn">+Quote</button>
+      <span class="stylus-dock-sep"></span>
+      <button type="button" id="scGridCycleBtn" class="stylus-pill-btn" title="Paper Texture">Pure</button>
+      <button type="button" id="scFontCycleBtn" class="stylus-pill-btn" title="Font">Sans</button>
+      <button type="button" id="scCopyBtn" class="stylus-pill-btn">Copy</button>
+      <button type="button" id="scDownloadMdBtn" class="stylus-pill-btn">.md</button>
+      <button type="button" id="scClearBtn" class="stylus-pill-btn text-red-400">Clear</button>
+    </div>
+
+    <div id="scratchpadBlocks" class="space-y-2.5 flex-1 pt-1">
+      <!-- Injected by landingScratchpad.ts -->
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initLandingScratchpad } from '../scripts/editor/landingScratchpad';
+
+  const container = document.getElementById('landingScratchpadContainer');
+  if (container) {
+    initLandingScratchpad(container);
+  }
+</script>

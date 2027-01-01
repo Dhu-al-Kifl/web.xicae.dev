@@ -1,0 +1,237 @@
+---
+import HistoryVaultDrawer from '../components/HistoryVaultDrawer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+  canonical?: string;
+}
+
+const {
+  title = "Compress — Media Compression Studio",
+  description = "High-fidelity media compression and conversion studio for video, audio, and images. Fast, modern, and private.",
+  lang = "en",
+  canonical,
+} = Astro.props;
+
+const rawPath = Astro.url.pathname || '/';
+const pathWithoutLang = rawPath.replace(/^\/(es|pt|de|fr|hi|id|ar|tr|ja)(\/|$)/, '/');
+const cleanSubpath = pathWithoutLang === '/' ? '' : pathWithoutLang.replace(/\/$/, '');
+
+// Check if this page is English-only (e.g. /compress/pdf, /studio/audio, 404)
+const isEnglishOnly = cleanSubpath === '/compress/pdf' || cleanSubpath === '/studio/audio' || cleanSubpath.includes('404');
+const isToolPage = cleanSubpath.startsWith('/tool');
+
+const supportedLangs = isEnglishOnly
+  ? [{ code: "en", prefix: "" }]
+  : isToolPage
+  ? [
+      { code: "en", prefix: "" },
+      { code: "es", prefix: "/es" },
+      { code: "pt", prefix: "/pt" },
+      { code: "de", prefix: "/de" },
+      { code: "fr", prefix: "/fr" },
+      { code: "hi", prefix: "/hi" },
+      { code: "id", prefix: "/id" },
+      { code: "ar", prefix: "/ar" },
+      { code: "tr", prefix: "/tr" },
+      { code: "ja", prefix: "/ja" },
+    ]
+  : [
+      { code: "en", prefix: "" },
+      { code: "es", prefix: "/es" },
+      { code: "pt", prefix: "/pt" },
+      { code: "de", prefix: "/de" },
+      { code: "fr", prefix: "/fr" },
+      { code: "hi", prefix: "/hi" },
+    ];
+
+const alternateLanguages = supportedLangs.map(({ code, prefix }) => {
+  if (cleanSubpath === '') {
+    return {
+      code,
+      href: prefix ? `https://compress.xicae.dev${prefix}/` : 'https://compress.xicae.dev/'
+    };
+  }
+  return {
+    code,
+    href: `https://compress.xicae.dev${prefix}${cleanSubpath}`
+  };
+});
+
+const normalizedSubpath = cleanSubpath.replace(/^\/compress(?=\/|$)/, '');
+let computedCanonical: string;
+if (normalizedSubpath === '') {
+  computedCanonical = lang === 'en' ? 'https://compress.xicae.dev/' : `https://compress.xicae.dev/${lang}/`;
+} else {
+  computedCanonical = lang === 'en' ? `https://compress.xicae.dev${normalizedSubpath}` : `https://compress.xicae.dev/${lang}${normalizedSubpath}`;
+}
+const canonicalURL = canonical || computedCanonical;
+const xDefaultURL = cleanSubpath === ''
+  ? 'https://compress.xicae.dev/'
+  : `https://compress.xicae.dev${cleanSubpath}`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compress Xicae",
+  "url": "https://compress.xicae.dev",
+  "description": description,
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All modern browsers",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "High-Fidelity Media Compression",
+    "High-Performance Media Conversion",
+    "Video Transcoding: MP4, WebM, MKV, GIF",
+    "Audio Compression: MP3, WAV, AAC, FLAC, OGG",
+    "Image Compression: WebP, AVIF, JPEG, PNG, HEIC"
+  ]
+};
+---
+
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} class="dark overflow-x-hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e0407" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Compress" />
+    <title>{title}</title>
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Machine-Readable LLM Discovery for AI Overviews & Search Agents -->
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Manifest" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLM Documentation" />
+
+    <!-- Reciprocal hreflangs -->
+    {!cleanSubpath.includes('404') && alternateLanguages.map(({ code, href }) => (
+      <link rel="alternate" hreflang={code} href={href} />
+    ))}
+    {!cleanSubpath.includes('404') && !isEnglishOnly && <link rel="alternate" hreflang="x-default" href={xDefaultURL} />}
+
+    <!-- OpenGraph Card -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Compress.Xicae.Dev" />
+    <meta property="og:image" content="https://compress.xicae.dev/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://compress.xicae.dev/og-card.png" />
+
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono with Non-blocking Preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
+
+    <!-- Schema.org WebApplication JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Offline Service Worker Registration -->
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
+
+    <!-- Page-Specific Head Injections (Schemas, Preloads, Custom Metas) -->
+    <slot name="head" />
+      <!-- Ecosystem Backend Cross-Links -->
+    <link rel="related" href="https://xicae.dev/" />
+    <link rel="related" href="https://miqat.xicae.dev/" />
+    <link rel="related" href="https://compress.xicae.dev/" />
+    <link rel="related" href="https://webcode.xicae.dev/" />
+    <link rel="related" href="https://weboffice.xicae.dev/" />
+    <link rel="related" href="https://stylus.xicae.dev/" />
+    <link rel="related" href="https://webdrop.xicae.dev/" />
+    <link rel="related" href="https://api.xicae.dev/" />
+    <script src="/webmcp.js" defer></script>
+    <script>import "../mcp/connector";</script>
+  </head>
+  <body class="min-h-screen bg-black text-white antialiased selection:bg-white/20 selection:text-white flex flex-col relative font-sans overflow-x-hidden">
+    <!-- Main Viewport Layer -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+      <slot />
+    </div>
+
+    <!-- Slide-Over Global Vault Drawer -->
+    <HistoryVaultDrawer />
+
+    <!-- Toast Container -->
+    <div id="compress-toast-container" class="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none items-center sm:items-end" aria-live="polite"></div>
+
+    <script is:inline>
+      window.addEventListener('compress:toast', function (event) {
+        const detail = event.detail;
+        if (!detail || !detail.message) return;
+        const container = document.getElementById('compress-toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = 'toast-enter px-5 py-2.5 rounded-full bg-[#1b0710]/95 text-[#fff1f2] text-xs font-mono font-medium shadow-[0_8px_30px_rgba(8,2,5,0.7)] border border-rose-500/25 flex items-center gap-2.5 pointer-events-auto backdrop-blur-2xl';
+        
+        const dotColor = detail.type === 'error' ? 'bg-[#ffb4ab]' : (detail.type === 'warning' ? 'bg-[#f43f5e]' : 'bg-[#48bb78]');
+        const dotEl = document.createElement('span');
+        dotEl.className = `w-1.5 h-1.5 rounded-full ${dotColor}`;
+        const msgEl = document.createElement('span');
+        msgEl.textContent = String(detail.message ?? '');
+        toast.append(dotEl, msgEl);
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.2s ease-out';
+          setTimeout(() => toast.remove(), 200);
+        }, 2600);
+      });
+    </script>
+
+    <script>
+      import { initKeyboardShortcuts } from '../utils/keyboard-shortcuts';
+      initKeyboardShortcuts();
+    </script>
+  </body>
+</html>

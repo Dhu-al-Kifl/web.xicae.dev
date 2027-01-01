@@ -1,0 +1,120 @@
+---
+// IdeWorkbench.astro — Pure Matte-Black Unified IDE Workbench (< 130 lines)
+import EditorPanel from './EditorPanel.astro';
+import FloatingControls from './FloatingControls.astro';
+
+interface Props {
+  defaultLangId?: string;
+  defaultExtension?: string;
+  defaultCode?: string;
+  projectId?: string;
+}
+
+const { defaultLangId = 'python', defaultExtension = '.py', defaultCode = '', projectId = 'webcode' } = Astro.props;
+---
+
+<div id="desktop-workbench" class="w-screen h-screen bg-black text-zinc-100 overflow-hidden select-none relative z-0 flex flex-col" data-lang={defaultLangId} data-ext={defaultExtension} data-code={encodeURIComponent(defaultCode)} data-project={projectId}>
+
+  <!-- Fullscreen Editor & Notebook Canvas -->
+  <div class="w-full h-full flex-1 overflow-hidden relative bg-black">
+    <EditorPanel />
+  </div>
+
+  <!-- Master Floating Top Cockpit, Menu Bar, Bottom Dock & Panels -->
+  <FloatingControls />
+
+  <!-- Minimal Hidden Action Hooks (Zero Dead Bloat) -->
+  <div class="hidden" aria-hidden="true">
+    <button type="button" id="desktop-export-btn"></button>
+    <button type="button" id="desktop-share-btn"></button>
+    <button type="button" id="desktop-split-editor-btn"></button>
+    <button type="button" id="desktop-live-preview-btn"></button>
+    <button type="button" id="desktop-new-tab-btn"></button>
+    <button type="button" id="desktop-clear-output"></button>
+    <span id="status-err-count">0</span>
+    <span id="status-warn-count">0</span>
+    <span id="status-doc-stats"></span>
+    <span id="status-spaces-label">Spaces: 4</span>
+    <span id="status-lang-label"></span>
+  </div>
+
+  <!-- Matte-Black Context Menu -->
+  <div id="desktop-context-menu" class="hidden fixed bg-[#08090d] border border-white/12 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.95)] py-1.5 text-xs text-zinc-200 z-[120] w-52 select-none">
+    <button type="button" id="ctx-close-tab" class="w-full text-left px-3 py-1.5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Close Tab</span>
+      <kbd class="text-[9.5px] text-zinc-500 font-mono">⌘W</kbd>
+    </button>
+    <button type="button" id="ctx-close-others" class="w-full text-left px-3 py-1.5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Close Others</span>
+    </button>
+    <button type="button" id="ctx-close-all" class="w-full text-left px-3 py-1.5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Close All</span>
+    </button>
+    <div class="my-1 border-t border-white/[0.08]"></div>
+    <button type="button" id="ctx-copy-path" class="w-full text-left px-3 py-1.5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Copy Path</span>
+    </button>
+    <button type="button" id="ctx-history" class="w-full text-left px-3 py-1.5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Local History</span>
+      <kbd class="text-[9.5px] text-zinc-500 font-mono">⌘H</kbd>
+    </button>
+    <div class="my-1 border-t border-white/[0.08]"></div>
+    <button type="button" id="ctx-rename" class="w-full text-left px-3 py-1.5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Rename</span>
+      <kbd class="text-[9.5px] text-zinc-500 font-mono">F2</kbd>
+    </button>
+    <button type="button" id="ctx-duplicate" class="w-full text-left px-3 py-1.5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Duplicate</span>
+    </button>
+    <button type="button" id="ctx-download" class="w-full text-left px-3 py-1.5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Download</span>
+    </button>
+    <div class="my-1 border-t border-white/[0.08]"></div>
+    <button type="button" id="ctx-delete" class="w-full text-left px-3 py-1.5 hover:bg-rose-500/15 text-rose-400 flex items-center justify-between cursor-pointer transition-colors">
+      <span>Delete</span>
+      <kbd class="text-[9.5px] font-mono text-rose-400/70">Del</kbd>
+    </button>
+  </div>
+
+  <!-- Matte-Black Keyboard Shortcuts Modal -->
+  <div id="shortcuts-modal-backdrop" class="hidden fixed inset-0 bg-black/75 z-[110] flex items-center justify-center p-4 select-none">
+    <div class="w-full max-w-md bg-[#08090d] border border-white/12 rounded-3xl shadow-[0_24px_70px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col">
+      <div class="px-4 py-3.5 border-b border-white/[0.08] bg-[#0b0d13] flex items-center justify-between">
+        <h3 class="font-bold text-xs text-white tracking-tight">Keyboard Shortcuts</h3>
+        <button id="close-shortcuts-modal" class="text-zinc-400 hover:text-white text-sm font-bold cursor-pointer w-6 h-6 rounded-lg hover:bg-white/10 flex items-center justify-center">×</button>
+      </div>
+      <div class="p-4 space-y-2 text-xs text-zinc-300">
+        <div class="flex items-center justify-between py-1 border-b border-white/[0.06]"><span>Run Active Code</span> <kbd class="px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-200 font-mono text-[10.5px] border border-white/10">⌘ + Enter</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-white/[0.06]"><span>Quick Open / Commands / @Symbols</span> <kbd class="px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-200 font-mono text-[10.5px] border border-white/10">⌘ + P</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-white/[0.06]"><span>Save / Sync Local Folder</span> <kbd class="px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-200 font-mono text-[10.5px] border border-white/10">⌘ + S</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-white/[0.06]"><span>Format Document</span> <kbd class="px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-200 font-mono text-[10.5px] border border-white/10">⌥ + ⇧ + F</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-white/[0.06]"><span>New File</span> <kbd class="px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-200 font-mono text-[10.5px] border border-white/10">⌘ + N</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-white/[0.06]"><span>Toggle Files Explorer</span> <kbd class="px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-200 font-mono text-[10.5px] border border-white/10">⌘ + B</kbd></div>
+        <div class="flex items-center justify-between py-1"><span>Toggle Terminal Drawer</span> <kbd class="px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-200 font-mono text-[10.5px] border border-white/10">⌘ + J</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Matte-Black Command Palette Modal -->
+  <div id="command-palette-backdrop" class="hidden fixed inset-0 bg-black/75 z-[110] flex justify-center pt-20 px-4 select-none">
+    <div id="command-palette-modal" class="w-full max-w-xl bg-[#08090d] rounded-3xl shadow-[0_24px_70px_rgba(0,0,0,0.95)] border border-white/12 overflow-hidden flex flex-col max-h-[28rem]">
+      <div class="p-3.5 border-b border-white/[0.08] bg-[#0b0d13] flex items-center gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400 shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="palette-search-input"
+          name="palette-search"
+          type="text"
+          placeholder="Search files, '>' for commands, '@' for symbols..."
+          class="w-full text-xs sm:text-sm font-mono outline-none text-zinc-100 bg-transparent placeholder:text-zinc-500"
+          autocomplete="off"
+        />
+        <kbd class="px-2 py-0.5 rounded-md bg-white/[0.06] text-[10px] font-mono text-zinc-400 border border-white/10">ESC</kbd>
+      </div>
+      <div id="palette-results-list" class="flex-1 overflow-y-auto p-2 space-y-1 text-sm text-zinc-200 no-scrollbar">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../engine/ui/workbenchController.ts"></script>

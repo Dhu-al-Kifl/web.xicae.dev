@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ThreeBackground from '../../components/ThreeBackground.astro';
+import UniversalDropzone from '../../components/UniversalDropzone.astro';
+import AudioStudioView from '../../components/studio/AudioStudioView.astro';
+import Footer from '../../components/Footer.astro';
+import { generateSoftwareAppSchema, generateHowToSchema, generateFaqSchema } from '../../utils/schema-generator';
+import '../../styles/global.css';
+
+const currentUrl = 'https://compress.xicae.dev/studio/audio';
+const title = 'Audio Studio & Compressor — Normalize, Trim & Convert (WAV, MP3)';
+const description = 'Professional Audio Studio: Trim waveform, normalize loudness to -0.17 dBFS, adjust master volume, and downmix stereo to mono online with precision.';
+
+const appSchema = generateSoftwareAppSchema({
+  name: 'Audio DSP Studio',
+  url: currentUrl,
+  description
+});
+
+const howToSteps = [
+  { name: 'Drop Audio File', text: 'Select or drag your MP3, WAV, M4A, or FLAC track into the studio.' },
+  { name: 'Adjust Parameters', text: 'Pick bitrate profile, normalize loudness (-0.17 dBFS), or scrub crop points on the waveform.' },
+  { name: 'Export & Audition', text: 'Preview in real time and download your optimized audio.' }
+];
+
+const howToSchema = generateHowToSchema({
+  name: 'How to trim, normalize, and compress audio files',
+  description,
+  steps: howToSteps
+});
+
+const faqs = [
+  {
+    q: 'What audio edits are supported?',
+    a: 'Trim waveforms, normalize loudness to -0.17 dBFS, adjust gain, and downmix stereo to mono in one pass.'
+  },
+  {
+    q: 'What is loudness normalization (-0.17 dBFS)?',
+    a: 'It scales audio peaks safely to -0.17 dBFS, preventing clipping and distortion across phones and streaming feeds.'
+  },
+  {
+    q: 'Do I need an account or desktop software?',
+    a: 'No accounts, no installs. Drop your track, tune the output, and download.'
+  }
+];
+
+const faqSchema = generateFaqSchema(faqs);
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <ThreeBackground />
+  <Header />
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 relative z-10">
+    <!-- Breadcrumb & Header -->
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <nav class="flex items-center gap-1.5 text-xs font-mono text-[#a1a1aa]">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <a href="/#tools" class="hover:text-white transition-colors">Studio</a>
+          <span>/</span>
+          <span class="text-[#10B981] uppercase font-bold">Audio</span>
+        </nav>
+
+        <a
+          href="/"
+          class="flex items-center gap-1.5 text-xs font-mono text-[#a1a1aa] hover:text-[#ffffff] transition-colors group cursor-pointer"
+        >
+          <span class="group-hover:-translate-x-0.5 transition-transform">←</span>
+          <span>Upload another file</span>
+        </a>
+      </div>
+
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-headline">
+          Audio Compressor & Studio
+        </h1>
+        <p class="text-xs sm:text-sm text-[#a1a1aa] mt-1 max-w-2xl leading-relaxed">
+          Trim, normalize volume, and compress MP3, WAV, M4A, and FLAC tracks directly online.
+        </p>
+
+        <!-- Direct Specifications Grid for AI Overviews & Search Snippets -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3">
+          <div class="p-3 rounded-xl bg-[#09090b]/60 border border-white/5">
+            <span class="text-[10px] font-mono text-[#a1a1aa] uppercase block">Input Formats</span>
+            <span class="text-xs font-mono font-bold text-[#ffffff]">MP3, WAV, M4A, FLAC</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#09090b]/60 border border-white/5">
+            <span class="text-[10px] font-mono text-[#a1a1aa] uppercase block">Target Bitrates</span>
+            <span class="text-xs font-mono font-bold text-white">64k – 320k CBR/VBR</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#09090b]/60 border border-white/5">
+            <span class="text-[10px] font-mono text-[#a1a1aa] uppercase block">Data Privacy</span>
+            <span class="text-xs font-mono font-bold text-emerald-400">100% In-Browser</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#09090b]/60 border border-white/5">
+            <span class="text-[10px] font-mono text-[#a1a1aa] uppercase block">Audio DSP</span>
+            <span class="text-xs font-mono font-bold text-[#10B981]">True Peak Normalize</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropzone Studio -->
+    <UniversalDropzone
+      title="Drop your audio track here"
+      subtitle="Supports MP3, WAV, M4A, FLAC, and OGG. Fast audio processing."
+      accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac"
+      showPresets={false}
+    />
+
+    <!-- Dedicated Audio DSP Studio View -->
+    <AudioStudioView />
+
+    <!-- Visual How-To Guide (Matches Schema) -->
+    <section class="rounded-2xl bg-[#09090b]/60 border border-white/5 p-5 flex flex-col gap-3 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+      <h2 class="text-xs font-mono font-bold tracking-wider text-[#10B981] uppercase">
+        How to Trim, Normalize & Compress Audio
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {howToSteps.map((step, idx) => (
+          <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col gap-1.5 text-xs">
+            <span class="text-xs font-mono font-bold text-[#10B981]">0{idx + 1}. {step.name}</span>
+            <p class="text-[#a1a1aa] leading-relaxed">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="rounded-2xl bg-[#09090b]/60 border border-white/5 p-5 flex flex-col gap-3 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+      <h2 class="text-xs font-mono font-bold tracking-wider text-[#10B981] uppercase">
+        Frequently Asked Questions
+      </h2>
+      <div class="flex flex-col gap-2.5">
+        {faqs.map((faq) => (
+          <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
+            <h3 class="text-xs sm:text-sm font-semibold text-white">{faq.q}</h3>
+            <p class="text-xs text-[#a1a1aa] leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Official Compliant Footer -->
+    <Footer lang="en" />
+  </main>
+</Layout>
