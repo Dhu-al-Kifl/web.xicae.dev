@@ -1,0 +1,131 @@
+---
+// SettingsSleepQuietSection.astro
+// Afternoon nap scheduling, morning wake-up and quiet mosque mode
+// Strictly follows < 300 Lines Rule
+---
+
+<section class="bg-transparent border-t border-white/[0.06] px-0 pt-4 pb-2 space-y-4">
+  <div class="flex items-center gap-2.5 pb-3 border-b border-white/[0.08]">
+    <span class="text-xl">😴</span>
+    <div>
+      <h3 class="text-sm sm:text-base font-bold text-[#FFFFFF]">Sleep, Nap &amp; Quiet Hours</h3>
+      <p class="text-xs text-[#A1A1AA]">Automated naps between prayers and quiet mode during mosque attendance</p>
+    </div>
+  </div>
+
+  <div class="space-y-4 text-xs">
+    <!-- Afternoon Nap Timer -->
+    <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-3">
+      <div class="flex items-center justify-between">
+        <label class="flex items-center gap-2 cursor-pointer font-bold text-sm text-[#FFFFFF]">
+          <input
+            type="checkbox"
+            id="nap-enabled"
+            checked
+            class="w-4 h-4 rounded text-[#10B981] accent-[#10B981] bg-black border-white/20"
+          />
+          <span>😴 Afternoon Nap Timer</span>
+        </label>
+      </div>
+      <p class="text-[11px] text-[#A1A1AA]">Rest during the afternoon and wake up automatically before your next prayer</p>
+
+      <div class="space-y-2.5">
+        <select
+          id="nap-mode"
+          class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white outline-none focus:border-[#10B981]"
+        >
+          <option value="before_prayer">Wake me up before the next prayer</option>
+          <option value="duration">Fixed sleep duration (timer)</option>
+        </select>
+
+        <div id="nap-prayer-wrap" class="flex flex-wrap items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/5">
+          <span>Wake me</span>
+          <input
+            type="number"
+            id="nap-before-prayer"
+            value="25"
+            min="5"
+            max="90"
+            class="w-14 bg-white/10 rounded-lg px-2 py-1 text-center text-white font-bold outline-none"
+          />
+          <span>mins before</span>
+          <select id="nap-target-prayer" class="bg-black border border-white/15 rounded-lg px-2 py-1 text-white">
+            <option value="asr">Asr</option>
+            <option value="maghrib">Maghrib</option>
+            <option value="isha">Isha</option>
+            <option value="dhuhr">Dhuhr</option>
+          </select>
+        </div>
+
+        <div id="nap-duration-wrap" class="hidden flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/5">
+          <span>Nap for exactly</span>
+          <input
+            type="number"
+            id="nap-duration"
+            value="30"
+            min="5"
+            max="180"
+            class="w-16 bg-white/10 rounded-lg px-2 py-1 text-center text-white font-bold outline-none"
+          />
+          <span>minutes total</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Morning / Night Wake-Up -->
+    <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-3">
+      <label class="flex items-center gap-2 cursor-pointer font-bold text-sm text-[#FFFFFF]">
+        <input
+          type="checkbox"
+          id="night-enabled"
+          checked
+          class="w-4 h-4 rounded text-[#10B981] accent-[#10B981] bg-black border-white/20"
+        />
+        <span>🌌 Morning / Night Wake-Up</span>
+      </label>
+      <p class="text-[11px] text-[#A1A1AA]">Smart alarm calculated from Fajr so you can wake up relaxed before dawn</p>
+
+      <div class="flex flex-wrap items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/5">
+        <span>Wake me up</span>
+        <input
+          type="number"
+          id="night-minutes"
+          value="45"
+          min="10"
+          max="120"
+          class="w-14 bg-white/10 rounded-lg px-2 py-1 text-center text-white font-bold outline-none"
+        />
+        <span>mins before Fajr</span>
+        <select id="night-type" class="ml-auto bg-black border border-white/15 rounded-lg px-2 py-1 text-white">
+          <option value="loud">Loud alarm</option>
+          <option value="soft">Soft sound</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Quiet Mosque Mode -->
+    <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-3">
+      <div class="flex items-center justify-between">
+        <label class="flex items-center gap-2 cursor-pointer font-bold text-sm text-[#FFFFFF]">
+          <input
+            type="checkbox"
+            id="mosque-enabled"
+            checked
+            class="w-4 h-4 rounded text-[#10B981] accent-[#10B981] bg-black border-white/20"
+          />
+          <span>🕌 Quiet Mosque Mode (Do Not Disturb)</span>
+        </label>
+      </div>
+      <p class="text-[11px] text-[#A1A1AA]">Automatically mutes phone ringtones during congregational prayers</p>
+
+      <div class="flex items-center justify-between gap-2 bg-black/40 p-3 rounded-xl border border-white/5">
+        <span>Keep silent for:</span>
+        <select id="mosque-duration" class="bg-black border border-white/15 rounded-lg px-3 py-1 text-white">
+          <option value="15">15 minutes after prayer call</option>
+          <option value="20">20 minutes after prayer call</option>
+          <option value="30">30 minutes after prayer call</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>

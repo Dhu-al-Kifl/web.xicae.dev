@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+
+const title = "Privacy Policy • Miqat";
+const description = "Privacy Policy for Miqat. Learn how we handle astronomical calculations, location data, and privacy standards.";
+---
+
+<Layout title={title} description={description} canonicalPath="/privacy">
+  <Header />
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <nav class="text-xs text-stone-500 flex items-center gap-2 font-mono-tech">
+      <a href="/" class="hover:text-oasis-emerald">Miqat</a>
+      <span>/</span>
+      <span class="text-stone-900 font-bold">Privacy Policy</span>
+    </nav>
+
+    <div class="rounded-3xl border border-white/[0.08] bg-white p-6 sm:p-10 space-y-6">
+      <div class="space-y-2 border-b border-white/[0.08] pb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">Privacy Policy</h1>
+        <p class="text-xs text-stone-500 font-mono-tech">Last Updated: October 2026 • Effective Date: October 2026</p>
+      </div>
+
+      <div class="space-y-4 text-sm text-stone-700 leading-relaxed">
+        <h2 class="text-xl font-bold text-stone-900 pt-2">1. Overview</h2>
+        <p>At <strong>Miqat</strong> ("we", "our"), we provide accurate astronomical calculations, prayer times, and Qibla direction. This Privacy Policy outlines how your technical preferences and location parameters are utilized.</p>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">2. Geolocation and Device GPS Data</h2>
+        <p>When you grant permission for Miqat to access your device's geolocation (GPS):</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Coordinates are used to compute accurate prayer times and Qibla bearings for your location.</li>
+          <li>Your coordinates may be cached locally in your browser's <code>localStorage</code> to provide instant prayer schedules on subsequent visits.</li>
+          <li>You may reset or clear your location at any time by selecting a manual preset city from the location menu.</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">3. Local Storage and Preferences</h2>
+        <p>Miqat utilizes standard browser <code>localStorage</code> to remember your interface preferences, selected calculation method, regional calendar adjustments, and digital counter counts.</p>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">4. GDPR & CCPA Compliance</h2>
+        <p>You have the right to request information regarding any personal data we process or request its deletion. For any questions or inquiries, please contact our administrative team at <a href="mailto:care@xicae.com" class="text-oasis-emerald font-mono-tech underline">care@xicae.com</a>.</p>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">5. Contact Information</h2>
+        <p>If you have any questions regarding this Privacy Policy, please contact us at: <a href="mailto:care@xicae.com" class="text-oasis-emerald font-mono-tech underline">care@xicae.com</a> or visit <a href="https://xicae.com" class="text-oasis-emerald underline">xicae.com</a>.</p>
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,207 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import CalendarGrid from '../../components/CalendarGrid.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import '../../styles/global.css';
+
+const title = "Hijri Calendar 1448 • Islamic Calendar 2026-2027 with Holidays & White Days | Miqat";
+const description = "Complete 1448 AH Islamic Lunar Calendar with exact Gregorian dates, Sacred Months, Ayyam al-Beed fasting days, Ramadan 1448 dates, Eid al-Fitr, and Eid al-Adha.";
+
+const ISLAMIC_HOLIDAYS_1448 = [
+  { nameEn: "Islamic New Year (1 Muharram 1448)", nameAr: "رأس السنة الهجرية", dateGreg: "16 June 2026", type: "Milestone" },
+  { nameEn: "Day of Ashura (10 Muharram 1448)", nameAr: "يوم عاشوراء", dateGreg: "25 June 2026", type: "Sunnah Fast" },
+  { nameEn: "Mawlid an-Nabi (12 Rabi' al-Awwal 1448)", nameAr: "المولد النبوي الشريف", dateGreg: "26 August 2026", type: "Milestone" },
+  { nameEn: "Isra and Mi'raj (27 Rajab 1448)", nameAr: "الإسراء والمعراج", dateGreg: "5 January 2027", type: "Sacred Event" },
+  { nameEn: "1st of Ramadan 1448 (Fasting Begins)", nameAr: "أول أيام شهر رمضان المبارك", dateGreg: "8 February 2027", type: "Obligatory Fast" },
+  { nameEn: "Laylat al-Qadr (Night of Power)", nameAr: "ليلة القدر المباركة", dateGreg: "5 March 2027", type: "Sacred Night" },
+  { nameEn: "Eid al-Fitr (1 Shawwal 1448)", nameAr: "عيد الفطر المبارك", dateGreg: "10 March 2027", type: "Major Holiday" },
+  { nameEn: "Day of Arafah (9 Dhu al-Hijjah 1448)", nameAr: "يوم عرفة - الحج الأكبر", dateGreg: "16 May 2027", type: "Sunnah Fast / Hajj" },
+  { nameEn: "Eid al-Adha (10 Dhu al-Hijjah 1448)", nameAr: "عيد الأضحى المبارك", dateGreg: "17 May 2027", type: "Major Holiday" },
+];
+---
+
+<Layout title={title} description={description} canonicalPath="/hijri-calendar">
+  <Header />
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-10 space-y-10">
+    
+    <!-- Hero Banner -->
+    <div class="relative rounded-[32px] sm:rounded-[40px] border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-6 sm:p-10 backdrop-blur-md overflow-hidden text-center sm:text-left text-white">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-radial from-emerald-500/15 via-transparent to-transparent blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-sans font-bold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Standard Hijri Calendar (1448 AH)</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-sans tracking-tight">
+            Hijri Calendar 1448 AH
+          </h1>
+          <p class="font-arabic text-xl sm:text-2xl text-amber-400 font-bold mt-1">
+            التَّقْوِيمُ الهِجْرِيُّ الشَّرِيف ١٤٤٨ هـ
+          </p>
+        </div>
+
+        <div class="text-center sm:text-right">
+          <div class="text-xs font-mono-tech text-slate-400 uppercase">Gregorian Companion</div>
+          <div class="text-lg sm:text-xl font-bold font-mono-tech text-amber-400 mt-0.5">2026 – 2027 CE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Today's Live Active Date & Today Jump Banner -->
+    <div class="rounded-2xl sm:rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-4 sm:p-6 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 text-center sm:text-left">
+        <span class="text-3xl sm:text-4xl">📅</span>
+        <div>
+          <div class="flex items-center gap-2 justify-center sm:justify-start">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <p class="text-[10px] sm:text-xs uppercase font-mono-tech tracking-wider text-emerald-400 font-bold">TODAY'S OFFICIAL ISLAMIC DATE</p>
+          </div>
+          <p id="cal-page-today-text" class="text-base sm:text-lg md:text-xl font-extrabold text-white font-sans mt-0.5">
+            Loading today's date...
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/islamic-date-today" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-bold text-white transition-all">
+          Date Details →
+        </a>
+      </div>
+    </div>
+
+    <!-- The Interactive Calendar Grid Component -->
+    <div id="calendar-grid-section">
+      <CalendarGrid />
+    </div>
+
+    <!-- Major Islamic Holidays & Holy Dates Table for 1448 AH -->
+    <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-6 sm:p-8 space-y-6 text-white">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold font-sans text-white">
+            Major Islamic Holidays & Events (1448 AH)
+          </h2>
+          <p class="text-xs text-slate-400 font-sans">
+            Key milestones, sacred days, and recommended fasts for the Islamic year 1448.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-mono-tech font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          ★ 1448 AH HOLIDAYS
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-sans">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400 uppercase tracking-wider font-mono-tech text-[10px]">
+              <th class="py-3 px-4">Event Name</th>
+              <th class="py-3 px-4 font-arabic text-sm">المناسبة</th>
+              <th class="py-3 px-4">Estimated Gregorian Date</th>
+              <th class="py-3 px-4">Type</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            {ISLAMIC_HOLIDAYS_1448.map(h => (
+              <tr class="hover:bg-white/[0.04] transition-colors">
+                <td class="py-3.5 px-4 font-bold text-white">{h.nameEn}</td>
+                <td class="py-3.5 px-4 font-arabic text-sm text-emerald-400 font-semibold">{h.nameAr}</td>
+                <td class="py-3.5 px-4 font-mono-tech text-slate-300">{h.dateGreg}</td>
+                <td class="py-3.5 px-4">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-bold bg-white/10 text-slate-200 border border-white/15">
+                    {h.type}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sacred Months & Sunnah Fasting Guide -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black border border-white/10 space-y-3 text-white">
+        <div class="flex items-center gap-2 text-amber-400">
+          <span class="text-2xl">⭐</span>
+          <h3 class="text-lg font-bold font-sans text-white">The Four Sacred Months (الأشهر الحرم)</h3>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          As stated in Surah At-Tawbah (9:36), Allah ordained four sacred months in which fighting and injustice are strictly forbidden:
+        </p>
+        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-5 font-mono-tech">
+          <li><strong>Muharram (1st month)</strong> - Includes the 10th of Muharram (Day of Ashura).</li>
+          <li><strong>Rajab (7th month)</strong> - Sacred lone month of reflection and Isra & Mi'raj.</li>
+          <li><strong>Dhu al-Qi'dah (11th month)</strong> - Preparation period preceding Hajj.</li>
+          <li><strong>Dhu al-Hijjah (12th month)</strong> - Month of Hajj, Day of Arafah, and Eid al-Adha.</li>
+        </ul>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black border border-white/10 space-y-3 text-white">
+        <div class="flex items-center gap-2 text-emerald-400">
+          <span class="text-2xl">⚪</span>
+          <h3 class="text-lg font-bold font-sans text-white">White Days (أيام البيض) & Sunnah Fasts</h3>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          The Messenger of Allah ﷺ encouraged regular voluntary fasting on:
+        </p>
+        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-5 font-mono-tech">
+          <li><strong>Ayyam al-Beed (13th, 14th, 15th)</strong> - The luminous days when the full moon shines brightest.</li>
+          <li><strong>Mondays & Thursdays</strong> - Days when deeds are presented before Allah.</li>
+          <li><strong>6 Days of Shawwal</strong> - Recommended after Eid al-Fitr for reward of a whole year.</li>
+          <li><strong>9th of Dhu al-Hijjah</strong> - Fast of the Day of Arafah expiates sins of two years.</li>
+        </ul>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function() {
+        const textEl = document.getElementById('cal-page-today-text');
+        if (!textEl) return;
+
+        const hijriMonths = [
+          "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
+          "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban",
+          "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
+        ];
+
+        function refresh() {
+          const now = new Date();
+          let offset = 0;
+          try {
+            const s = localStorage.getItem('miqat-offset');
+            if (s !== null) offset = parseInt(s, 10) || 0;
+          } catch (e) {}
+
+          const greg = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+          let hDay = null, hMonth = null, hYear = null;
+          try {
+            const target = new Date(now.getTime() + offset * 86400000);
+            const fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
+            for (const p of fmt.formatToParts(target)) {
+              if (p.type === 'day') hDay = p.value;
+              if (p.type === 'month') hMonth = parseInt(p.value, 10);
+              if (p.type === 'year') hYear = p.value;
+            }
+          } catch (e) {}
+
+          if (hDay && hMonth) {
+            const m = hijriMonths[hMonth - 1] || '';
+            textEl.textContent = `${greg} • ${hDay} ${m} ${hYear || '1448'} AH`;
+          } else {
+            textEl.textContent = greg;
+          }
+        }
+
+        refresh();
+        window.addEventListener('miqat:offset-change', refresh);
+      })();
+    </script>
+
+  </main>
+
+  <LocationModal />
+</Layout>

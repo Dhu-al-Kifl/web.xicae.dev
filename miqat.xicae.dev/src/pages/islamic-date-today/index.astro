@@ -1,0 +1,231 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import '../../styles/global.css';
+
+const title = "Islamic Date Today 2026 • Today Hijri Date in Arabic & English | Miqat";
+const description = "What is the Islamic date today? View today's verified Hijri date in classical Arabic calligraphy and English transliteration using verified astronomical lunar calculations.";
+---
+
+<Layout title={title} description={description} canonicalPath="/islamic-date-today">
+  <Header />
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    
+    <!-- Large Focused Hero with Instant Answer Above The Fold -->
+    <div class="relative rounded-[36px] sm:rounded-[48px] border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-8 sm:p-12 overflow-hidden text-center space-y-6 backdrop-blur-md">
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-radial from-emerald-500/15 via-transparent to-transparent blur-3xl"></div>
+
+      <!-- Live Sync Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-sans font-bold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>LIVE LUNAR SYNC • 1448 AH</span>
+      </div>
+
+      <h1 class="text-xs uppercase tracking-widest font-mono-tech text-slate-400 font-bold">
+        TODAY'S OFFICIAL ISLAMIC (HIJRI) DATE
+      </h1>
+
+      <!-- Giant Arabic Calligraphy Line -->
+      <div
+        id="today-arabic-date"
+        class="font-arabic text-5xl sm:text-7xl md:text-8xl font-bold text-amber-400 py-2 leading-tight drop-"
+        style="direction: rtl;"
+      >
+        جَارٍ الحِسَاب...
+      </div>
+
+      <!-- English Transliteration -->
+      <div
+        id="today-english-date"
+        class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight"
+      >
+        Calculating Hijri Date...
+      </div>
+
+      <!-- Gregorian Context -->
+      <div
+        id="today-gregorian-date"
+        class="text-sm sm:text-base font-mono-tech text-slate-300"
+      >
+        --
+      </div>
+
+      <!-- Quick Action Controls & Sighting Adjuster -->
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="copy-today-date-btn"
+          type="button"
+          class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+        >
+          <span>📋</span>
+          <span>Copy Date</span>
+        </button>
+
+        <button
+          id="share-today-date-btn"
+          type="button"
+          class="px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+        >
+          <span>📤</span>
+          <span>Share Date</span>
+        </button>
+
+        <!-- Moon Sighting Offset -->
+        <div class="flex items-center gap-1.5 bg-black/40 p-1.5 rounded-full border border-white/10 text-xs font-mono-tech">
+          <span class="px-2 text-slate-400 text-[11px] font-bold uppercase">Sighting:</span>
+          <button id="offset-minus" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full hover:bg-white/15 text-slate-300 font-bold flex items-center justify-center cursor-pointer transition-colors active:scale-95 text-xs">-1</button>
+          <span id="offset-value" class="px-2 font-bold text-amber-400 text-sm">0</span>
+          <button id="offset-plus" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full hover:bg-white/15 text-slate-300 font-bold flex items-center justify-center cursor-pointer transition-colors active:scale-95 text-xs">+1</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigation to Other Tools -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <a
+        href="/prayer-times"
+        class="p-5 rounded-3xl bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black border border-white/10 hover:border-emerald-500/40 transition-all space-y-1 text-center group"
+      >
+        <span class="text-2xl">🕌</span>
+        <h3 class="font-bold text-sm text-white group-hover:text-emerald-300">Daily Prayer Times</h3>
+        <p class="text-xs text-slate-400">View today's Fajr, Dhuhr, Asr, Maghrib & Isha</p>
+      </a>
+
+      <a
+        href="/qibla"
+        class="p-5 rounded-3xl bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black border border-white/10 hover:border-amber-500/40 transition-all space-y-1 text-center group"
+      >
+        <span class="text-2xl">🕋</span>
+        <h3 class="font-bold text-sm text-white group-hover:text-amber-300">Qibla Direction</h3>
+        <p class="text-xs text-slate-400">Live GPS compass pointer to Holy Kaaba</p>
+      </a>
+
+      <a
+        href="/islamic-date-converter"
+        class="p-5 rounded-3xl bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black border border-white/10 hover:border-emerald-500/40 transition-all space-y-1 text-center group"
+      >
+        <span class="text-2xl">🔄</span>
+        <h3 class="font-bold text-sm text-white group-hover:text-emerald-300">Date Converter</h3>
+        <p class="text-xs text-slate-400">Convert any Gregorian date to Hijri</p>
+      </a>
+    </div>
+
+    <!-- Frequently Asked Questions -->
+    <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-bold text-white">Frequently Asked Questions</h2>
+      
+      <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div>
+          <h3 class="font-bold text-white">When does an Islamic day begin?</h3>
+          <p class="mt-1 text-slate-400">Unlike the Gregorian calendar which changes at midnight, the Islamic day starts at <strong class="text-emerald-300">sunset (Maghrib)</strong>. Therefore, Friday evening in the Islamic calendar begins immediately when the sun sets on Thursday.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-white">Why might the date differ by 1 day in my country?</h3>
+          <p class="mt-1 text-slate-400">The Islamic calendar follows the physical sighting of the young crescent moon. Because of geographic location and cloud cover, some countries see the moon a day after others. Use the <strong class="text-amber-300">-1 / 0 / +1</strong> buttons above to align with your local mosque.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <LocationModal />
+
+  <script>
+    import { getHijriDate } from '../../utils/islamic-engine.js';
+
+    let currentOffset = 0;
+    try {
+      currentOffset = parseInt(localStorage.getItem('miqat-offset') || localStorage.getItem('miqat-moon-offset') || '0', 10);
+    } catch (e) {}
+
+    function renderDate() {
+      const h = getHijriDate(new Date(), { offsetDays: currentOffset });
+      
+      const arEl = document.getElementById('today-arabic-date');
+      const enEl = document.getElementById('today-english-date');
+      const grEl = document.getElementById('today-gregorian-date');
+      const offEl = document.getElementById('offset-value');
+
+      if (arEl) arEl.textContent = h.hijriFormattedAr;
+      if (enEl) enEl.textContent = h.hijriFormattedEn;
+      if (grEl) {
+        const now = new Date();
+        grEl.textContent = `Gregorian: ${now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
+      }
+      if (offEl) offEl.textContent = (currentOffset > 0 ? '+' : '') + currentOffset;
+    }
+
+    renderDate();
+
+    function setOffset(newOffset: number) {
+      currentOffset = newOffset;
+      try {
+        localStorage.setItem('miqat-offset', String(currentOffset));
+        localStorage.setItem('miqat-moon-offset', String(currentOffset));
+      } catch (e) {}
+      renderDate();
+      window.dispatchEvent(new CustomEvent('miqat:offset-change', { detail: { offset: currentOffset } }));
+    }
+
+    document.getElementById('offset-plus')?.addEventListener('click', () => {
+      if (currentOffset < 2) {
+        setOffset(currentOffset + 1);
+      }
+    });
+
+    document.getElementById('offset-minus')?.addEventListener('click', () => {
+      if (currentOffset > -2) {
+        setOffset(currentOffset - 1);
+      }
+    });
+
+    // Listen for offset changes from Header or other components
+    window.addEventListener('miqat:offset-change', (e: any) => {
+      const val = e.detail?.offset;
+      if (typeof val === 'number' && val !== currentOffset) {
+        currentOffset = val;
+        renderDate();
+      }
+    });
+
+    // Cross-tab synchronization
+    window.addEventListener('storage', (e: StorageEvent) => {
+      if (e.key === 'miqat-offset' && e.newValue !== null) {
+        currentOffset = parseInt(e.newValue, 10) || 0;
+        renderDate();
+      }
+    });
+
+    document.getElementById('copy-today-date-btn')?.addEventListener('click', () => {
+      const en = document.getElementById('today-english-date')?.textContent || '';
+      const ar = document.getElementById('today-arabic-date')?.textContent || '';
+      navigator.clipboard?.writeText(`${en} • ${ar} | miqat.xicae.dev`).then(() => {
+        window.dispatchEvent(new CustomEvent('miqat:toast', { detail: { message: 'Copied Islamic Date!' } }));
+      }).catch(() => {
+        window.dispatchEvent(new CustomEvent('miqat:toast', { detail: { message: 'Clipboard unavailable.' } }));
+      });
+    });
+
+    document.getElementById('share-today-date-btn')?.addEventListener('click', async () => {
+      const en = document.getElementById('today-english-date')?.textContent || '';
+      const ar = document.getElementById('today-arabic-date')?.textContent || '';
+      const gr = document.getElementById('today-gregorian-date')?.textContent || '';
+      const text = `📅 Today's Islamic Date:\n${en}\n${ar}\n${gr}\n\nLive verified on Miqat: https://miqat.xicae.dev/islamic-date-today`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Today's Islamic Date • Miqat",
+            text: text,
+            url: "https://miqat.xicae.dev/islamic-date-today"
+          });
+        } catch (_) {}
+      } else {
+        const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+        window.open(waUrl, '_blank');
+      }
+    });
+  </script>
+</Layout>

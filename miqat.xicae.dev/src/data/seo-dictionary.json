@@ -1,0 +1,914 @@
+{
+  "en": {
+    "langCode": "en",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Fajr",
+      "sunrise": "Sunrise",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha"
+    },
+    "titleTemplate": "Prayer Times in {city}, {country} • Daily Namaz Timing | Miqat",
+    "descTemplate": "Verified Islamic prayer times in {city} ({country}) today: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha. Qibla compass bearing {qibla}°, high-accuracy solar ephemeris.",
+    "heading": "Prayer Times in {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "About Islamic Prayer Times in {city}",
+    "faqHeading": "Frequently Asked Questions about Prayer Times in {city}",
+    "otherCitiesHeading": "Prayer Times in Other Major Cities",
+    "communityText": "Prayer times in {city} ({country}) are calculated according to the astronomical sun position and the {method} method. Fajr begins at true dawn, Dhuhr at solar transit, Asr when shadow conditions are fulfilled, Maghrib immediately at sunset (marking Iftar), and Isha at nightfall.",
+    "faqs": [
+      {
+        "q": "What time is Fajr in {city} today?",
+        "a": "Fajr time in {city} begins at astronomical dawn when morning light appears on the eastern horizon, calculated via the {method} standard. The live exact time is displayed on the prayer card above."
+      },
+      {
+        "q": "What time are Sehri and Iftar in {city} today?",
+        "a": "Sehri (Suhoor) ends immediately at the start of Fajr dawn. Iftar begins at the exact sunset time (Maghrib). Miqat displays a real-time countdown to both fasting boundaries."
+      },
+      {
+        "q": "What is the exact Qibla direction from {city}?",
+        "a": "The Qibla compass bearing from {city} towards the Holy Kaaba in Makkah is {qibla}°. You can use Miqat live GPS Qibla Finder for real-time sensor compass guidance."
+      },
+      {
+        "q": "Which prayer calculation method is used in {city}?",
+        "a": "Prayer times in {city} are calculated using the {method} standard, which is officially recognized by Islamic authorities in {country}."
+      },
+      {
+        "q": "How is Asr prayer time calculated in {city}?",
+        "a": "Asr prayer begins when the shadow of an object equals its length plus midday shadow (Standard Shafi/Maliki/Hanbali) or twice its length (Hanafi juristic standard)."
+      }
+    ]
+  },
+  "id": {
+    "langCode": "id",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Subuh",
+      "sunrise": "Terbit",
+      "dhuhr": "Dzuhur",
+      "asr": "Ashar",
+      "maghrib": "Maghrib",
+      "isha": "Isya"
+    },
+    "titleTemplate": "Jadwal Sholat {city}, {country} Hari Ini & Arah Kiblat | Miqat",
+    "descTemplate": "Jadwal sholat akurat di {city} ({country}) hari ini: Subuh, Terbit, Dzuhur, Ashar, Maghrib, Isya. Arah kiblat {qibla}°, jadwal imsakiyah, dan hitungan mundur live.",
+    "heading": "Jadwal Sholat {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Panduan Waktu Sholat di {city}",
+    "faqHeading": "Pertanyaan Umum Seputar Jadwal Sholat di {city}",
+    "otherCitiesHeading": "Jadwal Sholat di Kota-Kota Lain",
+    "communityText": "Jadwal sholat untuk wilayah {city} ({country}) dihitung secara otomatis menggunakan posisi astronomis matahari dan standar {method}. Waktu Subuh menandai akhir waktu imsak/sahur, Dzuhur saat matahari condong ke barat, Ashar saat bayangan memanjang, Maghrib saat matahari terbenam sempurna (waktu buka puasa), dan Isya saat mega merah hilang.",
+    "faqs": [
+      {
+        "q": "Jam berapa waktu Subuh di {city} hari ini?",
+        "a": "Waktu Subuh di {city} dimulai tepat saat fajar shadiq terbit di ufuk timur, dihitung sesuai standar {method}. Waktu akurat langsung tertera pada kartu jadwal di atas."
+      },
+      {
+        "q": "Kapan waktu imsak dan buka puasa di {city}?",
+        "a": "Waktu imsak berakhir saat masuk waktu Subuh, dan waktu buka puasa (Iftar) dimulai tepat saat adzan Maghrib berkumandang. Miqat menyediakan countdown live menuju waktu buka puasa di {city}."
+      },
+      {
+        "q": "Berapa derajat arah kiblat dari {city}?",
+        "a": "Arah kiblat dari {city} menuju Ka’bah di Makkah al-Mukarramah adalah {qibla}° dari arah utara searah jarum jam. Anda dapat membuka fitur Qibla Finder di Miqat untuk kompas langsung."
+      },
+      {
+        "q": "Metode hisab apa yang digunakan di {city}?",
+        "a": "Perhitungan jadwal sholat di {city} menggunakan standar hisab {method} yang diakui resmi di {country}."
+      },
+      {
+        "q": "Bagaimana penentuan waktu Ashar di {city}?",
+        "a": "Waktu Ashar dimulai saat panjang bayangan suatu benda sama dengan tinggi benda tersebut ditambah bayangan saat tengah hari (Mazhab Syafi’i yang umum di Indonesia)."
+      }
+    ]
+  },
+  "ar": {
+    "langCode": "ar",
+    "isRtl": true,
+    "prayers": {
+      "fajr": "الفجر",
+      "sunrise": "الشروق",
+      "dhuhr": "الظهر",
+      "asr": "العصر",
+      "maghrib": "المغرب",
+      "isha": "العشاء"
+    },
+    "titleTemplate": "مواقيت الصلاة في {city}، {country} اليوم والقبلة | ميقات",
+    "descTemplate": "مواقيت الصلاة الدقيقة اليوم في {city} ({country}): الفجر، الشروق، الظهر، العصر، المغرب، العشاء. اتجاه القبلة {qibla}°، إمساكية رمضان والعد التنازلي المباشر.",
+    "heading": "مواقيت الصلاة في {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "حول مواقيت الصلاة في {city}",
+    "faqHeading": "الأسئلة الشائعة حول أوقات الصلاة في {city}",
+    "otherCitiesHeading": "مواقيت الصلاة في المدن الرئيسية الأخرى",
+    "communityText": "يتم احتساب مواقيت الصلاة في {city} ({country}) وفقاً للإحداثيات الجغرافية وزوايا ميل الشمس الفلكية بالاعتماد على معيار {method}. يبدأ وقت الفجر بطلوع الفجر الصادق، والظهر بزوال الشمس، والعصر بصيرورة ظل الشيء مثله، والمغرب بغروب كامل قرص الشمس (وقت الإفطار للصائمين)، والعشاء بمغيب الشفق الأحمر.",
+    "faqs": [
+      {
+        "q": "متى يحين موعد أذان الفجر في {city} اليوم؟",
+        "a": "يبدأ وقت صلاة الفجر في {city} مع طلوع الفجر الصادق وفق حسابات {method}. الوقت الدقيق معروض مباشرة في بطاقة الصلاة أعلاه."
+      },
+      {
+        "q": "ما هو وقت الإمساك والإفطار في {city}؟",
+        "a": "ينتهي وقت السحور والإمساك بدخول وقت الفجر، ويكون موعد الإفطار مع غروب الشمس تماماً بدخول وقت المغرب. يوفر ميقات عداً تنازلياً دقيقاً لوقت الإفطار."
+      },
+      {
+        "q": "ما هو اتجاه القبلة من {city} نحو الكعبة المشرفة؟",
+        "a": "اتجاه القبلة في {city} هو {qibla}° باتجاه الكعبة المشرفة في مكة المكرمة. يمكنك استخدام بوصلة ميقات لتحديد الاتجاه عبر الجوال."
+      },
+      {
+        "q": "ما هي طريقة الحساب المعتمدة في {city}؟",
+        "a": "تعتمد أوقات الصلاة في {city} على معيار {method} المعتمد لدى الهيئات الإسلامية في {country}."
+      },
+      {
+        "q": "كيف يُحسب وقت صلاة العصر في {city}؟",
+        "a": "يبدأ وقت صلاة العصر عند وصول طول ظل الشاخص إلى طوله الأصلي مضافاً إليه ظل الزوال (حسب الجمهور) أو مثليه (وفق المذهب الحنفي)."
+      }
+    ]
+  },
+  "ur": {
+    "langCode": "ur",
+    "isRtl": true,
+    "prayers": {
+      "fajr": "فجر",
+      "sunrise": "طلوع آفتاب",
+      "dhuhr": "ظہر",
+      "asr": "عصر",
+      "maghrib": "مغرب",
+      "isha": "عشاء"
+    },
+    "titleTemplate": "{city} میں نماز کے اوقات، {country} • آج کا ٹائم ٹیبل | میقات",
+    "descTemplate": "{city} ({country}) میں آج کے مصدقہ نماز کے اوقات: فجر، طلوع آفتاب، ظہر، عصر، مغرب، عشاء۔ قبلہ رخ {qibla}°، سحر و افطار کا وقت اور لائیو کاؤنٹ ڈاؤن۔",
+    "heading": "{city} میں نماز کے اوقات",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "{city} میں اسلامی نماز کے اوقات کی تفصیلات",
+    "faqHeading": "{city} میں نماز کے اوقات کے متعلق عام سوالات",
+    "otherCitiesHeading": "دیگر اہم شہروں میں نماز کے اوقات",
+    "communityText": "{city} ({country}) میں نماز کے اوقات کا تعین فلکیاتی زاویوں اور {method} کے مطابق کیا گیا ہے۔ فجر کا وقت صبح صادق سے، ظہر کا وقت زوال آفتاب کے بعد، عصر کا وقت سایہ دگنا یا ایک مثل ہونے پر، مغرب کا وقت غروب آفتاب کے فوراً بعد (افطار کا وقت)، اور عشاء کا وقت شفق کے غائب ہونے پر شروع ہوتا ہے۔",
+    "faqs": [
+      {
+        "q": "آج {city} میں فجر کی نماز کا وقت کیا ہے؟",
+        "a": "{city} میں فجر کا وقت صبح صادق کے طلوع ہونے پر شروع ہوتا ہے جو کہ {method} کے اصولوں کے مطابق اخذ کیا گیا ہے۔ لائیو وقت اوپر کارڈ میں درج ہے۔"
+      },
+      {
+        "q": "{city} میں سحری اور افطاری کا وقت کیا ہے؟",
+        "a": "سحری کا وقت فجر کی اذان کے آغاز کے ساتھ ختم ہو جاتا ہے، اور افطار کا وقت غروب آفتاب یعنی مغرب کے وقت شروع ہوتا ہے۔"
+      },
+      {
+        "q": "{city} سے قبلہ کا رخ کس طرف ہے؟",
+        "a": "{city} سے مکہ مکرمہ کی سمت قبلہ کا زاویہ {qibla}° درجے ہے۔ آپ موبائل کمپاس کے لیے میقات کا قبلہ فائنڈر استعمال کر سکتے ہیں۔"
+      },
+      {
+        "q": "{city} میں نماز کے اوقات کا کون سا طریقہ استعمال ہوتا ہے؟",
+        "a": "{city} میں نماز کے اوقات {method} کے مصدقہ معیار کے مطابق فلکیاتی اصولوں پر طے کیے جاتے ہیں۔"
+      },
+      {
+        "q": "{city} میں عصر کی نماز کا وقت کب شروع ہوتا ہے؟",
+        "a": "حنفی فقہ کے مطابق عصر کا وقت اس وقت شروع ہوتا ہے جب سائے کا طول شے کے اصل سائے سے دو گنا ہو جائے، جبکہ شافعی کے مطابق ایک گنا ہونے پر شروع ہوتا ہے۔"
+      }
+    ]
+  },
+  "tr": {
+    "langCode": "tr",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "İmsak",
+      "sunrise": "Güneş",
+      "dhuhr": "Öğle",
+      "asr": "İkindi",
+      "maghrib": "Akşam",
+      "isha": "Yatsı"
+    },
+    "titleTemplate": "{city} Namaz Vakitleri & Ezan Saatleri Bugün | Miqat",
+    "descTemplate": "{city} ({country}) için bugünkü doğru namaz vakitleri: İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı. Kıble yönü {qibla}°, iftar ve sahur sayacı.",
+    "heading": "{city} Namaz Vakitleri",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "{city} Namaz Vakitleri Hakkında Bilgiler",
+    "faqHeading": "{city} Ezan ve Namaz Vakitleri Sıkça Sorulan Sorular",
+    "otherCitiesHeading": "Diğer Önemli Şehirlerde Namaz Vakitleri",
+    "communityText": "{city} ({country}) namaz vakitleri ve ezan saatleri, hassas güneş astronomi parametreleri ve {method} yöntemiyle hesaplanır. İmsak sahurun bitişini, Akşam ise gün batımıyla birlikte iftar saatini gösterir.",
+    "faqs": [
+      {
+        "q": "{city} için imsak ve sabah namazı vakti ne zaman?",
+        "a": "{city} imsak vakti tan yerinin ağarmasıyla başlar ve {method} kriterlerine göre belirlenir. Güncel saat yukarıdaki tabloda yer almaktadır."
+      },
+      {
+        "q": "{city} için iftar ve sahur saatleri kaçta?",
+        "a": "Sahur vakti imsak ile sona erer, iftar vakti ise akşam ezanı ile başlar. Miqat üzerinde canlı iftara kalan süre sayacını takip edebilirsiniz."
+      },
+      {
+        "q": "{city} kıble yönü kaç derecedir?",
+        "a": "{city} merkezinden Kabe-i Muazzama yönü {qibla}° pusula açısındadır. Telefonunuzun sensörüyle Miqat Kıble Bulucu üzerinden yönünüzü bulabilirsiniz."
+      },
+      {
+        "q": "{city} namaz vakti hesaplama yöntemi nedir?",
+        "a": "{city} namaz vakitleri {method} standartlarına ve resmi astronomik ufuk parametrelerine göre hesaplanmaktadır."
+      },
+      {
+        "q": "{city} ikindi namazı vakti nasıl hesaplanır?",
+        "a": "İkindi vakti, bir nesnenin gölgesi öğle vaktindeki gölgesine ek olarak kendi boyuna (Cumhur) veya iki katına (Hanefi asr-ı sani) ulaştığında girer."
+      }
+    ]
+  },
+  "bn": {
+    "langCode": "bn",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "ফজর",
+      "sunrise": "সূর্যোদয়",
+      "dhuhr": "যোহর",
+      "asr": "আসর",
+      "maghrib": "মাগরিব",
+      "isha": "ইশা"
+    },
+    "titleTemplate": "{city} নামাজের সময়সূচী ও কিবলা দিক | Miqat",
+    "descTemplate": "{city} ({country}) আজকের নামাজের সঠিক সময়সূচী: ফজর, সূর্যোদয়, যোহর, আসর, মাগরিব, ইশা। কিবলা {qibla}°, সেহরি ও ইফতারের সময় এবং লাইভ কাউন্টডাউন।",
+    "heading": "{city} নামাজের সময়সূচী",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "{city} নামাজের সময় ও পদ্ধতি",
+    "faqHeading": "{city} নামাজের সময়সূচী সম্পর্কে সাধারণ প্রশ্নাবলী",
+    "otherCitiesHeading": "অন্যান্য প্রধান শহরের নামাজের সময়",
+    "communityText": "{city} ({country}) অঞ্চলের প্রতিদিনের পাঁচ ওয়াক্ত নামাজের সময়সূচী সৌর হিসাব এবং {method} পদ্ধতির ভিত্তিতে নির্ধারিত হয়। ফজর শুরু হয় সুবহে সাদেকের সময়, মাগরিব সূর্যাস্তের সাথে সাথে (ইফতারের সময়), এবং ইশা রাতের অন্ধকারের সাথে শুরু হয়।",
+    "faqs": [
+      {
+        "q": "{city} আজ ফজরের নামাজের সময় কখন?",
+        "a": "{city} সুবহে সাদেকের উদয়ের সাথে ফজরের ওয়াক্ত শুরু হয়। সঠিক সময় উপরের তালিকায় প্রদর্শিত হচ্ছে।"
+      },
+      {
+        "q": "{city} সেহরি ও ইফতারের সময়সূচি কী?",
+        "a": "সুবহে সাদেকের শুরুতে সেহরির শেষ সময় এবং সূর্যাস্তের সাথে সাথে মাগরিবের ওয়াক্তে ইফতারের সময় শুরু হয়।"
+      },
+      {
+        "q": "{city} থেকে কিবলার সঠিক দিক কোনটি?",
+        "a": "{city} থেকে পবিত্র কাবার দিক হলো {qibla}° ডিগ্রি। আপনি Miqat এর কিবলা কম্পাস ব্যবহার করে সঠিক দিক নির্ণয় করতে পারেন।"
+      },
+      {
+        "q": "{city} নামাজের সময়সূচী কোন পদ্ধতিতে গণনা করা হয়?",
+        "a": "{city} নামাজের সময় {method} এর স্বীকৃত ইসলামিক পদ্ধতির ভিত্তিতে সৌর বিজ্ঞানের মাধ্যমে গণনা করা হয়।"
+      },
+      {
+        "q": "{city} আসরের নামাজের সময় কখন শুরু হয়?",
+        "a": "হানাফী মাযহাব অনুযায়ী কোনো বস্তুর ছায়া তার মূল ছায়া বাদে দ্বিগুণ হলে আসর শুরু হয়, এবং অন্যান্য মাযহাবে এক গুণ হলে শুরু হয়।"
+      }
+    ]
+  },
+  "fr": {
+    "langCode": "fr",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Fajr",
+      "sunrise": "Chourouk",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Icha"
+    },
+    "titleTemplate": "Horaires de Prière à {city}, {country} & Qibla | Miqat",
+    "descTemplate": "Heures de prières précises à {city} ({country}) aujourd’hui: Fajr, Chourouk, Dhuhr, Asr, Maghrib, Icha. Direction de la Qibla {qibla}°, calendrier et compte à rebours live.",
+    "heading": "Horaires de Prière à {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "À propos des heures de prière à {city}",
+    "faqHeading": "Foire aux Questions sur la Prière à {city}",
+    "otherCitiesHeading": "Horaires de prière dans d’autres villes",
+    "communityText": "Les horaires de prière pour {city} ({country}) sont calculés en temps réel en fonction des coordonnées solaires exactes et de la méthode {method}. Le Fajr marque la fin du Suhur, le Dhuhr le passage au zénith, le Maghrib le coucher du soleil (heure de l’Iftar), et l’Icha la tombée de la nuit.",
+    "faqs": [
+      {
+        "q": "À quelle heure est la prière du Fajr à {city} aujourd’hui?",
+        "a": "L’heure du Fajr à {city} correspond à l’aube astronomique calculée selon l’angle de la méthode {method}. L’horaire précis en temps réel est affiché ci-dessus."
+      },
+      {
+        "q": "Quelles sont les heures de Suhur et d’Iftar à {city}?",
+        "a": "Le jeûne commence à l’heure du Fajr (fin du Suhur) et la rupture du jeûne (Iftar) a lieu exactement au coucher du soleil à l’heure du Maghrib."
+      },
+      {
+        "q": "Quelle est la direction de la Qibla depuis {city}?",
+        "a": "L’azimut de la Qibla depuis {city} en direction de la Mecque est de {qibla}°. Utilisez le Qibla Finder de Miqat pour vous orienter directement avec votre smartphone."
+      },
+      {
+        "q": "Quelle méthode de calcul astronomique est utilisée à {city}?",
+        "a": "Les horaires à {city} sont calculés selon le standard {method}, reconnu par les principales instances musulmanes en {country}."
+      },
+      {
+        "q": "Comment est calculée l’heure de la prière de l’Asr à {city}?",
+        "a": "L’Asr commence lorsque l’ombre d’un objet devient égale à sa taille plus l’ombre méridienne (école Shafi/Maliki/Hanbali) ou le double (école Hanafi)."
+      }
+    ]
+  },
+  "ru": {
+    "langCode": "ru",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Фаджр",
+      "sunrise": "Восход",
+      "dhuhr": "Зухр",
+      "asr": "Аср",
+      "maghrib": "Магриб",
+      "isha": "Иша"
+    },
+    "titleTemplate": "Время намаза в {city}, {country} на сегодня • Расписание | Miqat",
+    "descTemplate": "Точное время намаза в {city} ({country}) на сегодня: Фаджр, Восход, Зухр, Аср, Магриб, Иша. Направление киблы {qibla}°, расписание сухура и ифтара.",
+    "heading": "Время намаза в {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Расписание и время намаза в {city}",
+    "faqHeading": "Часто задаваемые вопросы о времени намаза в {city}",
+    "otherCitiesHeading": "Время намаза в других городах",
+    "communityText": "Время намаза в {city} ({country}) рассчитывается по астрономическим формулам положения солнца и стандарту {method}. Фаджр наступает с первыми признаками рассвета, Зухр — в истинный полдень, Аср — по длине тени, Магриб — с полным заходом солнца (время ифтара), Иша — с наступлением ночи.",
+    "faqs": [
+      {
+        "q": "Во сколько начинается утренний намаз Фаджр в {city} сегодня?",
+        "a": "Время намаза Фаджр в {city} начинается с истинным рассветом по расчёту {method}. Точное время отображается в интерактивной таблице выше."
+      },
+      {
+        "q": "Во сколько наступает сухур и ифтар в {city}?",
+        "a": "Сухур (время приема пищи перед постом) завершается с наступлением Фаджра. Ифтар (разговение) начинается в момент захода солнца при наступлении времени Магриб."
+      },
+      {
+        "q": "Каково направление киблы из {city}?",
+        "a": "Направление на священную Каабу в Мекке из {city} составляет {qibla}° по компасу. Вы можете использовать компас киблы Miqat на телефоне."
+      },
+      {
+        "q": "Какой метод расчета используется для {city}?",
+        "a": "Расписание рассчитывается по признанному стандарту {method} с учетом точных географических координат {city}."
+      },
+      {
+        "q": "Как определяется время намаза Аср в {city}?",
+        "a": "Время Асра наступает, когда длина тени предмета равна его высоте плюс полуденная тень (стандартное правило) или в два раза превышает ее (по ханафитскому мазхабу)."
+      }
+    ]
+  },
+  "de": {
+    "langCode": "de",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Fadschr",
+      "sunrise": "Sonnenaufgang",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Ischa"
+    },
+    "titleTemplate": "Gebetszeiten {city}, {country} heute • Gebetskalender | Miqat",
+    "descTemplate": "Genaue islamische Gebetszeiten in {city} ({country}) heute: Fadschr, Sonnenaufgang, Dhuhr, Asr, Maghrib, Ischa. Qibla-Richtung {qibla}°, Iftar und Fastenzeiten.",
+    "heading": "Gebetszeiten in {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Über die Gebetszeiten in {city}",
+    "faqHeading": "Häufig gestellte Fragen zu Gebetszeiten in {city}",
+    "otherCitiesHeading": "Gebetszeiten in weiteren Städten",
+    "communityText": "Die Gebetszeiten für {city} ({country}) werden nach präzisen astronomischen Sonnenkoordinaten und der Berechnungsmethode {method} ermittelt. Fadschr beginnt mit der Morgendämmerung (Ende des Sahur), Dhuhr am Mittag, Asr am Nachmittag, Maghrib bei Sonnenuntergang (Iftar) und Ischa bei Nachteinbruch.",
+    "faqs": [
+      {
+        "q": "Wann ist das Morgengebet (Fadschr) in {city} heute?",
+        "a": "Das Fadschr-Gebet in {city} beginnt mit der astronomischen Morgendämmerung gemäß {method}. Die exakte Uhrzeit finden Sie oben auf der Gebetskarte."
+      },
+      {
+        "q": "Wann sind Sahur und Iftar in {city}?",
+        "a": "Das Sahur (Fastenbeginn) endet mit Beginn des Fadschr-Gebets. Das Fastenbrechen (Iftar) erfolgt pünktlich zum Sonnenuntergang mit dem Maghrib-Gebet."
+      },
+      {
+        "q": "Wie lautet die genaue Qibla-Richtung von {city}?",
+        "a": "Die Gebetsrichtung (Qibla) von {city} zur Kaaba in Mekka beträgt {qibla}° im Uhrzeigersinn von Norden. Nutzen Sie den Live-Qibla-Finder auf Miqat."
+      },
+      {
+        "q": "Welche Berechnungsmethode wird in {city} verwendet?",
+        "a": "Für {city} wird der Standard {method} verwendet, der von islamischen Verbänden in {country} anerkannt ist."
+      },
+      {
+        "q": "Wie wird die Zeit für das Asr-Gebet in {city} berechnet?",
+        "a": "Das Asr-Gebet beginnt, wenn der Schatten eines Gegenstandes seiner Höhe plus dem Mittagsschatten entspricht (Standard / Schafiitisch) bzw. dem Doppelten (Hanafitisch)."
+      }
+    ]
+  },
+  "ms": {
+    "langCode": "ms",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Subuh",
+      "sunrise": "Syuruk",
+      "dhuhr": "Zohor",
+      "asr": "Asar",
+      "maghrib": "Maghrib",
+      "isha": "Isyak"
+    },
+    "titleTemplate": "Waktu Solat {city}, {country} Hari Ini & Arah Kiblat | Miqat",
+    "descTemplate": "Waktu solat tepat di {city} ({country}) hari ini: Subuh, Syuruk, Zohor, Asar, Maghrib, Isyak. Arah kiblat {qibla}°, jadual imsakiah dan kiraan detik langsung.",
+    "heading": "Waktu Solat {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Panduan Waktu Solat di {city}",
+    "faqHeading": "Soalan Lazim Mengenai Waktu Solat di {city}",
+    "otherCitiesHeading": "Waktu Solat di Bandar-bandar Lain",
+    "communityText": "Jadual waktu solat bagi kawasan {city} ({country}) dikira menggunakan perkiraan astronomi kedudukan matahari dan piawaian {method}. Waktu Subuh menandakan berakhirnya waktu sahur, Zohor ketika matahari tergelincir, Asar apabila bayang memanjang, Maghrib ketika matahari terbenam sepenuhnya (waktu berbuka puasa), dan Isyak apabila hilang mega merah.",
+    "faqs": [
+      {
+        "q": "Pukul berapa waktu Subuh di {city} hari ini?",
+        "a": "Waktu Subuh di {city} bermula tepat apabila fajar sadiq terbit di ufuk timur, dikira mengikut piawaian {method}. Waktu rasmi dipaparkan pada kad di atas."
+      },
+      {
+        "q": "Bilakah waktu imsak dan berbuka puasa di {city}?",
+        "a": "Waktu imsak berakhir apabila masuk waktu Subuh, dan waktu berbuka puasa bermula tepat saat azan Maghrib berkumandang. Miqat menyediakan hitungan detik langsung ke waktu berbuka."
+      },
+      {
+        "q": "Berapa darjah arah kiblat dari {city}?",
+        "a": "Arah kiblat dari {city} ke Kaabah di Makkah al-Mukarramah ialah {qibla}° mengikut arah jam dari utara. Anda boleh menggunakan kompas Qibla Finder di Miqat."
+      },
+      {
+        "q": "Apakah kaedah hisab yang digunakan di {city}?",
+        "a": "Perkiraan waktu solat di {city} menggunakan piawaian {method} yang disahkan secara rasmi di {country}."
+      },
+      {
+        "q": "Bagaimanakah penentuan waktu Asar di {city}?",
+        "a": "Waktu Asar bermula apabila panjang bayang sesuatu objek menyamai ketinggian asalnya ditambah bayang rembang (Mazhab Syafi’i)."
+      }
+    ]
+  },
+  "fa": {
+    "langCode": "fa",
+    "isRtl": true,
+    "prayers": {
+      "fajr": "اذان صبح",
+      "sunrise": "طلوع آفتاب",
+      "dhuhr": "اذان ظهر",
+      "asr": "عصر",
+      "maghrib": "اذان مغرب",
+      "isha": "عشاء"
+    },
+    "titleTemplate": "اوقات شرعی {city}، {country} امروز • اذان و قبله | میقات",
+    "descTemplate": "اوقات شرعی دقیق در {city} ({country}) امروز: اذان صبح، طلوع آفتاب، ظهر، عصر، مغرب و عشاء. جهت قبله {qibla}°، زمان سحر و افطار و شمارش معکوس زنده.",
+    "heading": "اوقات شرعی {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "درباره اوقات شرعی و اذان در {city}",
+    "faqHeading": "سوالات متداول درباره اوقات شرعی در {city}",
+    "otherCitiesHeading": "اوقات شرعی در سایر شهرهای مهم",
+    "communityText": "اوقات شرعی در {city} ({country}) بر اساس محاسبات دقیق خورشیدی و استاندارد {method} تعیین می‌شود. اذان صبح همزمان با فجر صادق، ظهر هنگام زوال خورشید، مغرب با ناپدید شدن سرخی مشرق، و عشاء در تاریکی شب آغاز می‌گردد.",
+    "faqs": [
+      {
+        "q": "امروز اذان صبح در {city} چه ساعتی است؟",
+        "a": "وقت اذان صبح در {city} با طلوع فجر صادق بر اساس معیار {method} محاسبه شده است. زمان دقیق در جدول بالا درج شده است."
+      },
+      {
+        "q": "زمان سحر و افطار در {city} چه ساعتی است؟",
+        "a": "سحر با اذان صبح به پایان می‌رسد و افطار همزمان با اذان مغرب آغاز می‌شود."
+      },
+      {
+        "q": "جهت قبله از {city} به کدام سمت است؟",
+        "a": "زاویه جهت قبله از {city} به سمت مکه مکرمه {qibla}° درجه است."
+      }
+    ]
+  },
+  "ha": {
+    "langCode": "ha",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Asubahi",
+      "sunrise": "Fitowar Rana",
+      "dhuhr": "Azahar",
+      "asr": "La'asar",
+      "maghrib": "Magariba",
+      "isha": "Lisha"
+    },
+    "titleTemplate": "Lokutan Sallah a {city}, {country} Yau & Alkibla | Miqat",
+    "descTemplate": "Cikakkun lokutan sallah a {city} ({country}) a yau: Asubahi, Fitowar Rana, Azahar, La'asar, Magariba, da Lisha. Alkibla {qibla}°, lokacin Sahur da Bude Baki.",
+    "heading": "Lokutan Sallah a {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Bayanin Lokutan Sallah a {city}",
+    "faqHeading": "Tambayoyin da Aka Fi Yi Game da Sallah a {city}",
+    "otherCitiesHeading": "Lokutan Sallah a Wasu Manyan Garuruwa",
+    "communityText": "Ana lissafa lokutan sallah a {city} ({country}) bisa tsarin lissafin ilimin taurari da tsarin {method}. Asubahi na farawa daga ketowar alfijir, Azahar da tsakar rana, Magariba da faduwar rana, Lisha kuma idan duhu ya bayyana.",
+    "faqs": [
+      {
+        "q": "Wani lokaci ne Asubahi a {city} yau?",
+        "a": "Lokacin Asubahi a {city} yana farawa ne daga ketowar alfijir bisa tsarin {method}."
+      },
+      {
+        "q": "Wani lokaci ne Sahur da Bude baki a {city}?",
+        "a": "Sahur yana karewa a lokacin Asubahi, kuma bude baki (Iftar) yana farawa ne da faduwar rana wato Magariba."
+      },
+      {
+        "q": "Ina ne alkibla daga {city}?",
+        "a": "Alkawarin alkibla daga {city} zuwa dakin Ka'aba a Makkah shine digiri {qibla}°."
+      }
+    ]
+  },
+  "sw": {
+    "langCode": "sw",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Alfajiri",
+      "sunrise": "Kuchomoza Jua",
+      "dhuhr": "Adhuhuri",
+      "asr": "Alasiri",
+      "maghrib": "Magharibi",
+      "isha": "Ishaa"
+    },
+    "titleTemplate": "Nyakati za Swala {city}, {country} Leo & Mwelekeo wa Qibla | Miqat",
+    "descTemplate": "Nyakati sahihi za swala huko {city} ({country}) leo: Alfajiri, Mawio, Adhuhuri, Alasiri, Magharibi, na Ishaa. Mwelekeo wa Qibla {qibla}°, nyakati za daku na futari.",
+    "heading": "Nyakati za Swala {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Kuhusu Nyakati za Swala huko {city}",
+    "faqHeading": "Maswali Yanayoulizwa Sana Kuhusu Swala {city}",
+    "otherCitiesHeading": "Nyakati za Swala katika Miji Mingine",
+    "communityText": "Nyakati za swala kwa {city} ({country}) huhesabiwa kwa mienendo sahihi ya jua na viwango vya {method}. Alfajiri huanza wakati pambazuko linapoonekana, na Magharibi wakati wa kuzama kwa jua.",
+    "faqs": [
+      {
+        "q": "Swala ya Alfajiri ni saa ngapi {city} leo?",
+        "a": "Alfajiri huko {city} huanza mapema alfajiri kulingana na viwango vya {method}."
+      },
+      {
+        "q": "Saa ya daku na futari ni lini {city}?",
+        "a": "Daku humalizika wakati wa kuingia Alfajiri na futari huanza rasmi wakati wa Magharibi jua linapozama."
+      },
+      {
+        "q": "Mwelekeo wa Qibla kutoka {city} ni ngapi?",
+        "a": "Mwelekeo wa Qibla kuelekea Al-Kaaba Tukufu huko Makka ni nyuzi {qibla}°."
+      }
+    ]
+  },
+  "ps": {
+    "langCode": "ps",
+    "isRtl": true,
+    "prayers": {
+      "fajr": "سپېده چاود (فجر)",
+      "sunrise": "لمر خاته",
+      "dhuhr": "ماسپښین",
+      "asr": "مازیګر",
+      "maghrib": "ماښام",
+      "isha": "ماسخوتن"
+    },
+    "titleTemplate": "په {city}، {country} کې د لمانځه وختونه نن او د قبلې لوری | میقات",
+    "descTemplate": "په {city} ({country}) کې د نن ورځې د لمانځه کره وختونه: فجر، لمر خاته، ماسپښین، مازیګر، ماښام، او ماسخوتن. د قبلې رخ {qibla}°، د پېشلمي او روژه ماتي وختونه.",
+    "heading": "په {city} کې د لمانځه وختونه",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "په {city} کې د لمانځه د وختونو په اړه معلومات",
+    "faqHeading": "په {city} کې د لمانځه په اړه عامې پوښتنې",
+    "otherCitiesHeading": "په نورو مهمو ښارونو کې د لمانځه وختونه",
+    "communityText": "په {city} ({country}) کې د لمانځه وختونه د لمر د دقیق فلکي موقعیت او د {method} د معیارونو پر بنسټ ټاکل کېږي.",
+    "faqs": [
+      {
+        "q": "نن په {city} کې د سهار د لمانځه وخت کله دی؟",
+        "a": "د سهار د لمانځه وخت په {city} کې د رښتیني سباوون سره سم پیلېږي."
+      },
+      {
+        "q": "له {city} څخه قبله په کوم لوري ده؟",
+        "a": "له {city} څخه د کعبې شریفي لوری {qibla}° درجې دی."
+      }
+    ]
+  },
+  "pa": {
+    "langCode": "pa",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "ਫਜਰ / فجر",
+      "sunrise": "ਸੂਰਜ ਚੜ੍ਹਨਾ / طلوع آفتاب",
+      "dhuhr": "ਜ਼ੁਹਰ / ظہر",
+      "asr": "ਅਸਰ / عصر",
+      "maghrib": "ਮਗ਼ਰਿਬ / مغرب",
+      "isha": "ਇਸ਼ਾ / عشاء"
+    },
+    "titleTemplate": "{city}, {country} ਵਿੱਚ ਨਮਾਜ਼ ਦੇ ਵਕਤ ਅੱਜ • ਕ਼ਿਬਲਾ ਦਿਸ਼ਾ | Miqat",
+    "descTemplate": "{city} ({country}) ਵਿੱਚ ਅੱਜ ਦੇ ਨਮਾਜ਼ ਦੇ ਸਹੀ ਵਕਤ: ਫਜਰ, ਜ਼ੁਹਰ, ਅਸਰ, ਮਗ਼ਰਿਬ ਅਤੇ ਇਸ਼ਾ। ਕ਼ਿਬਲਾ {qibla}°, ਸਹਿਰੀ ਤੇ ਇਫਤਾਰ ਦਾ ਵਕਤ।",
+    "heading": "{city} ਵਿੱਚ ਨਮਾਜ਼ ਦੇ ਵਕਤ",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "{city} ਵਿੱਚ ਨਮਾਜ਼ ਦੇ ਵਕਤਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ",
+    "faqHeading": "{city} ਨਮਾਜ਼ ਬਾਰੇ ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ",
+    "otherCitiesHeading": "ਹੋਰ ਵੱਡੇ ਸ਼ਹਿਰਾਂ ਵਿੱਚ ਨਮਾਜ਼ ਦੇ ਵਕਤ",
+    "communityText": "{city} ({country}) ਵਿੱਚ ਨਮਾਜ਼ ਦੇ ਵਕਤ ਸੂਰਜ ਦੀ ਸਥਿਤੀ ਅਤੇ {method} ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਤੈਅ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।",
+    "faqs": [
+      {
+        "q": "{city} ਵਿੱਚ ਫਜਰ ਦੀ ਨਮਾਜ਼ ਦਾ ਵਕਤ ਕਦੋਂ ਹੈ?",
+        "a": "ਫਜਰ ਦਾ ਵਕਤ ਸੁਬਹ ਸਾਦਿਕ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।"
+      },
+      {
+        "q": "{city} ਤੋਂ ਕ਼ਿਬਲਾ ਕਿਹੜੇ ਪਾਸੇ ਹੈ?",
+        "a": "{city} ਤੋਂ ਕ਼ਿਬਲੇ ਦਾ ਕੋਣ {qibla}° ਡਿਗਰੀ ਹੈ।"
+      }
+    ]
+  },
+  "uz": {
+    "langCode": "uz",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Bomdod",
+      "sunrise": "Quyosh",
+      "dhuhr": "Peshin",
+      "asr": "Asr",
+      "maghrib": "Shom",
+      "isha": "Xufton"
+    },
+    "titleTemplate": "{city}, {country} Namoz Vaqtlari Bugun & Qibla Yo‘nalishi | Miqat",
+    "descTemplate": "{city} ({country}) bo‘yicha bugungi aniq namoz vaqtlari: Bomdod, Quyosh, Peshin, Asr, Shom, Xufton. Qibla {qibla}°, saharlik va iftorlik vaqtlari.",
+    "heading": "{city} Namoz Vaqtlari",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "{city} shahridagi namoz vaqtlari haqida",
+    "faqHeading": "{city} namoz vaqtlari bo‘yicha ko‘p beriladigan savollar",
+    "otherCitiesHeading": "Boshqa yirik shaharlarda namoz vaqtlari",
+    "communityText": "{city} ({country}) uchun namoz vaqtlari astronomik quyosh harakati va {method} standarti asosida hisoblanadi.",
+    "faqs": [
+      {
+        "q": "{city} shahrida bugun Bomdod vaqti qachon?",
+        "a": "Bomdod vaqti tong yorishishi bilan {method} qoidasi asosida boshlanadi."
+      },
+      {
+        "q": "{city} shahridan Qibla yo‘nalishi qanday?",
+        "a": "{city} shahridan Makkayi Mukarramadagi Ka'baga bo‘lgan yo‘nalish {qibla}° darajani tashkil etadi."
+      }
+    ]
+  },
+  "kk": {
+    "langCode": "kk",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Таң",
+      "sunrise": "Күн",
+      "dhuhr": "Бесін",
+      "asr": "Екінті",
+      "maghrib": "Ақшам",
+      "isha": "Құптан"
+    },
+    "titleTemplate": "{city}, {country} Намаз Уақыттары Бүгін & Құбыла | Miqat",
+    "descTemplate": "{city} ({country}) қаласындағы бүгінгі намаз кестесі: Таң, Күн, Бесін, Екінті, Ақшам, Құптан. Құбыла бағыты {qibla}°, сәресі мен ауызашар уақыты.",
+    "heading": "{city} Намаз Уақыттары",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "{city} қаласындағы намаз уақыттары туралы",
+    "faqHeading": "{city} намаз уақыттарына қатысты сұрақтар",
+    "otherCitiesHeading": "Басқа ірі қалалардағы намаз уақыттары",
+    "communityText": "{city} ({country}) қаласының намаз кестесі астрономиялық күн қозғалысына және {method} стандартына сәйкес дәл есептеледі.",
+    "faqs": [
+      {
+        "q": "{city} қаласында бүгін Таң намазы қай уақытта?",
+        "a": "Таң намазы таң сәріде {method} бойынша кіреді."
+      },
+      {
+        "q": "{city} қаласынан Құбыла қай жақта?",
+        "a": "Меккеге бағытталған Құбыла бұрышы: {qibla}° градус."
+      }
+    ]
+  },
+  "az": {
+    "langCode": "az",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Sübh",
+      "sunrise": "Günəş",
+      "dhuhr": "Zöhr",
+      "asr": "Əsr",
+      "maghrib": "Məğrib",
+      "isha": "İşa"
+    },
+    "titleTemplate": "{city}, {country} Namaz Vaxtları Bu Gün & Qiblə | Miqat",
+    "descTemplate": "{city} ({country}) üzrə bu günün dəqiq namaz vaxtları: Sübh, Günəş, Zöhr, Əsr, Məğrib, İşa. Qiblə istiqaməti {qibla}°, imsak və iftar saatları.",
+    "heading": "{city} Namaz Vaxtları",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "{city} şəhərində namaz vaxtları haqqında",
+    "faqHeading": "{city} namaz vaxtları haqqında tez-tez verilən suallar",
+    "otherCitiesHeading": "Digər böyük şəhərlərdə namaz vaxtları",
+    "communityText": "{city} ({country}) üçün namaz vaxtları dəqiq astronomik günəş parametrləri və {method} üsulu ilə hesablanır.",
+    "faqs": [
+      {
+        "q": "{city} şəhərində Sübh namazı saat neçədədir?",
+        "a": "Sübh namazı dan yerinin sökülməsi ilə {method} standartına uyğun olaraq başlayır."
+      },
+      {
+        "q": "{city} şəhərindən Qiblə hansı tərəfədir?",
+        "a": "{city} koordinatlarından Kəbəyə qiblə istiqaməti {qibla}° dərəcədir."
+      }
+    ]
+  },
+  "zh": {
+    "langCode": "zh",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "晨礼 (Fajr)",
+      "sunrise": "日出",
+      "dhuhr": "晌礼 (Dhuhr)",
+      "asr": "晡礼 (Asr)",
+      "maghrib": "昏礼 (Maghrib)",
+      "isha": "宵礼 (Isha)"
+    },
+    "titleTemplate": "{city}, {country} 今日礼拜时间与朝向 | Miqat",
+    "descTemplate": "{city} ({country}) 今日准确伊斯兰礼拜时刻表：晨礼、日出、晌礼、晡礼、昏礼、宵礼。克尔白朝向 {qibla}°，封斋与开斋时刻。",
+    "heading": "{city} 礼拜时间",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "关于 {city} 礼拜时间与计算方法",
+    "faqHeading": "{city} 礼拜时刻常见问题",
+    "otherCitiesHeading": "其他主要城市礼拜时间",
+    "communityText": "{city} ({country}) 的礼拜时刻根据太阳天文轨道及 {method} 标准实时计算。晨礼始于真晓，昏礼始于日落，宵礼始于暮色褪去。",
+    "faqs": [
+      {
+        "q": "{city} 今日晨礼时间是几点？",
+        "a": "晨礼在真晓出现时开始，根据 {method} 标准计算得出。"
+      },
+      {
+        "q": "{city} 的克尔白朝向是哪里？",
+        "a": "从 {city} 朝向麦加克尔白的角度为 {qibla}°。"
+      }
+    ]
+  },
+  "tl": {
+    "langCode": "tl",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Fajr",
+      "sunrise": "Pagsikat ng Araw",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha"
+    },
+    "titleTemplate": "Oras ng Salah sa {city}, {country} Ngayong Araw & Qibla | Miqat",
+    "descTemplate": "Tumpak na oras ng dasal (salah) sa {city} ({country}) ngayong araw: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha. Direksyon ng Qibla {qibla}°, oras ng Suhoor at Iftar.",
+    "heading": "Oras ng Salah sa {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Tungkol sa Oras ng Salah sa {city}",
+    "faqHeading": "Mga Madalas Itanong Tungkol sa Salah sa {city}",
+    "otherCitiesHeading": "Oras ng Salah sa Iba Pang Pangunahing Lungsod",
+    "communityText": "Ang oras ng salah sa {city} ({country}) ay kinakalkula batay sa astronomikal na posisyon ng araw at pamamaraang {method}.",
+    "faqs": [
+      {
+        "q": "Anong oras ang Fajr sa {city} ngayon?",
+        "a": "Ang Fajr sa {city} ay nagsisimula sa bukang-liwayway batay sa pamantayan ng {method}."
+      },
+      {
+        "q": "Saan ang direksyon ng Qibla mula sa {city}?",
+        "a": "Ang Qibla patungong Kaaba sa Makkah ay {qibla}°."
+      }
+    ]
+  },
+  "es": {
+    "langCode": "es",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Fajr",
+      "sunrise": "Amanecer",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha"
+    },
+    "titleTemplate": "Horarios de Oración en {city}, {country} Hoy & Qibla | Miqat",
+    "descTemplate": "Horarios de oración islámica precisos en {city} ({country}) hoy: Fajr, Amanecer, Dhuhr, Asr, Maghrib, Isha. Dirección de la Qibla {qibla}°, ayuno e Iftar.",
+    "heading": "Horarios de Oración en {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Acerca de los Horarios de Rezo en {city}",
+    "faqHeading": "Preguntas Frecuentes sobre el Rezo en {city}",
+    "otherCitiesHeading": "Horarios de Oración en Otras Ciudades Principales",
+    "communityText": "Los horarios de oración para {city} ({country}) se calculan con base en las coordenadas solares y el método {method}. Fajr marca el inicio del alba y fin del Suhur, y Maghrib la puesta de sol e inicio del Iftar.",
+    "faqs": [
+      {
+        "q": "¿A qué hora es el Fajr en {city} hoy?",
+        "a": "La oración del Fajr comienza en el alba astronómica según el cálculo {method}."
+      },
+      {
+        "q": "¿Cuál es la dirección de la Qibla desde {city}?",
+        "a": "El rumbo de la Qibla hacia la Kaaba en La Meca es de {qibla}°."
+      }
+    ]
+  },
+  "nl": {
+    "langCode": "nl",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Fajr",
+      "sunrise": "Zonsopgang",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha"
+    },
+    "titleTemplate": "Gebedstijden in {city}, {country} Vandaag & Qibla Richting | Miqat",
+    "descTemplate": "Nauwkeurige islamitische gebedstijden in {city} ({country}) vandaag: Fajr, Zonsopgang, Dhuhr, Asr, Maghrib, Isha. Qibla {qibla}°, suhoor en iftar tijden.",
+    "heading": "Gebedstijden in {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Over de Gebedstijden in {city}",
+    "faqHeading": "Veelgestelde Vragen over Gebedstijden in {city}",
+    "otherCitiesHeading": "Gebedstijden in Andere Grote Steden",
+    "communityText": "De gebedstijden voor {city} ({country}) worden berekend op basis van exacte zonnestanden en de {method} standaard.",
+    "faqs": [
+      {
+        "q": "Hoe laat is het Fajr gebed in {city} vandaag?",
+        "a": "Fajr in {city} begint bij de astronomische ochtendschemering volgens de {method} methode."
+      },
+      {
+        "q": "Wat is de Qibla richting vanuit {city}?",
+        "a": "De Qibla richting naar de Kaaba in Mekka is {qibla}°."
+      }
+    ]
+  },
+  "sq": {
+    "langCode": "sq",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Sabahu",
+      "sunrise": "Lindja e Diellit",
+      "dhuhr": "Dreka",
+      "asr": "Ikindia",
+      "maghrib": "Akshami",
+      "isha": "Jacia"
+    },
+    "titleTemplate": "Vaktet e Namazit në {city}, {country} Sot & Kibla | Miqat",
+    "descTemplate": "Vaktet e sakta të namazit në {city} ({country}) për sot: Sabahu, Lindja e Diellit, Dreka, Ikindia, Akshami, Jacia. Drejtimi i Kiblës {qibla}°, koha e syfyrit dhe iftarit.",
+    "heading": "Vaktet e Namazit në {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Rreth Kohëve të Namazit në {city}",
+    "faqHeading": "Pyetje të Shpeshta mbi Namazin në {city}",
+    "otherCitiesHeading": "Vaktet e Namazit në Qytete të Tjera",
+    "communityText": "Vaktet e namazit në {city} ({country}) llogariten sipas lëvizjes së diellit dhe metodës {method}.",
+    "faqs": [
+      {
+        "q": "Në sa është Sabahu në {city} sot?",
+        "a": "Koha e Sabahut në {city} fillon me agimin sipas llogaritjes {method}."
+      },
+      {
+        "q": "Nga cila anë është Kibla nga {city}?",
+        "a": "Drejtimi i Kiblës nga {city} për nga Qabja në Mekë është {qibla}°."
+      }
+    ]
+  },
+  "bs": {
+    "langCode": "bs",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Zora",
+      "sunrise": "Izlazak Sunca",
+      "dhuhr": "Podne",
+      "asr": "Ikindija",
+      "maghrib": "Akšam",
+      "isha": "Jacija"
+    },
+    "titleTemplate": "Vaktija {city}, {country} Danas & Smjer Kible | Miqat",
+    "descTemplate": "Tačna vaktija za {city} ({country}) danas: Zora, Izlazak Sunca, Podne, Ikindija, Akšam, Jacija. Smjer Kible {qibla}°, sehurska i iftarska vremena.",
+    "heading": "Vaktija za {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "O Namaskim Vremenima u {city}",
+    "faqHeading": "Često Postavljana Pitanja o Vaktiji u {city}",
+    "otherCitiesHeading": "Vaktija za Ostale Veće Gradove",
+    "communityText": "Vaktija za {city} ({country}) računa se na osnovu solarnih koordinata i standarda {method}.",
+    "faqs": [
+      {
+        "q": "Kada nastupa zora u {city} danas?",
+        "a": "Zora u {city} nastupa sa pravim sabahskim osvitom prema metodi {method}."
+      },
+      {
+        "q": "Koji je smjer Kible iz {city}?",
+        "a": "Smjer Kible iz {city} prema Kabi u Meki iznosi {qibla}°."
+      }
+    ]
+  },
+  "so": {
+    "langCode": "so",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Subax",
+      "sunrise": "Qorrax Soo Bax",
+      "dhuhr": "Duhur",
+      "asr": "Casar",
+      "maghrib": "Maqrib",
+      "isha": "Cisha"
+    },
+    "titleTemplate": "Waqtiyada Salaadda {city}, {country} Maanta & Qiblada | Miqat",
+    "descTemplate": "Waqtiyada saxda ah ee salaadda ee {city} ({country}) maanta: Subax, Qorrax soo bax, Duhur, Casar, Maqrib, Cisha. Jihooyinka Qiblada {qibla}°, saxaarka iyo afurka.",
+    "heading": "Waqtiyada Salaadda ee {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Ku Saabsan Salaadda ee {city}",
+    "faqHeading": "Su'aalaha Badanaa La Isweydiiyo ee {city}",
+    "otherCitiesHeading": "Waqtiyada Salaadda Magaalooyinka Kale",
+    "communityText": "Waqtiyada salaadda ee {city} ({country}) waxaa lagu xisaabiyaa habka xisaabta qorraxda iyo jaangoynta {method}.",
+    "faqs": [
+      {
+        "q": "Waa imisa salaadda Subax {city} maanta?",
+        "a": "Salaadda Subax ee {city} waxay bilaabantaa marka uu waagu baryo marka loo eego {method}."
+      },
+      {
+        "q": "Xaggee loo jeedsadaa Qiblada marka laga joogo {city}?",
+        "a": "Jihada Qiblada ee xagga Kacbada Sharafta leh waa {qibla}°."
+      }
+    ]
+  },
+  "ku": {
+    "langCode": "ku",
+    "isRtl": false,
+    "prayers": {
+      "fajr": "Berbang (Beyanî)",
+      "sunrise": "Rojhilat",
+      "dhuhr": "Nîvro",
+      "asr": "Esir",
+      "maghrib": "Êvar",
+      "isha": "Xew"
+    },
+    "titleTemplate": "Demên Nimêjê li {city}, {country} Îro & Qible | Miqat",
+    "descTemplate": "Demên rast ên nimêjê li {city} ({country}) îro: Beyanî, Rojhilat, Nîvro, Esir, Êvar, Xew. Hêla Qibleyê {qibla}°, dema paşîv û fitarê.",
+    "heading": "Demên Nimêjê li {city}",
+    "subheading": "{country} • {method}",
+    "aboutHeading": "Der barê Demên Nimêjê li {city}",
+    "faqHeading": "Pirsên Pir Têne Pirsîn li ser Nimêjê li {city}",
+    "otherCitiesHeading": "Demên Nimêjê li Bajarên Din",
+    "communityText": "Demên nimêjê ji bo {city} ({country}) li gorî tevgerên rojê û pîvana {method} tên hesabkirin.",
+    "faqs": [
+      {
+        "q": "Nimêja Beyanî kengî ye li {city} îro?",
+        "a": "Dema nimêja sibehê li {city} bi spêdeyê re dest pê dike."
+      },
+      {
+        "q": "Hêla Qibleyê ji {city} ber bi kû ve ye?",
+        "a": "Hêla ber bi Kaba Pîroz ve ji {city} {qibla}° pîle ye."
+      }
+    ]
+  }
+}

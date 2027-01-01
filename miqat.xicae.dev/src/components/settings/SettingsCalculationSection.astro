@@ -1,0 +1,78 @@
+---
+// SettingsCalculationSection.astro
+// Precision astronomical & fiqh calculation methods
+// Strictly follows < 300 Lines Rule
+---
+
+<section class="bg-transparent border-t border-white/[0.06] px-0 pt-4 pb-2 space-y-4">
+  <div class="flex items-center gap-2.5 pb-3 border-b border-white/[0.08]">
+    <span class="text-xl">📐</span>
+    <div>
+      <h3 class="text-sm sm:text-base font-bold text-[#FFFFFF]">Calculations &amp; Methods</h3>
+      <p class="text-xs text-[#A1A1AA]">Choose your regional prayer standard, Asr school, and moon sighting alignment</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+    <!-- Calculation Authority / Method -->
+    <div class="space-y-1.5">
+      <label for="calc-method" class="font-bold text-[#FFFFFF] block">Regional Prayer Standard</label>
+      <p class="text-[11px] text-[#A1A1AA]">Calibrated twilight schedule for Fajr and Isha</p>
+      <select
+        id="calc-method"
+        class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white outline-none focus:border-[#10B981] transition-colors"
+      >
+        <option value="UmmAlQura">Saudi Arabia, UAE &amp; Arabian Gulf</option>
+        <option value="MuslimWorldLeague">United Kingdom, Europe &amp; Global</option>
+        <option value="ISNA">United States &amp; Canada (North America)</option>
+        <option value="Egyptian">Egypt, Sudan &amp; North Africa</option>
+        <option value="Karachi">Pakistan, India, Bangladesh &amp; South Asia</option>
+        <option value="Diyanet">Türkiye &amp; Central Eurasia</option>
+      </select>
+    </div>
+
+    <!-- Asr Juristic Method -->
+    <div class="space-y-1.5">
+      <label for="calc-asr" class="font-bold text-[#FFFFFF] block">Asr School of Thought</label>
+      <p class="text-[11px] text-[#A1A1AA]">Shadow ratio used to calculate the start of Asr</p>
+      <select
+        id="calc-asr"
+        class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white outline-none focus:border-[#10B981] transition-colors"
+      >
+        <option value="standard">Standard (Shafi'i, Maliki, Hanbali - 1x Shadow)</option>
+        <option value="hanafi">Hanafi (Later Asr - 2x Shadow Length)</option>
+      </select>
+    </div>
+
+    <!-- High Latitude Rule -->
+    <div class="space-y-1.5">
+      <label for="calc-high-lat" class="font-bold text-[#FFFFFF] block">High Latitude Adjustment</label>
+      <p class="text-[11px] text-[#A1A1AA]">For northern latitudes (UK, Europe, Canada) where twilight persists</p>
+      <select
+        id="calc-high-lat"
+        class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white outline-none focus:border-[#10B981] transition-colors"
+      >
+        <option value="angle_based">Angle Based (Recommended)</option>
+        <option value="midnight">Midnight Rule (Half of Night)</option>
+        <option value="one_seventh">One Seventh of Night Rule</option>
+        <option value="none">None (Standard Astronomical Equation)</option>
+      </select>
+    </div>
+
+    <!-- Hijri Moon Sighting Adjustment -->
+    <div class="space-y-1.5">
+      <label for="calc-hijri-offset" class="font-bold text-[#FFFFFF] block">Moon Sighting Adjustment</label>
+      <p class="text-[11px] text-[#A1A1AA]">Align calendar with local community moon-sighting</p>
+      <select
+        id="calc-hijri-offset"
+        class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white outline-none focus:border-[#10B981] transition-colors"
+      >
+        <option value="-2">-2 Days (Local Moon Sighting)</option>
+        <option value="-1">-1 Day (Local Moon Sighting)</option>
+        <option value="0">0 Days (Astronomical Default)</option>
+        <option value="1">+1 Day (Local Moon Sighting)</option>
+        <option value="2">+2 Days (Local Moon Sighting)</option>
+      </select>
+    </div>
+  </div>
+</section>

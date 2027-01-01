@@ -1,0 +1,425 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import citiesData from '../../data/cities.json';
+import '../../styles/global.css';
+
+const title = "Ramadan Timetable 2027 • Sehri & Iftar Times by City Worldwide | Miqat";
+const description = "Verified 2027 (1448 AH) Ramadan Sehri (Suhoor) and Iftar timetable for 70+ major cities worldwide. Daily fasting countdowns, Fajr and Maghrib times, and authentic fasting duas.";
+
+// Country flag emoji mapping
+const FLAG_MAP: Record<string, string> = {
+  'Saudi Arabia': '🇸🇦',
+  'United Arab Emirates': '🇦🇪',
+  'Qatar': '🇶🇦',
+  'Kuwait': '🇰🇼',
+  'Oman': '🇴🇲',
+  'Jordan': '🇯🇴',
+  'Egypt': '🇪🇬',
+  'Iraq': '🇮🇶',
+  'Iran': '🇮🇷',
+  'Lebanon': '🇱🇧',
+  'Morocco': '🇲🇦',
+  'Senegal': '🇸🇳',
+  'Nigeria': '🇳🇬',
+  'Kenya': '🇰🇪',
+  'Pakistan': '🇵🇰',
+  'India': '🇮🇳',
+  'Bangladesh': '🇧🇩',
+  'Afghanistan': '🇦🇫',
+  'Indonesia': '🇮🇩',
+  'Malaysia': '🇲🇾',
+  'Singapore': '🇸🇬',
+  'Turkey': '🇹🇷',
+  'United Kingdom': '🇬🇧',
+  'France': '🇫🇷',
+  'Germany': '🇩🇪',
+  'Netherlands': '🇳🇱',
+  'Belgium': '🇧🇪',
+  'Austria': '🇦🇹',
+  'Switzerland': '🇨🇭',
+  'Russia': '🇷🇺',
+  'Uzbekistan': '🇺🇿',
+  'Kazakhstan': '🇰🇿',
+  'Azerbaijan': '🇦🇿',
+  'United States': '🇺🇸',
+  'Canada': '🇨🇦',
+  'Australia': '🇦🇺',
+};
+
+// Region assignment helper
+function getRegion(country: string): string {
+  if (['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Oman', 'Jordan'].includes(country)) return 'gulf';
+  if (['Pakistan', 'India', 'Bangladesh', 'Afghanistan'].includes(country)) return 'south-asia';
+  if (['Indonesia', 'Malaysia', 'Singapore'].includes(country)) return 'southeast-asia';
+  if (['Egypt', 'Iraq', 'Iran', 'Lebanon', 'Morocco', 'Senegal', 'Nigeria', 'Kenya'].includes(country)) return 'mena-africa';
+  if (['United Kingdom', 'France', 'Germany', 'Netherlands', 'Belgium', 'Austria', 'Switzerland'].includes(country)) return 'europe';
+  if (['United States', 'Canada'].includes(country)) return 'americas';
+  if (['Russia', 'Uzbekistan', 'Kazakhstan', 'Azerbaijan', 'Turkey'].includes(country)) return 'central-asia';
+  if (['Australia'].includes(country)) return 'oceania';
+  return 'other';
+}
+
+const cities = (citiesData as any[]).map(c => ({
+  ...c,
+  flag: FLAG_MAP[c.country] || '📍',
+  region: getRegion(c.country),
+  arabicName: c.names?.ar || c.name,
+  urduName: c.names?.ur || '',
+}));
+---
+
+<Layout title={title} description={description} canonicalPath="/sehri-iftar-times">
+  <Header />
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    
+    <!-- Breadcrumb -->
+    <nav class="text-xs font-mono-tech text-stone-500 flex items-center gap-2">
+      <a href="/" class="hover:text-oasis-emerald">Miqat</a>
+      <span>/</span>
+      <span class="text-stone-900 font-bold">Ramadan Timetables</span>
+    </nav>
+
+    <!-- Hero Header -->
+    <div class="relative rounded-[32px] sm:rounded-[40px] border border-white/[0.08] bg-white p-6 sm:p-10 overflow-hidden text-center sm:text-left">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-radial from-desert-gold/15 via-transparent to-transparent blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-radial from-oasis-emerald/15 via-transparent to-transparent blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6 pb-6 border-b border-white/[0.08]">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oasis-emerald-wash border border-oasis-emerald/30 text-oasis-emerald text-xs font-sans font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-oasis-emerald animate-pulse"></span>
+            <span>Ramadan 1448 AH • Global Fasting Directory</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 font-sans tracking-tight">
+            Sehri & Iftar Times by City
+          </h1>
+          <p class="font-arabic text-xl sm:text-2xl text-desert-gold font-bold">
+            إِمْسَاكِيَّةُ رَمَضَانَ المُبَارَك حَوْلَ العَالَم
+          </p>
+          <p class="text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed pt-1">
+            Astronomically calculated 30-day Ramadan fasting schedules for 70 major global cities. View daily Suhoor (Imsak / Fajr) and Iftar (Maghrib) timings with live countdowns.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-2 text-center sm:text-right shrink-0">
+          <a
+            href="/ramadan-2027"
+            class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-desert-gold text-white hover:bg-desert-gold/90 transition-all flex items-center gap-1.5"
+          >
+            <span>🌙</span>
+            <span>Ramadan 2027 Dates & Calendar →</span>
+          </a>
+          <a
+            href="/prayer-times"
+            class="text-xs text-stone-500 hover:text-oasis-emerald font-semibold"
+          >
+            View Today's 5 Daily Prayers
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Search & Region Filter Bar -->
+      <div class="relative z-10 pt-6 space-y-4">
+        <div class="relative max-w-xl mx-auto sm:mx-0">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400 text-sm">
+            🔍
+          </div>
+          <input
+            id="city-filter-input"
+            type="text"
+            placeholder="Search city, country, or Hindi / Urdu (e.g. London, Delhi, دبي, कानपुर, کراچی)..."
+            class="w-full pl-10 pr-10 py-3 rounded-2xl bg-sand-100 border border-white/[0.08] text-stone-900 placeholder-stone-400 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-oasis-emerald/50 focus:border-oasis-emerald transition-all shadow-inner"
+            autocomplete="off"
+          />
+          <button
+            id="city-filter-clear"
+            type="button"
+            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-stone-700 hidden text-xs font-bold"
+            title="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Quick Region Filter Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-medium">
+          <button
+            type="button"
+            data-filter="all"
+            class="region-chip active-chip px-3 py-1.5 rounded-full bg-stone-900 text-white font-bold transition-all shrink-0 cursor-pointer"
+          >
+            All Cities ({cities.length})
+          </button>
+          <button
+            type="button"
+            data-filter="gulf"
+            class="region-chip px-3 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🕋 Holy Cities & Gulf
+          </button>
+          <button
+            type="button"
+            data-filter="south-asia"
+            class="region-chip px-3 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇵🇰 🇮🇳 South Asia
+          </button>
+          <button
+            type="button"
+            data-filter="southeast-asia"
+            class="region-chip px-3 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇲🇾 🇮🇩 Southeast Asia
+          </button>
+          <button
+            type="button"
+            data-filter="europe"
+            class="region-chip px-3 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇬🇧 🇪🇺 Europe
+          </button>
+          <button
+            type="button"
+            data-filter="americas"
+            class="region-chip px-3 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇺🇸 🇨🇦 North America
+          </button>
+          <button
+            type="button"
+            data-filter="central-asia"
+            class="region-chip px-3 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇹🇷 🇺🇿 Central Asia & CIS
+          </button>
+          <button
+            type="button"
+            data-filter="mena-africa"
+            class="region-chip px-3 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🌍 Mid-East & Africa
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Filter Status & Match Counter -->
+    <div class="flex items-center justify-between text-xs text-stone-500 px-1">
+      <span id="match-count-label">Showing all {cities.length} cities</span>
+      <span class="text-[11px] font-mono-tech text-stone-400">Click any city to view full 30-day Ramadan schedule</span>
+    </div>
+
+    <!-- Cities Grid -->
+    <div
+      id="cities-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"
+    >
+      {cities.map((c) => (
+        <a
+          href={`/prayer-times/${c.slug}`}
+          data-slug={c.slug}
+          data-name={c.name.toLowerCase()}
+          data-country={c.country.toLowerCase()}
+          data-arabic={c.arabicName}
+          data-urdu={c.urduName}
+          data-region={c.region}
+          class="city-card group p-4 rounded-2xl bg-[#070709] border border-white/[0.06]/90 hover:border-oasis-emerald/60 hover: transition-all flex flex-col justify-between space-y-3"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-base">{c.flag}</span>
+                <span class="font-bold text-sm text-stone-900 group-hover:text-oasis-emerald transition-colors font-sans">
+                  {c.name}
+                </span>
+              </div>
+              <p class="text-[11px] text-stone-500 font-medium pl-6">
+                {c.country}
+              </p>
+            </div>
+            <span class="font-arabic text-xs text-desert-gold font-bold shrink-0">
+              {c.arabicName}
+            </span>
+          </div>
+
+          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-stone-600">
+            <span class="truncate max-w-[140px] text-stone-500 font-mono-tech">
+              {c.method}
+            </span>
+            <span class="text-oasis-emerald font-semibold group-hover:translate-x-0.5 transition-transform">
+              Timetable →
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- No Results Placeholder -->
+    <div
+      id="no-results-box"
+      class="hidden p-12 text-center rounded-3xl bg-[#070709] border border-white/[0.06] space-y-3"
+    >
+      <div class="text-4xl">🔍</div>
+      <h3 class="text-base font-bold text-stone-900">No matching cities found</h3>
+      <p class="text-xs text-stone-600 max-w-sm mx-auto">
+        Try searching for another city, country, or enter your city in the global location modal.
+      </p>
+      <button
+        id="open-modal-fallback"
+        type="button"
+        class="mt-2 px-4 py-2 rounded-full text-xs font-bold bg-oasis-emerald text-white hover:bg-oasis-emerald/90 transition-all cursor-pointer"
+      >
+        📍 Search Any Worldwide City or PIN Code
+      </button>
+    </div>
+
+    <!-- Educational & Ramadan Timetable Guide -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+      <div class="p-6 rounded-3xl bg-[#070709] border border-white/[0.06] space-y-2">
+        <div class="text-2xl">🌅</div>
+        <h3 class="text-base font-bold text-stone-900 font-sans">Suhoor & Imsak Timing</h3>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          Suhoor (pre-dawn meal) ends immediately at the true astronomical dawn (Fajr). It is recommended by Islamic scholars to stop eating a few minutes prior (Imsak) as a precaution.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-3xl bg-[#070709] border border-white/[0.06] space-y-2">
+        <div class="text-2xl">🌇</div>
+        <h3 class="text-base font-bold text-stone-900 font-sans">Iftar & Sunset Calculation</h3>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          The fast ends precisely at sunset when the entire solar disk dips below the horizon, coinciding with the Maghrib prayer call. Breaking the fast promptly is an established Sunnah.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-3xl bg-[#070709] border border-white/[0.06] space-y-2">
+        <div class="text-2xl">🕌</div>
+        <h3 class="text-base font-bold text-stone-900 font-sans">Recognized Calculation Methods</h3>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          All city timetables follow their official regional authority: Umm al-Qura (Saudi Arabia), Karachi (South Asia), MWL (Europe), and ISNA (North America).
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <LocationModal />
+
+  <!-- Client-side Interactive Filter Script -->
+  <script>
+    (function () {
+      const searchInput = document.getElementById('city-filter-input') as HTMLInputElement | null;
+      const clearBtn = document.getElementById('city-filter-clear');
+      const countLabel = document.getElementById('match-count-label');
+      const noResultsBox = document.getElementById('no-results-box');
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.city-card'));
+      const regionChips = Array.from(document.querySelectorAll<HTMLElement>('.region-chip'));
+      const openModalBtn = document.getElementById('open-modal-fallback');
+
+      let currentRegion = 'all';
+      let currentQuery = '';
+
+      function filterCities() {
+        let visibleCount = 0;
+        const q = currentQuery.trim().toLowerCase();
+
+        cards.forEach(card => {
+          const name = card.getAttribute('data-name') || '';
+          const country = card.getAttribute('data-country') || '';
+          const arabic = card.getAttribute('data-arabic') || '';
+          const urdu = card.getAttribute('data-urdu') || '';
+          const region = card.getAttribute('data-region') || '';
+
+          const matchesRegion = currentRegion === 'all' || region === currentRegion;
+          const matchesQuery = !q || name.includes(q) || country.includes(q) || arabic.includes(q) || urdu.includes(q);
+
+          if (matchesRegion && matchesQuery) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (countLabel) {
+          countLabel.textContent = `Showing ${visibleCount} of ${cards.length} cities`;
+        }
+
+        if (noResultsBox) {
+          if (visibleCount === 0) {
+            noResultsBox.classList.remove('hidden');
+          } else {
+            noResultsBox.classList.add('hidden');
+          }
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          currentQuery = searchInput.value;
+          if (clearBtn) {
+            if (currentQuery) {
+              clearBtn.classList.remove('hidden');
+            } else {
+              clearBtn.classList.add('hidden');
+            }
+          }
+          filterCities();
+        });
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          currentQuery = '';
+          clearBtn.classList.add('hidden');
+          searchInput.focus();
+          filterCities();
+        });
+      }
+
+      regionChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const region = chip.getAttribute('data-filter') || 'all';
+          currentRegion = region;
+
+          regionChips.forEach(c => {
+            if (c === chip) {
+              c.className = 'region-chip active-chip px-3 py-1.5 rounded-full bg-stone-900 text-white font-bold transition-all shrink-0 cursor-pointer';
+            } else {
+              c.className = 'region-chip px-3 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer';
+            }
+          });
+
+          filterCities();
+        });
+      });
+
+      if (openModalBtn) {
+        openModalBtn.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('miqat:open-location-modal'));
+        });
+      }
+    })();
+  </script>
+
+  <!-- Schema.org JSON-LD Breadcrumb & ItemList -->
+  <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Ramadan Timetable 2027 • Sehri & Iftar Times Worldwide",
+      "description": "Daily Ramadan Suhoor and Iftar timetable for 70 major worldwide cities.",
+      "url": "https://miqat.xicae.dev/sehri-iftar-times",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Miqat", "item": "https://miqat.xicae.dev" },
+          { "@type": "ListItem", "position": 2, "name": "Ramadan Timetables", "item": "https://miqat.xicae.dev/sehri-iftar-times" }
+        ]
+      }
+    }
+  </script>
+</Layout>

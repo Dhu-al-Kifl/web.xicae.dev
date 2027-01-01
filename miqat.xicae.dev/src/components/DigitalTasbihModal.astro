@@ -1,0 +1,260 @@
+---
+// DigitalTasbihModal.astro - Modern Tactile Islamic Dhikr & Tasbih Counter
+---
+
+<div
+  id="tasbih-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Digital Tasbih Dhikr Counter"
+>
+  <div
+    class="relative w-full max-w-md rounded-[32px] sm:rounded-[40px] border border-[#FFFFFF]/10 bg-gradient-to-b from-[#09090b] via-[#050507] to-black p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_50px_rgba(16,185,129,0.15)] overflow-hidden transition-all duration-300 transform scale-95 flex flex-col items-center justify-between min-h-[520px] text-white"
+    id="tasbih-modal-card"
+  >
+    <!-- Background Terracotta Ambient Glow -->
+    <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-radial from-[#10B981]/20 via-transparent to-transparent blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-radial from-[#E5A855]/15 via-transparent to-transparent blur-3xl"></div>
+
+    <!-- Header: Dhikr Title & Close Button -->
+    <div class="relative z-10 w-full flex items-center justify-between pb-3 border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📿</span>
+        <div>
+          <h2 class="text-base font-bold text-white font-sans">Digital Tasbih</h2>
+          <p class="text-[11px] text-[#A1A1AA] font-sans">Daily Dhikr & Remembrance</p>
+        </div>
+      </div>
+
+      <button
+        id="tasbih-close-btn"
+        type="button"
+        class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-[#A1A1AA] hover:text-white flex items-center justify-center transition-all cursor-pointer text-base font-bold shadow-2xs active:scale-95"
+        aria-label="Close Tasbih"
+      >✕</button>
+    </div>
+
+    <!-- Preset Selector Chips -->
+    <div class="relative z-10 w-full flex items-center gap-1.5 overflow-x-auto py-3 no-scrollbar" id="tasbih-presets">
+      <button
+        type="button"
+        data-dhikr="SubhanAllah"
+        data-arabic="سُبْحَانَ اللَّهِ"
+        data-meaning="Glory be to Allah"
+        data-target="33"
+        class="tasbih-preset-btn active-preset px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-[#10B981] text-white shadow-xs transition-all cursor-pointer"
+      >SubhanAllah (33)</button>
+      <button
+        type="button"
+        data-dhikr="Alhamdulillah"
+        data-arabic="الْحَمْدُ لِلَّهِ"
+        data-meaning="All praise is due to Allah"
+        data-target="33"
+        class="tasbih-preset-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-white/[0.06] text-[#A1A1AA] hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+      >Alhamdulillah (33)</button>
+      <button
+        type="button"
+        data-dhikr="Allahu Akbar"
+        data-arabic="اللَّهُ أَكْبَرُ"
+        data-meaning="Allah is the Greatest"
+        data-target="34"
+        class="tasbih-preset-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-white/[0.06] text-[#A1A1AA] hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+      >Allahu Akbar (34)</button>
+      <button
+        type="button"
+        data-dhikr="Astaghfirullah"
+        data-arabic="أَسْتَغْفِرُ اللَّهَ"
+        data-meaning="I seek forgiveness from Allah"
+        data-target="100"
+        class="tasbih-preset-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-white/[0.06] text-[#A1A1AA] hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+      >Astaghfirullah (100)</button>
+      <button
+        type="button"
+        data-dhikr="Open Dhikr"
+        data-arabic="لَا إِلٰهَ إِلَّا اللَّهُ"
+        data-meaning="There is no deity except Allah"
+        data-target="0"
+        class="tasbih-preset-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-white/[0.06] text-[#A1A1AA] hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+      >Open Counter</button>
+    </div>
+
+    <!-- Active Dhikr Display -->
+    <div class="relative z-10 text-center my-2 space-y-1">
+      <div id="tasbih-arabic" class="font-arabic text-3xl sm:text-4xl font-bold text-[#10B981] drop-shadow-xs">
+        سُبْحَانَ اللَّهِ
+      </div>
+      <div id="tasbih-english" class="text-xs font-semibold text-[#FFFFFF]/90">
+        Glory be to Allah
+      </div>
+    </div>
+
+    <!-- Giant Tactile Tap Zone (Circle Counter) -->
+    <div class="relative z-10 flex flex-col items-center justify-center my-3">
+      <button
+        id="tasbih-tap-btn"
+        type="button"
+        class="group relative w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-radial from-[#10B981]/15 via-white/[0.02] to-transparent border-4 border-[#10B981]/40 hover:border-[#10B981] active:scale-95 transition-all duration-100 flex flex-col items-center justify-center shadow-2xl select-none cursor-pointer focus:outline-none"
+        aria-label="Tap to count Dhikr"
+      >
+        <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" class="text-white/10" stroke-width="3"></circle>
+          <circle
+            id="tasbih-progress-ring"
+            cx="50"
+            cy="50"
+            r="46"
+            fill="none"
+            stroke="currentColor"
+            class="text-[#10B981] transition-all duration-200"
+            stroke-width="4"
+            stroke-dasharray="289"
+            stroke-dashoffset="289"
+            stroke-linecap="round"
+          ></circle>
+        </svg>
+
+        <span id="tasbih-count-display" class="font-clock text-5xl sm:text-6xl font-extrabold text-white tracking-tight tabular-nums">
+          0
+        </span>
+        <span id="tasbih-target-label" class="text-xs font-mono-tech text-[#A1A1AA] mt-1">
+          Target: 33
+        </span>
+        <span class="text-[10px] text-[#10B981] font-bold uppercase tracking-wider mt-2 opacity-80 group-hover:opacity-100">
+          TAP HERE
+        </span>
+      </button>
+    </div>
+
+    <!-- Bottom Controls: Reset & Sound/Haptics -->
+    <div class="relative z-10 w-full flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+      <button
+        id="tasbih-reset-btn"
+        type="button"
+        class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-rose-500/20 hover:text-rose-400 text-[#A1A1AA] transition-all cursor-pointer font-medium flex items-center gap-1.5 shadow-2xs"
+      >
+        <span>🔄</span>
+        <span>Reset</span>
+      </button>
+
+      <div class="text-[11px] font-sans text-[#A1A1AA] flex items-center gap-1">
+        <span>Total Today:</span>
+        <span id="tasbih-total-today" class="font-mono-tech font-bold text-white">0</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function initTasbih() {
+    const modal = document.getElementById('tasbih-modal');
+    const modalContent = document.getElementById('tasbih-modal-card');
+    const closeBtn = document.getElementById('tasbih-close-btn');
+    const tapBtn = document.getElementById('tasbih-tap-btn');
+    const countDisplay = document.getElementById('tasbih-count-display');
+    const targetLabel = document.getElementById('tasbih-target-label');
+    const progressRing = document.getElementById('tasbih-progress-ring');
+    const resetBtn = document.getElementById('tasbih-reset-btn');
+    const arabicEl = document.getElementById('tasbih-arabic');
+    const englishEl = document.getElementById('tasbih-english');
+    const totalTodayEl = document.getElementById('tasbih-total-today');
+    const presetButtons = document.querySelectorAll('.tasbih-preset-btn');
+
+    if (!modal || !tapBtn || !countDisplay) return;
+
+    let count = 0, target = 33, totalToday = 0;
+
+    try {
+      const savedCount = localStorage.getItem('miqat-tasbih-count');
+      const savedTarget = localStorage.getItem('miqat-tasbih-target');
+      const savedTotal = localStorage.getItem('miqat-tasbih-total');
+      if (savedCount !== null) count = parseInt(savedCount, 10) || 0;
+      if (savedTarget !== null) target = parseInt(savedTarget, 10) || 33;
+      if (savedTotal !== null) totalToday = parseInt(savedTotal, 10) || 0;
+    } catch (e) {}
+
+    function updateUI() {
+      if (countDisplay) countDisplay.textContent = String(count);
+      if (targetLabel) targetLabel.textContent = target > 0 ? `Target: ${target}` : 'Open Mode';
+      if (totalTodayEl) totalTodayEl.textContent = String(totalToday);
+
+      if (progressRing) {
+        if (target > 0) {
+          const circumference = 289;
+          const ratio = Math.min(count / target, 1);
+          progressRing.style.strokeDashoffset = String(circumference - (ratio * circumference));
+        } else {
+          progressRing.style.strokeDashoffset = '0';
+        }
+      }
+    }
+
+    function increment() {
+      count++;
+      totalToday++;
+      if (typeof navigator !== 'undefined' && navigator.vibrate) {
+        navigator.vibrate(target > 0 && count === target ? [40, 60, 40] : 18);
+      }
+      try {
+        localStorage.setItem('miqat-tasbih-count', String(count));
+        localStorage.setItem('miqat-tasbih-total', String(totalToday));
+      } catch (e) {}
+      updateUI();
+    }
+
+    tapBtn.addEventListener('click', increment);
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        count = 0;
+        try { localStorage.setItem('miqat-tasbih-count', '0'); } catch (e) {}
+        updateUI();
+      });
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        presetButtons.forEach(b => {
+          b.classList.remove('bg-[#10B981]', 'text-white', 'active-preset');
+          b.classList.add('bg-white/[0.06]', 'text-[#A1A1AA]');
+        });
+        btn.classList.remove('bg-white/[0.06]', 'text-[#A1A1AA]');
+        btn.classList.add('bg-[#10B981]', 'text-white', 'active-preset');
+
+        target = parseInt(btn.getAttribute('data-target') || '33', 10);
+        count = 0;
+        if (arabicEl) arabicEl.textContent = btn.getAttribute('data-arabic') || '';
+        if (englishEl) englishEl.textContent = btn.getAttribute('data-meaning') || '';
+
+        try {
+          localStorage.setItem('miqat-tasbih-target', String(target));
+          localStorage.setItem('miqat-tasbih-count', '0');
+        } catch (e) {}
+        updateUI();
+      });
+    });
+
+    function openModal() {
+      modal?.classList.remove('opacity-0', 'pointer-events-none');
+      modalContent?.classList.remove('scale-95');
+      updateUI();
+    }
+
+    function closeModal() {
+      modal?.classList.add('opacity-0', 'pointer-events-none');
+      modalContent?.classList.add('scale-95');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    window.addEventListener('miqat:open-tasbih', openModal);
+
+    document.querySelectorAll('[data-open-tasbih]').forEach(btn => {
+      btn.addEventListener('click', openModal);
+    });
+
+    updateUI();
+  })();
+</script>

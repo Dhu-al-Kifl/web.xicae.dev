@@ -1,0 +1,118 @@
+---
+interface Props {
+  hub: {
+    name: string;
+    country: string;
+    qibla: number;
+    cardinal: string;
+    distanceKm: number;
+    method: string;
+    areas?: string[];
+  };
+  times: {
+    fajr: string;
+    sunrise: string;
+    dhuhr: string;
+    asr: string;
+    maghrib: string;
+    isha: string;
+  };
+}
+
+const { hub, times } = Astro.props;
+const areasList = (hub.areas && hub.areas.length > 0) ? hub.areas.slice(0, 5).join(', ') : 'surrounding districts';
+---
+
+<div class="bg-transparent border-t border-white/[0.06] px-0 pt-5 pb-2 space-y-4">
+  <div class="border-b border-white/10 pb-4">
+    <h2 class="text-xl font-bold text-white font-sans flex items-center gap-2">
+      <span>❓</span>
+      <span>Frequently Asked Questions about Prayer Times in {hub.name}</span>
+    </h2>
+    <p class="text-xs text-slate-300 mt-1">
+      Common questions regarding daily salah, fasting cut-offs, and Qibla bearings.
+    </p>
+  </div>
+
+  <div class="space-y-3">
+    <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all">
+      <summary class="font-bold text-sm cursor-pointer text-slate-200 list-none flex justify-between items-center select-none">
+        <span>What time is Fajr in {hub.name} today?</span>
+        <span class="text-emerald-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <p class="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">
+        Fajr (dawn prayer) in {hub.name} begins at <strong>{times.fajr}</strong>. This also marks the end of Sehri (Suhoor) for those who are fasting today.
+      </p>
+    </details>
+
+    <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all">
+      <summary class="font-bold text-sm cursor-pointer text-slate-200 list-none flex justify-between items-center select-none">
+        <span>What time is Dhuhr (noon prayer) in {hub.name} today?</span>
+        <span class="text-emerald-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <p class="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">
+        Dhuhr prayer in {hub.name} begins at <strong>{times.dhuhr}</strong>, immediately after the sun passes its highest point in the sky (zenith). On Fridays, the Jummah congregational prayer replaces Dhuhr.
+      </p>
+    </details>
+
+    <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all">
+      <summary class="font-bold text-sm cursor-pointer text-slate-200 list-none flex justify-between items-center select-none">
+        <span>What time is Asr (afternoon prayer) in {hub.name} today?</span>
+        <span class="text-emerald-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <p class="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">
+        Asr prayer starts at <strong>{times.asr}</strong> today based on standard shadow calculations (shadow length equals object height).
+      </p>
+    </details>
+
+    <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all">
+      <summary class="font-bold text-sm cursor-pointer text-slate-200 list-none flex justify-between items-center select-none">
+        <span>What time is Maghrib (Iftar) in {hub.name} today?</span>
+        <span class="text-emerald-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <p class="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">
+        Maghrib begins at <strong>{times.maghrib}</strong> right at sunset. This is also the exact time to break the fast (Iftar).
+      </p>
+    </details>
+
+    <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all">
+      <summary class="font-bold text-sm cursor-pointer text-slate-200 list-none flex justify-between items-center select-none">
+        <span>What time is Isha (night prayer) in {hub.name} today?</span>
+        <span class="text-emerald-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <p class="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">
+        Isha prayer in {hub.name} begins at <strong>{times.isha}</strong> once evening twilight has completely disappeared from the western sky.
+      </p>
+    </details>
+
+    <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all">
+      <summary class="font-bold text-sm cursor-pointer text-slate-200 list-none flex justify-between items-center select-none">
+        <span>What is the Qibla direction from {hub.name}?</span>
+        <span class="text-emerald-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <p class="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">
+        The Qibla direction from {hub.name} to the Holy Kaaba in Makkah is <strong>{hub.qibla}° ({hub.cardinal})</strong>, with a straight-line distance of approximately {hub.distanceKm.toLocaleString()} km.
+      </p>
+    </details>
+
+    <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all">
+      <summary class="font-bold text-sm cursor-pointer text-slate-200 list-none flex justify-between items-center select-none">
+        <span>Which calculation standard is used for {hub.name}?</span>
+        <span class="text-emerald-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <p class="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">
+        Prayer schedules for {hub.name} are calculated using the <strong>{hub.method}</strong> standard. You can also adjust your preferred calculation method in the settings page.
+      </p>
+    </details>
+
+    <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all">
+      <summary class="font-bold text-sm cursor-pointer text-slate-200 list-none flex justify-between items-center select-none">
+        <span>Does this schedule cover nearby areas and towns?</span>
+        <span class="text-emerald-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <p class="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">
+        Yes, this regional schedule covers {hub.name} and surrounding neighborhoods including {areasList}. Variations within a 20-30 km radius are typically less than 1 to 2 minutes.
+      </p>
+    </details>
+  </div>
+</div>

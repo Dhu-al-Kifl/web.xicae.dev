@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HeroCelestial from '../components/HeroCelestial.astro';
+import CalendarGrid from '../components/CalendarGrid.astro';
+import LocationModal from '../components/LocationModal.astro';
+import '../styles/global.css';
+---
+
+<Layout title="Miqat — The hour does not wait." description="The sun does not negotiate with your schedule. We only record when it sets.">
+  <Header />
+
+  <!-- Main Content Container -->
+  <main
+    id="miqat-main-content"
+    class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8"
+  >
+    <!-- Celestial Dashboard (Live Clock, Prayer Times & Qibla Compass) -->
+    <HeroCelestial />
+
+    <!-- Interactive Hijri Calendar Grid -->
+    <CalendarGrid />
+  </main>
+
+  <!-- Interactive Location & City Selection Modal -->
+  <LocationModal />
+</Layout>

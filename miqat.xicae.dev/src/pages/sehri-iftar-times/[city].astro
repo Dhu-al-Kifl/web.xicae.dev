@@ -1,0 +1,168 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import ShareBar from '../../components/ShareBar.astro';
+import masterHubs from '../../data/master-hubs.json';
+import { computePrayerTimes } from '../../utils/islamic-engine.js';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  if (process.env.MIQAT_BUILD_SCOPE === 'core') return [];
+  const MUST_HAVE = new Set([
+    'mecca', 'medina', 'jerusalem', 'cairo', 'istanbul', 'riyadh', 'dubai', 'london',
+    'new-york', 'tokyo', 'paris', 'berlin', 'toronto', 'sydney', 'karachi', 'lahore',
+    'dhaka', 'jakarta', 'kuala-lumpur', 'delhi', 'mumbai', 'singapore', 'beirut',
+    'amman', 'baghdad', 'doha', 'kuwait-city', 'muscat', 'manama', 'abu-dhabi'
+  ]);
+  return (masterHubs as any[])
+    .filter((h) => (h.population || 0) >= 300000 || MUST_HAVE.has(h.slug))
+    .map((hub) => ({
+      params: { city: hub.slug },
+      props: { hub }
+    }));
+}
+
+interface Props {
+  hub: any;
+}
+
+const { hub } = Astro.props;
+const now = new Date();
+const todayTimes = computePrayerTimes(now, hub.lat, hub.lon, hub.tzOffset, 'standard', hub.tzName, hub.methodKey);
+const sehriEnd = todayTimes?.fajrFormatted || '--:--';
+const iftarTime = todayTimes?.maghribFormatted || '--:--';
+
+const schedule30 = Array.from({ length: 30 }, (_, i) => {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+  const t = computePrayerTimes(d, hub.lat, hub.lon, hub.tzOffset, 'standard', hub.tzName, hub.methodKey);
+  const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', weekday: 'short' });
+  return {
+    day: i + 1,
+    date: label,
+    sehri: t?.fajrFormatted || '--:--',
+    sunrise: t?.sunriseFormatted || '--:--',
+    iftar: t?.maghribFormatted || '--:--'
+  };
+});
+
+const title = `Sehri & Iftar Times Today in ${hub.name}, ${hub.country} (${sehriEnd} / ${iftarTime}) • Ramadan Timetable | Miqat`;
+const description = `Today's Sehri (Suhoor) end time (${sehriEnd}) and Iftar time (${iftarTime}) in ${hub.name}, ${hub.country}. 30-day fasting timetable, Fajr, Sunrise, and Maghrib schedule (${hub.method}).`;
+const canonicalPath = `/sehri-iftar-times/${hub.slug}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Miqat', item: 'https://miqat.xicae.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Sehri & Iftar Times', item: 'https://miqat.xicae.dev/sehri-iftar-times' },
+        { '@type': 'ListItem', position: 3, name: hub.name, item: `https://miqat.xicae.dev${canonicalPath}` }
+      ]
+    },
+    {
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url: `https://miqat.xicae.dev${canonicalPath}`
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: `What time is Sehri end in ${hub.name} today?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Sehri (Suhoor) ends at Fajr (${sehriEnd}) in ${hub.name}, ${hub.country}.`
+          }
+        },
+        {
+          '@type': 'Question',
+          name: `What time is Iftar in ${hub.name} today?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Iftar (sunset / Maghrib) begins at ${iftarTime} in ${hub.name}, ${hub.country}.`
+          }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalPath={canonicalPath}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <Header />
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6">
+    <nav class="text-xs text-neutral-400 flex items-center gap-2 font-mono-tech">
+      <a href="/" class="hover:text-white">Miqat</a>
+      <span>/</span>
+      <a href="/sehri-iftar-times" class="hover:text-white">Sehri &amp; Iftar</a>
+      <span>/</span>
+      <span class="text-white">{hub.name}</span>
+    </nav>
+
+    <section class="rounded-3xl bg-[#0a0a0c] border border-white/10 p-6 sm:p-8 text-center space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono-tech text-emerald-300">
+        {hub.country} • {hub.method}
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Sehri &amp; Iftar Times in {hub.name}
+      </h1>
+      <p class="text-sm text-neutral-300 max-w-xl mx-auto">
+        Daily Suhoor end (Fajr) and Iftar (Maghrib) fasting schedule for {hub.name}, {hub.country}.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 max-w-xl mx-auto">
+        <div class="rounded-2xl bg-black/60 border border-white/10 p-5">
+          <div class="text-[11px] uppercase tracking-wider text-neutral-400 font-mono-tech">Sehri Ends (Fajr)</div>
+          <div class="text-3xl font-black text-white mt-1 font-clock">{sehriEnd}</div>
+        </div>
+        <div class="rounded-2xl bg-black/60 border border-white/10 p-5">
+          <div class="text-[11px] uppercase tracking-wider text-neutral-400 font-mono-tech">Iftar Time (Maghrib)</div>
+          <div class="text-3xl font-black text-amber-300 mt-1 font-clock">{iftarTime}</div>
+        </div>
+      </div>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+        <a href={`/prayer-times/${hub.slug}`} class="min-h-[44px] px-5 py-2.5 rounded-full bg-white text-black font-bold text-xs flex items-center">
+          Full {hub.name} Prayer Timetable
+        </a>
+        <a href={`/qibla/${hub.slug}`} class="min-h-[44px] px-5 py-2.5 rounded-full bg-white/10 border border-white/15 text-white font-semibold text-xs flex items-center">
+          {hub.name} Qibla Direction
+        </a>
+      </div>
+    </section>
+
+    <section class="rounded-3xl bg-[#0a0a0c] border border-white/10 p-4 sm:p-6 overflow-x-auto">
+      <h2 class="text-base font-bold text-white mb-3">30-Day Sehri &amp; Iftar Schedule — {hub.name}</h2>
+      <table class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="border-b border-white/10 text-neutral-400 font-mono-tech">
+            <th class="py-2 px-3">Date</th>
+            <th class="py-2 px-3">Sehri Ends (Fajr)</th>
+            <th class="py-2 px-3">Sunrise</th>
+            <th class="py-2 px-3">Iftar (Maghrib)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5">
+          {schedule30.map((row) => (
+            <tr class={row.day === 1 ? 'bg-white/5 font-bold text-white' : 'text-neutral-300'}>
+              <td class="py-2 px-3 whitespace-nowrap">{row.date}</td>
+              <td class="py-2 px-3 font-clock">{row.sehri}</td>
+              <td class="py-2 px-3 font-clock text-neutral-400">{row.sunrise}</td>
+              <td class="py-2 px-3 font-clock text-amber-300">{row.iftar}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <ShareBar title={title} url={`https://miqat.xicae.dev${canonicalPath}`} />
+  </main>
+
+  <LocationModal />
+</Layout>

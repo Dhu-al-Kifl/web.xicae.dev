@@ -1,0 +1,348 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import '../../styles/global.css';
+
+const title = "Ramadan 2027 Dates & Prayer Timetable | When is Ramadan 1448 AH | Miqat";
+const description = "Ramadan 2027 (1448 AH) starts around February 8, 2027. Complete Suhoor and Iftar timetable, live Ramadan countdown, Laylat al-Qadr dates, and fasting guidelines.";
+---
+
+<Layout title={title} description={description} canonicalPath="/ramadan-2027">
+  <Header />
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    
+    <!-- Hero Banner with Arabic Calligraphy & Live Countdown -->
+    <div class="relative bg-transparent border-0 px-0 py-3 text-center">
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-radial from-oasis-emerald/15 via-transparent to-transparent blur-3xl"></div>
+
+      <div class="relative z-10 space-y-4 max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oasis-emerald-wash border border-oasis-emerald/30 text-oasis-emerald text-xs font-sans font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-oasis-emerald animate-pulse"></span>
+          <span>Hijri 1448 AH • Holy Month of Fasting</span>
+        </div>
+
+        <div class="font-arabic text-6xl sm:text-7xl md:text-8xl font-bold text-desert-gold py-2 drop-" style="direction: rtl;">
+          شَهْرُ رَمَضَان
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight">
+          Ramadan 2027 Dates & Timetable
+        </h1>
+
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+          Ramadan is the ninth and holiest month of the Islamic lunar calendar. In 2027, Ramadan 1448 AH is astronomically projected to begin on the evening of <strong>Sunday, February 7 or Monday, February 8, 2027</strong>, subject to global Hilal crescent moon sightings.
+        </p>
+
+        <!-- Live Countdown Timer -->
+        <div class="pt-6">
+          <div class="text-xs uppercase font-mono-tech tracking-widest text-stone-500 mb-3">
+            COUNTDOWN TO RAMADAN 1448 AH
+          </div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+            <div class="p-3 sm:p-4 rounded-2xl bg-sand-100 border border-white/[0.08]">
+              <span id="ramadan-cd-days" class="block font-mono-tech text-2xl sm:text-4xl font-bold text-oasis-emerald">--</span>
+              <span class="text-[10px] sm:text-xs font-sans text-stone-500 uppercase tracking-wider">Days</span>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-sand-100 border border-white/[0.08]">
+              <span id="ramadan-cd-hours" class="block font-mono-tech text-2xl sm:text-4xl font-bold text-stone-900">--</span>
+              <span class="text-[10px] sm:text-xs font-sans text-stone-500 uppercase tracking-wider">Hours</span>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-sand-100 border border-white/[0.08]">
+              <span id="ramadan-cd-mins" class="block font-mono-tech text-2xl sm:text-4xl font-bold text-stone-900">--</span>
+              <span class="text-[10px] sm:text-xs font-sans text-stone-500 uppercase tracking-wider">Mins</span>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-sand-100 border border-white/[0.08]">
+              <span id="ramadan-cd-secs" class="block font-mono-tech text-2xl sm:text-4xl font-bold text-desert-gold">--</span>
+              <span class="text-[10px] sm:text-xs font-sans text-stone-500 uppercase tracking-wider">Secs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/prayer-times"
+            class="px-5 py-2.5 rounded-full bg-oasis-emerald text-white text-xs sm:text-sm font-bold hover:bg-oasis-emerald/90 transition-all"
+          >
+            🕌 View Today's Suhoor & Iftar Times
+          </a>
+          <a
+            href="/hijri-calendar"
+            class="px-5 py-2.5 rounded-full bg-sand-100 border border-white/[0.08] text-stone-900 text-xs sm:text-sm font-bold hover:bg-sand-200 transition-all"
+          >
+            📅 Full 1448 Calendar
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Dates & Milestones Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-4 rounded-2xl bg-[#070709] border border-white/[0.06] space-y-2">
+        <div class="text-2xl">🌙</div>
+        <h3 class="font-bold text-stone-900 text-sm">First Day of Fasting</h3>
+        <p class="text-oasis-emerald font-extrabold text-lg">Feb 8, 2027</p>
+        <p class="text-xs text-stone-500">First Taraweeh prayers held on the eve of Feb 7.</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#070709] border border-white/[0.06] space-y-2">
+        <div class="text-2xl">✨</div>
+        <h3 class="font-bold text-stone-900 text-sm">Laylat al-Qadr</h3>
+        <p class="text-desert-gold font-extrabold text-lg">March 5–6, 2027</p>
+        <p class="text-xs text-stone-500">27th night of Ramadan (sought in all last 10 odd nights).</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#070709] border border-white/[0.06] space-y-2">
+        <div class="text-2xl">⏳</div>
+        <h3 class="font-bold text-stone-900 text-sm">End of Ramadan</h3>
+        <p class="text-stone-900 font-extrabold text-lg">March 9, 2027</p>
+        <p class="text-xs text-stone-500">29 or 30 days of daily dawn-to-dusk fasting.</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#070709] border border-white/[0.06] space-y-2">
+        <div class="text-2xl">🎉</div>
+        <h3 class="font-bold text-stone-900 text-sm">Eid al-Fitr</h3>
+        <p class="text-oasis-emerald font-extrabold text-lg">March 10, 2027</p>
+        <p class="text-xs text-stone-500">1 Shawwal 1448 AH celebration with communal prayers.</p>
+      </div>
+    </div>
+
+    <!-- Educational Guide & Suhoor / Iftar Explained -->
+    <div class="rounded-3xl border border-white/[0.08] bg-white p-6 sm:p-8 space-y-6">
+      <h2 class="text-2xl font-bold text-stone-900">Understanding Ramadan Fasting (Sawm)</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-oasis-emerald flex items-center gap-2">
+            <span>🌅</span>
+            <span>Suhoor (Pre-Dawn Meal)</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Suhoor is the blessed pre-dawn meal eaten before the break of dawn. Fasting begins at the true dawn (Fajr time). In Miqat, checking your local Fajr prayer gives the exact minute Suhoor ends (Imsak).
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-desert-gold flex items-center gap-2">
+            <span>🌇</span>
+            <span>Iftar (Breaking the Fast)</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            The fast is broken immediately at sunset with the call to Maghrib prayer. It is Sunnah to break the fast with dates and water before performing the Maghrib Salah.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Laylat al-Qadr 2027 Odd Nights Table -->
+    <div class="rounded-3xl border border-white/[0.08] bg-white p-6 sm:p-8 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-stone-900">Laylat al-Qadr 2027 Odd Nights (1448 AH)</h2>
+          <p class="text-xs text-stone-500">The Night of Power is sought across the last ten odd nights of Ramadan:</p>
+        </div>
+        <a href="/laylat-al-qadr" class="text-xs text-oasis-emerald font-bold hover:underline">Full Guide →</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 pt-2">
+        <div class="p-3.5 rounded-2xl bg-sand-100 border border-white/[0.08] text-center">
+          <p class="text-[10px] text-stone-500 uppercase font-mono-tech">21st Night</p>
+          <p class="text-sm font-bold text-stone-900 mt-0.5">Feb 27–28, 2027</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sand-100 border border-white/[0.08] text-center">
+          <p class="text-[10px] text-stone-500 uppercase font-mono-tech">23rd Night</p>
+          <p class="text-sm font-bold text-stone-900 mt-0.5">Mar 1–2, 2027</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sand-100 border border-white/[0.08] text-center">
+          <p class="text-[10px] text-stone-500 uppercase font-mono-tech">25th Night</p>
+          <p class="text-sm font-bold text-stone-900 mt-0.5">Mar 3–4, 2027</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-desert-gold-wash border border-desert-gold/30 text-center">
+          <p class="text-[10px] text-desert-gold font-bold uppercase font-mono-tech">27th Night (Most Likely)</p>
+          <p class="text-sm font-bold text-desert-gold mt-0.5">Mar 5–6, 2027</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sand-100 border border-white/[0.08] text-center">
+          <p class="text-[10px] text-stone-500 uppercase font-mono-tech">29th Night</p>
+          <p class="text-sm font-bold text-stone-900 mt-0.5">Mar 7–8, 2027</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- City Timetables Directory Section -->
+    <div class="rounded-3xl border border-white/[0.08] bg-white p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-stone-900">Ramadan 2027 City Timetables</h2>
+          <p class="text-xs text-stone-600 mt-0.5">
+            Verified 30-day Suhoor (Sehri) and Iftar schedules with Fajr and Maghrib times across 70 major cities
+          </p>
+        </div>
+        <a
+          href="/sehri-iftar-times"
+          class="px-4 py-2 rounded-full text-xs font-bold bg-oasis-emerald text-white hover:bg-oasis-emerald/90 transition-all self-start sm:self-auto"
+        >
+          Browse All 70 Cities →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 text-xs">
+        <a href="/prayer-times/mecca" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🕋</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Mecca</span>
+          <span class="text-[10px] text-stone-500">Saudi Arabia</span>
+        </a>
+        <a href="/prayer-times/medina" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🕌</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Medina</span>
+          <span class="text-[10px] text-stone-500">Saudi Arabia</span>
+        </a>
+        <a href="/prayer-times/dubai" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇦🇪</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Dubai</span>
+          <span class="text-[10px] text-stone-500">UAE</span>
+        </a>
+        <a href="/prayer-times/delhi" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇮🇳</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Delhi</span>
+          <span class="text-[10px] text-stone-500">India</span>
+        </a>
+        <a href="/prayer-times/karachi" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇵🇰</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Karachi</span>
+          <span class="text-[10px] text-stone-500">Pakistan</span>
+        </a>
+        <a href="/prayer-times/london" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇬🇧</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">London</span>
+          <span class="text-[10px] text-stone-500">United Kingdom</span>
+        </a>
+        <a href="/prayer-times/jakarta" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇮🇩</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Jakarta</span>
+          <span class="text-[10px] text-stone-500">Indonesia</span>
+        </a>
+        <a href="/prayer-times/kuala-lumpur" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇲🇾</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Kuala Lumpur</span>
+          <span class="text-[10px] text-stone-500">Malaysia</span>
+        </a>
+        <a href="/prayer-times/istanbul" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇹🇷</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Istanbul</span>
+          <span class="text-[10px] text-stone-500">Turkey</span>
+        </a>
+        <a href="/prayer-times/cairo" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇪🇬</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Cairo</span>
+          <span class="text-[10px] text-stone-500">Egypt</span>
+        </a>
+        <a href="/prayer-times/new-york" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇺🇸</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">New York</span>
+          <span class="text-[10px] text-stone-500">United States</span>
+        </a>
+        <a href="/prayer-times/toronto" class="p-3 rounded-2xl bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col items-center text-center group">
+          <span class="text-xl mb-1">🇨🇦</span>
+          <span class="font-bold text-stone-900 group-hover:text-oasis-emerald">Toronto</span>
+          <span class="text-[10px] text-stone-500">Canada</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <LocationModal />
+
+  <!-- Autonomous Zero-Maintenance Countdown Script -->
+  <script>
+    import { getHijriDate, hijriToGregorian } from '../../utils/islamic-engine.js';
+
+    (function() {
+      function getNextRamadanTarget() {
+        const now = new Date();
+        let offset = 0;
+        try {
+          const stored = localStorage.getItem('miqat-offset');
+          if (stored !== null) offset = parseInt(stored, 10) || 0;
+        } catch (_) {}
+
+        const hijri = getHijriDate(now, { offsetDays: offset });
+        let targetYear = hijri.year;
+        // If we are currently past 1st Ramadan of this Hijri year, count to next Ramadan
+        if (hijri.month > 9 || (hijri.month === 9 && hijri.day > 1)) {
+          targetYear = hijri.year + 1;
+        }
+        const gDate = hijriToGregorian(targetYear, 9, 1);
+        const adjustedMs = gDate.getTime() - (offset * 86400000);
+        return adjustedMs;
+      }
+
+      let targetTime = getNextRamadanTarget();
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          // If expired, advance to the subsequent Ramadan cycle
+          targetTime = getNextRamadanTarget();
+          if (targetTime - now <= 0) {
+            const dEl = document.getElementById('ramadan-cd-days');
+            if (dEl) dEl.textContent = '0';
+            return;
+          }
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        const dEl = document.getElementById('ramadan-cd-days');
+        const hEl = document.getElementById('ramadan-cd-hours');
+        const mEl = document.getElementById('ramadan-cd-mins');
+        const sEl = document.getElementById('ramadan-cd-secs');
+
+        if (dEl) dEl.textContent = String(days);
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+        if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      window.addEventListener('miqat:offset-change', () => {
+        targetTime = getNextRamadanTarget();
+        updateTimer();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'miqat-offset') {
+          targetTime = getNextRamadanTarget();
+          updateTimer();
+        }
+      });
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+  </script>
+
+  <!-- Schema.org Event JSON-LD -->
+  <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "Ramadan 2027 (1448 AH)",
+      "startDate": "2027-02-08",
+      "endDate": "2027-03-09",
+      "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "description": "The Holy Islamic Month of Ramadan 1448 AH, observed worldwide through fasting from dawn until sunset.",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Miqat",
+        "url": "https://miqat.xicae.dev"
+      }
+    }
+  </script>
+</Layout>

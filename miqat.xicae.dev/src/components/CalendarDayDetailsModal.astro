@@ -1,0 +1,145 @@
+---
+// CalendarDayDetailsModal.astro
+// Modular Architecture: Strictly < 300 Lines Rule Compliant
+// Accessible Dialog for interactive calendar day inspection
+---
+
+<div
+  id="day-details-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-200"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-day-title"
+>
+  <div
+    id="day-details-card"
+    class="relative max-w-lg w-full rounded-[36px] bg-[#0A0A0E] border border-white/[0.12] p-5 sm:p-8 shadow-2xl backdrop-blur-xl scale-95 transition-transform duration-200 max-h-[90vh] overflow-y-auto space-y-6 text-[#FFFFFF]"
+  >
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse"></span>
+        <span class="font-sans text-xs font-bold uppercase tracking-wider text-[#FFFFFF]">
+          Day Details & Prayer Times
+        </span>
+      </div>
+
+      <button
+        id="modal-close-btn"
+        type="button"
+        class="px-3 py-1 rounded-full text-xs font-sans font-semibold text-[#A1A1AA] hover:text-[#FFFFFF] bg-white/10 hover:bg-white/20 transition-all cursor-pointer shadow-2xs"
+        aria-label="Close modal"
+      >
+        ✕ Close
+      </button>
+    </div>
+
+    <!-- Date Title & Calligraphy -->
+    <div class="space-y-1 text-center sm:text-left">
+      <h3
+        id="modal-day-title-ar"
+        class="font-arabic text-3xl sm:text-4xl font-bold text-[#FFFFFF] text-center sm:text-left"
+      >
+        --
+      </h3>
+      <p
+        id="modal-day-title-en"
+        class="font-editorial text-lg sm:text-xl font-bold text-[#10B981]"
+      >
+        --
+      </p>
+      <p
+        id="modal-day-gregorian"
+        class="font-editorial italic text-xs sm:text-sm text-[#A1A1AA]"
+      >
+        --
+      </p>
+    </div>
+
+    <!-- Telemetry Cards Grid -->
+    <div class="space-y-3 font-mono-tech">
+      <!-- Fasting Status Card -->
+      <div
+        id="modal-fasting-card"
+        class="p-4 rounded-2xl border transition-all"
+      >
+        <div class="flex items-center gap-2 text-xs font-bold uppercase">
+          <span id="modal-fasting-icon">🌿</span>
+          <span id="modal-fasting-status">Fasting Status</span>
+        </div>
+        <p id="modal-fasting-detail" class="mt-1 text-xs opacity-90">
+          --
+        </p>
+      </div>
+
+      <!-- Islamic Event (if applicable) -->
+      <div
+        id="modal-event-card"
+        class="hidden p-4 rounded-2xl border border-[#E5A855]/40 bg-[#E5A855]/10 text-[#E5A855]"
+      >
+        <div class="flex items-center gap-2 text-xs font-bold uppercase">
+          <span>★</span>
+          <span>Islamic Occasion</span>
+        </div>
+        <p id="modal-event-title" class="mt-1 text-sm font-bold">
+          --
+        </p>
+        <p id="modal-event-ar" class="text-xs font-arabic mt-0.5">
+          --
+        </p>
+      </div>
+
+      <!-- Moon Phase & Prayer Times Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Moon Phase Box -->
+        <div class="p-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] shadow-2xs space-y-1">
+          <div class="text-[10px] text-[#A1A1AA] uppercase">Moon Phase</div>
+          <div class="flex items-center gap-2">
+            <span id="modal-moon-symbol" class="text-2xl">🌓</span>
+            <div>
+              <div id="modal-moon-phase-en" class="text-xs font-bold text-[#FFFFFF]">--</div>
+              <div id="modal-moon-illumination" class="text-[10px] text-[#10B981] font-semibold">--% Illum</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Coordinates Box -->
+        <div class="p-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] shadow-2xs space-y-1">
+          <div class="text-[10px] text-[#A1A1AA] uppercase">Calculated For</div>
+          <div id="modal-location-city" class="text-xs font-bold text-[#FFFFFF]">--</div>
+          <div id="modal-location-tz" class="text-[10px] text-[#A1A1AA] truncate">--</div>
+        </div>
+      </div>
+
+      <!-- Prayer Times Strip for this specific day -->
+      <div class="p-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] shadow-2xs space-y-2">
+        <div class="flex items-center justify-between text-[10px] text-[#A1A1AA] uppercase">
+          <span>Astronomical Prayer Times</span>
+          <span id="modal-prayer-date-tag" class="font-bold text-[#A1A1AA]">--</span>
+        </div>
+        <div id="modal-prayer-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="flex items-center justify-between gap-3 pt-2">
+      <button
+        id="modal-copy-btn"
+        type="button"
+        class="flex-1 py-2.5 px-4 rounded-full text-xs font-mono-tech font-bold bg-white/[0.06] hover:bg-white/10 text-[#A1A1AA] hover:text-[#FFFFFF] border border-white/[0.08] transition-all cursor-pointer active:scale-98 text-center shadow-2xs"
+      >
+        📋 COPY BILINGUAL DATE
+      </button>
+
+      <button
+        id="modal-done-btn"
+        type="button"
+        class="py-2.5 px-6 rounded-full text-xs font-mono-tech font-bold bg-[#10B981] text-white hover:bg-[#10B981] transition-all cursor-pointer active:scale-98 shadow-sm"
+      >
+        DONE
+      </button>
+    </div>
+  </div>
+</div>

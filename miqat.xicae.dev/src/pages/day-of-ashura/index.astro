@@ -1,0 +1,227 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import '../../styles/global.css';
+
+const title = "Day of Ashura • 10 Muharram Fasting, Virtue & Significance | Miqat";
+const description = "Day of Ashura (10 Muharram) Sunnah fasting, hadith virtues, and historical significance. Live countdown to upcoming Ashura and Tasu'a (9 Muharram) dates.";
+---
+
+<Layout title={title} description={description} canonicalPath="/day-of-ashura">
+  <Header />
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    
+    <!-- Hero Banner -->
+    <div class="relative bg-transparent border-0 px-0 py-3 text-center">
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-radial from-oasis-emerald/15 via-transparent to-transparent blur-3xl"></div>
+
+      <div class="relative z-10 space-y-4 max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oasis-emerald-wash border border-oasis-emerald/30 text-oasis-emerald text-xs font-sans font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-oasis-emerald animate-pulse"></span>
+          <span id="ashura-badge">10 Muharram • Sacred Month of Allah</span>
+        </div>
+
+        <div class="font-arabic text-6xl sm:text-7xl md:text-8xl font-bold text-oasis-emerald py-2 drop-" style="direction: rtl;">
+          يَوْمُ عَاشُورَاء
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight">
+          The Day of Ashura
+        </h1>
+
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+          Observed on the 10th day of Muharram, the first month of the Islamic calendar. It commemorates the day Allah delivered Prophet Musa (Moses) and the Children of Israel from the tyranny of Pharaoh.
+        </p>
+
+        <!-- Live Countdown Timer -->
+        <div class="pt-6">
+          <div id="ashura-cd-label" class="text-xs uppercase font-mono-tech tracking-widest text-stone-500 mb-3">
+            COUNTDOWN TO UPCOMING DAY OF ASHURA
+          </div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+            <div class="p-3 sm:p-4 rounded-2xl bg-sand-100 border border-white/[0.08]">
+              <span id="ashura-cd-days" class="block font-mono-tech text-2xl sm:text-4xl font-bold text-oasis-emerald">--</span>
+              <span class="text-[10px] sm:text-xs font-sans text-stone-500 uppercase tracking-wider">Days</span>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-sand-100 border border-white/[0.08]">
+              <span id="ashura-cd-hours" class="block font-mono-tech text-2xl sm:text-4xl font-bold text-stone-900">--</span>
+              <span class="text-[10px] sm:text-xs font-sans text-stone-500 uppercase tracking-wider">Hours</span>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-sand-100 border border-white/[0.08]">
+              <span id="ashura-cd-mins" class="block font-mono-tech text-2xl sm:text-4xl font-bold text-stone-900">--</span>
+              <span class="text-[10px] sm:text-xs font-sans text-stone-500 uppercase tracking-wider">Mins</span>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-sand-100 border border-white/[0.08]">
+              <span id="ashura-cd-secs" class="block font-mono-tech text-2xl sm:text-4xl font-bold text-desert-gold">--</span>
+              <span class="text-[10px] sm:text-xs font-sans text-stone-500 uppercase tracking-wider">Secs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prophetic Hadith Callout -->
+        <div class="p-6 rounded-3xl bg-sand-100 border border-white/[0.08] space-y-2 text-center mt-6">
+          <p class="font-arabic text-lg sm:text-xl text-stone-900 font-bold leading-relaxed" style="direction: rtl;">
+            صِيَامُ يَوْمِ عَاشُورَاءَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ
+          </p>
+          <p class="text-xs text-stone-600 italic">
+            "Fasting on the Day of Ashura, I hope that Allah will accept it as expiation for the sins of the year that has gone before." (Prophet Muhammad ﷺ — Sahih Muslim)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Sunnah of Fasting: 9th & 10th of Muharram -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#070709] border border-white/[0.06] space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🌙</span>
+            <h2 class="text-lg font-bold text-stone-900">Tasu'a (9 Muharram)</h2>
+          </div>
+          <span id="tasua-greg-tag" class="text-xs font-mono-tech font-bold text-oasis-emerald">--</span>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          The Prophet Muhammad ﷺ expressed the intention to fast on the 9th of Muharram in addition to the 10th: <em>"If I live until next year, I will certainly fast the ninth day."</em> (Sahih Muslim). Islamic scholars strongly advise pairing the 9th with the 10th.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-3xl bg-oasis-emerald-wash border border-oasis-emerald/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">⭐</span>
+            <h2 class="text-lg font-bold text-oasis-emerald">Ashura (10 Muharram)</h2>
+          </div>
+          <span id="ashura-greg-tag" class="text-xs font-mono-tech font-bold text-oasis-emerald">--</span>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+          The core fasting day that expiates an entire year of minor sins. If someone misses the 9th, fasting the 10th and 11th together is also recommended by classical jurists.
+        </p>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="p-6 rounded-3xl bg-[#070709] border border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="font-bold text-stone-900 text-sm">Need local fasting times?</h3>
+        <p class="text-xs text-stone-500">Check today's Fajr (Suhoor) and Maghrib (Iftar) times for your city</p>
+      </div>
+      <a
+        href="/prayer-times"
+        class="px-5 py-2.5 rounded-full bg-oasis-emerald text-white text-xs font-bold hover:bg-oasis-emerald/90 transition-all shrink-0"
+      >
+        🕌 View Prayer Times
+      </a>
+    </div>
+
+  </main>
+
+  <LocationModal />
+
+  <script>
+    import { getHijriDate, hijriToGregorian } from '../../utils/islamic-engine.js';
+
+    (function() {
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function getNextAshuraTarget() {
+        const now = new Date();
+        let offset = 0;
+        try {
+          const stored = localStorage.getItem('miqat-offset');
+          if (stored !== null) offset = parseInt(stored, 10) || 0;
+        } catch (_) {}
+
+        const hijri = getHijriDate(now, { offsetDays: offset });
+        let targetYear = hijri.year;
+        // If we are past 10 Muharram in the current Hijri year, target next year's 10 Muharram
+        if (hijri.month > 1 || (hijri.month === 1 && hijri.day > 10)) {
+          targetYear = hijri.year + 1;
+        }
+
+        const tasuaGDate = hijriToGregorian(targetYear, 1, 9);
+        const ashuraGDate = hijriToGregorian(targetYear, 1, 10);
+        const adjustedAshuraMs = ashuraGDate.getTime() - (offset * 86400000);
+        const adjustedTasuaMs = tasuaGDate.getTime() - (offset * 86400000);
+
+        return {
+          targetYear,
+          ashuraMs: adjustedAshuraMs,
+          ashuraDate: new Date(adjustedAshuraMs),
+          tasuaDate: new Date(adjustedTasuaMs)
+        };
+      }
+
+      let info = getNextAshuraTarget();
+
+      function updateUI() {
+        const tasuaTag = document.getElementById('tasua-greg-tag');
+        const ashuraTag = document.getElementById('ashura-greg-tag');
+        const cdLabel = document.getElementById('ashura-cd-label');
+        const badge = document.getElementById('ashura-badge');
+
+        if (tasuaTag) {
+          tasuaTag.textContent = `${info.tasuaDate.getUTCDate()} ${monthNames[info.tasuaDate.getUTCMonth()]} ${info.tasuaDate.getUTCFullYear()}`;
+        }
+        if (ashuraTag) {
+          ashuraTag.textContent = `${info.ashuraDate.getUTCDate()} ${monthNames[info.ashuraDate.getUTCMonth()]} ${info.ashuraDate.getUTCFullYear()}`;
+        }
+        if (cdLabel) {
+          cdLabel.textContent = `COUNTDOWN TO ASHURA ${info.targetYear} AH`;
+        }
+        if (badge) {
+          badge.textContent = `10 Muharram ${info.targetYear} AH • Sacred Month of Allah`;
+        }
+      }
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = info.ashuraMs - now;
+
+        if (diff <= 0) {
+          info = getNextAshuraTarget();
+          updateUI();
+          if (info.ashuraMs - now <= 0) {
+            const dEl = document.getElementById('ashura-cd-days');
+            if (dEl) dEl.textContent = '0';
+            return;
+          }
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        const dEl = document.getElementById('ashura-cd-days');
+        const hEl = document.getElementById('ashura-cd-hours');
+        const mEl = document.getElementById('ashura-cd-mins');
+        const sEl = document.getElementById('ashura-cd-secs');
+
+        if (dEl) dEl.textContent = String(days);
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+        if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      window.addEventListener('miqat:offset-change', () => {
+        info = getNextAshuraTarget();
+        updateUI();
+        updateTimer();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'miqat-offset') {
+          info = getNextAshuraTarget();
+          updateUI();
+          updateTimer();
+        }
+      });
+
+      updateUI();
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+  </script>
+</Layout>

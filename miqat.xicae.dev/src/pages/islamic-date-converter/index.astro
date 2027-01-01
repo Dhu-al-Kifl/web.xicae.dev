@@ -1,0 +1,255 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import '../../styles/global.css';
+
+const title = "Islamic Date Converter • Hijri to Gregorian & Gregorian to Hijri | Miqat";
+const description = "Accurate online Islamic Date Converter. Convert Gregorian dates to Hijri lunar calendar and Hijri dates to Gregorian with verified astronomical accuracy.";
+---
+
+<Layout title={title} description={description} canonicalPath="/islamic-date-converter">
+  <Header />
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    
+    <!-- Hero Header -->
+    <div class="text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-neutral-300 text-xs font-mono">
+        <span>Date Converter</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+        Islamic Date Converter
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+        Convert dates between the Gregorian calendar and the Islamic Hijri calendar.
+      </p>
+    </div>
+
+    <!-- Converter Tabs & Card -->
+    <div class="rounded-[32px] sm:rounded-[40px] border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-6 sm:p-10 backdrop-blur-md space-y-6">
+      
+      <!-- Tab Selector -->
+      <div class="flex items-center justify-center gap-2 border-b border-white/10 pb-6">
+        <button
+          id="tab-greg-to-hijri"
+          type="button"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-500 text-white cursor-pointer transition-all"
+        >
+          Gregorian → Hijri
+        </button>
+        <button
+          id="tab-hijri-to-greg"
+          type="button"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/[0.06] text-slate-300 hover:text-white hover:bg-white/10 border border-white/10 cursor-pointer transition-all"
+        >
+          Hijri → Gregorian
+        </button>
+      </div>
+
+      <!-- PANEL 1: Gregorian to Hijri -->
+      <div id="panel-greg-to-hijri" class="space-y-6">
+        <div class="max-w-md mx-auto space-y-2">
+          <label class="block text-xs font-mono-tech uppercase font-bold text-slate-300">
+            Select Gregorian Date:
+          </label>
+          <input
+            id="greg-input-date"
+            type="date"
+            class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-white font-mono-tech text-base focus:outline-hidden focus:border-emerald-400"
+          />
+        </div>
+
+        <!-- Result Box -->
+        <div class="p-6 rounded-3xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
+          <p class="text-[11px] font-mono-tech uppercase tracking-widest text-emerald-400 font-bold">
+            CORRESPONDING HIJRI DATE
+          </p>
+          <div id="greg-result-ar" class="font-arabic text-4xl sm:text-5xl font-bold text-amber-400 py-1" style="direction: rtl;">
+            --
+          </div>
+          <div id="greg-result-en" class="text-xl sm:text-2xl font-extrabold text-white">
+            --
+          </div>
+          <div id="greg-result-meta" class="text-xs font-mono-tech text-slate-400">
+            --
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Hijri to Gregorian -->
+      <div id="panel-hijri-to-greg" class="hidden space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto">
+          <div>
+            <label class="block text-xs font-mono-tech uppercase font-bold text-slate-300 mb-1">
+              Day (1–30)
+            </label>
+            <input
+              id="hijri-input-day"
+              type="number"
+              min="1"
+              max="30"
+              value="1"
+              class="w-full px-3 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-white font-mono-tech focus:outline-hidden focus:border-amber-400"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-mono-tech uppercase font-bold text-slate-300 mb-1">
+              Month
+            </label>
+            <select
+              id="hijri-input-month"
+              class="w-full px-3 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-white font-mono-tech text-xs focus:outline-hidden focus:border-amber-400"
+            >
+              <option value="1">1. Muharram</option>
+              <option value="2">2. Safar</option>
+              <option value="3">3. Rabi' al-Awwal</option>
+              <option value="4" selected>4. Rabi' al-Thani</option>
+              <option value="5">5. Jumada al-Ula</option>
+              <option value="6">6. Jumada al-Akhirah</option>
+              <option value="7">7. Rajab</option>
+              <option value="8">8. Sha'ban</option>
+              <option value="9">9. Ramadan</option>
+              <option value="10">10. Shawwal</option>
+              <option value="11">11. Dhu al-Qi'dah</option>
+              <option value="12">12. Dhu al-Hijjah</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono-tech uppercase font-bold text-slate-300 mb-1">
+              Year (AH)
+            </label>
+            <input
+              id="hijri-input-year"
+              type="number"
+              min="1"
+              max="1600"
+              value="1448"
+              class="w-full px-3 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-white font-mono-tech focus:outline-hidden focus:border-amber-400"
+            />
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button
+            id="btn-convert-hijri-to-greg"
+            type="button"
+            class="px-6 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95"
+          >
+            Convert to Gregorian Date
+          </button>
+        </div>
+
+        <!-- Hijri Result Box -->
+        <div class="p-6 rounded-3xl bg-amber-500/10 border border-amber-500/30 text-center space-y-2">
+          <p class="text-[11px] font-mono-tech uppercase tracking-widest text-amber-400 font-bold">
+            CORRESPONDING GREGORIAN DATE
+          </p>
+          <div id="hijri-result-greg" class="text-2xl sm:text-3xl font-extrabold text-white">
+            --
+          </div>
+          <div id="hijri-result-weekday" class="text-xs font-mono-tech text-slate-400">
+            --
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <LocationModal />
+
+  <script>
+    import { getHijriDate, hijriToGregorian } from '../../utils/islamic-engine.js';
+
+    // Tabs
+    const tabG2H = document.getElementById('tab-greg-to-hijri');
+    const tabH2G = document.getElementById('tab-hijri-to-greg');
+    const panelG2H = document.getElementById('panel-greg-to-hijri');
+    const panelH2G = document.getElementById('panel-hijri-to-greg');
+
+    tabG2H?.addEventListener('click', () => {
+      tabG2H.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-500 text-white cursor-pointer transition-all';
+      tabH2G.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/[0.06] text-slate-300 hover:text-white hover:bg-white/10 border border-white/10 cursor-pointer transition-all';
+      panelG2H?.classList.remove('hidden');
+      panelH2G?.classList.add('hidden');
+    });
+
+    tabH2G?.addEventListener('click', () => {
+      tabH2G.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-amber-500 text-black cursor-pointer transition-all';
+      tabG2H.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/[0.06] text-slate-300 hover:text-white hover:bg-white/10 border border-white/10 cursor-pointer transition-all';
+      panelH2G?.classList.remove('hidden');
+      panelG2H?.classList.add('hidden');
+    });
+
+    // Greg -> Hijri logic
+    const gregInput = document.getElementById('greg-input-date') as HTMLInputElement;
+    if (gregInput) {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      gregInput.value = `${y}-${m}-${d}`;
+
+      function updateG2H() {
+        if (!gregInput.value) return;
+        const [yNum, mNum, dNum] = gregInput.value.split('-').map(Number);
+        const dt = new Date(Date.UTC(yNum, mNum - 1, dNum, 12, 0, 0));
+        const res = getHijriDate(dt);
+
+        const ar = document.getElementById('greg-result-ar');
+        const en = document.getElementById('greg-result-en');
+        const meta = document.getElementById('greg-result-meta');
+
+        if (ar) ar.textContent = res.hijriFormattedAr;
+        if (en) en.textContent = res.hijriFormattedEn;
+        if (meta) meta.textContent = `Weekday: ${res.weekdayEn} (${res.weekdayAr}) • Moon: ${res.moonPhase?.phaseNameEn || res.moonPhase?.nameEn || 'Verified'}`;
+      }
+
+      gregInput.addEventListener('input', updateG2H);
+      updateG2H();
+    }
+
+    // Hijri -> Greg logic (Calibrated Astronomical Conversion)
+    function updateH2G() {
+      const day = parseInt((document.getElementById('hijri-input-day') as HTMLInputElement)?.value || '1', 10);
+      const month = parseInt((document.getElementById('hijri-input-month') as HTMLSelectElement)?.value || '1', 10);
+      const year = parseInt((document.getElementById('hijri-input-year') as HTMLInputElement)?.value || '1448', 10);
+
+      const targetDate = hijriToGregorian(year, month, day);
+      const resEl = document.getElementById('hijri-result-greg');
+      const wEl = document.getElementById('hijri-result-weekday');
+
+      const formatted = targetDate.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      if (resEl) resEl.textContent = `${targetDate.getUTCDate()} ${targetDate.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })} ${targetDate.getUTCFullYear()} CE`;
+      if (wEl) wEl.textContent = formatted;
+    }
+
+    document.getElementById('btn-convert-hijri-to-greg')?.addEventListener('click', updateH2G);
+    document.getElementById('hijri-input-day')?.addEventListener('input', updateH2G);
+    document.getElementById('hijri-input-month')?.addEventListener('change', updateH2G);
+    document.getElementById('hijri-input-year')?.addEventListener('input', updateH2G);
+
+    // Initial Hijri conversion
+    updateH2G();
+  </script>
+
+  <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Miqat Islamic Date Converter",
+      "url": "https://miqat.xicae.dev/islamic-date-converter",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "description": "Convert between Gregorian and Hijri calendar dates instantaneously with verified astronomical accuracy."
+    }
+  </script>
+</Layout>

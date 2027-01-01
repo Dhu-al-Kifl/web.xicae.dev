@@ -1,0 +1,68 @@
+---
+interface Props {
+  hub: {
+    name: string;
+    country: string;
+    countryCode: string;
+    lat: number;
+    lon: number;
+    qibla: number;
+    cardinal: string;
+    distanceKm: number;
+    method: string;
+  };
+}
+
+const { hub } = Astro.props;
+---
+
+<div class="relative bg-transparent border-0 px-0 py-4 overflow-hidden text-center sm:text-left">
+  <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-radial from-emerald-500/15 via-transparent to-transparent blur-3xl"></div>
+
+  <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-sans font-bold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>{hub.country} • {hub.method}</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-sans tracking-tight">
+        Prayer Times in {hub.name}
+      </h1>
+
+      <p class="font-arabic text-xl sm:text-2xl text-amber-400 font-bold">
+        مَوَاقِيتُ الصَّلَاةِ فِي {hub.name.toUpperCase()}
+      </p>
+
+      <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+        Today's verified Islamic prayer times for {hub.name}, {hub.country} ({hub.lat}° N, {hub.lon}° E). Calculated using the {hub.method} standard with real-time countdown, Qibla compass bearing ({hub.qibla}° {hub.cardinal}), and monthly timetable.
+      </p>
+
+      <div class="flex items-center justify-center sm:justify-start gap-2 text-xs font-mono-tech text-slate-300 pt-1">
+        <span class="text-emerald-400">📅</span>
+        <span id="city-date-display">Today's Verified Schedule</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:items-end gap-2.5 text-center sm:text-right">
+      <div class="flex items-center gap-2 justify-center sm:justify-end flex-wrap">
+        <div class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-mono-tech font-bold text-white">
+          📍 {hub.lat}° N, {hub.lon}° E
+        </div>
+        <button
+          id="city-not-my-area-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-sans font-semibold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 transition-all cursor-pointer flex items-center gap-1.5 active:scale-95"
+          title="Prayer times don't match your exact town or village? Click here"
+        >
+          <span>🐥</span>
+          <span>Not My Area?</span>
+        </button>
+      </div>
+
+      <a href="#qibla" class="text-xs text-amber-400 hover:text-amber-300 font-bold transition-colors">
+        🕋 Qibla Direction: {hub.qibla}° {hub.cardinal} ({hub.distanceKm.toLocaleString()} km) ↓
+      </a>
+    </div>
+  </div>
+</div>

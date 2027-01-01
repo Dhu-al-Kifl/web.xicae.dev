@@ -1,0 +1,277 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import '../../styles/global.css';
+
+const title = "Islamic Moon Sighting & Lunar Phases • Hilal Crescent Sighting Guide | Miqat";
+const description = "Accurate live Moon phase visualizer, illumination percentage, Islamic crescent (Hilal) sighting criteria, and Umm al-Qura lunar calendar. 1-click moon offset control.";
+
+const MOON_PHASES = [
+  { nameEn: "New Moon", nameAr: "المُحَاق", symbol: "🌑", daySpan: "Day 0 - 1", desc: "Moon is between Earth and Sun; illuminated side faces away from Earth. Not visible." },
+  { nameEn: "Waxing Crescent (Hilal)", nameAr: "الهِلَال", symbol: "🌒", daySpan: "Day 1 - 6", desc: "First visible silver crescent marking the beginning of a new Islamic Hijri month." },
+  { nameEn: "First Quarter", nameAr: "التَّرْبِيعُ الأَوَّل", symbol: "🌓", daySpan: "Day 7 - 9", desc: "Right half of the Moon is illuminated; reaches zenith at sunset." },
+  { nameEn: "Waxing Gibbous", nameAr: "الأَحْدَبُ المُتَزَايِد", symbol: "🌔", daySpan: "Day 10 - 13", desc: "More than half illuminated and waxing toward the Full Moon." },
+  { nameEn: "Full Moon (Badr)", nameAr: "البَدْرُ التَّام", symbol: "🌕", daySpan: "Day 14 - 15", desc: "Fully illuminated Moon opposite the Sun. These are the sacred White Days (Ayyam al-Beed)." },
+  { nameEn: "Waning Gibbous", nameAr: "الأَحْدَبُ المُتَنَاقِص", symbol: "🌖", daySpan: "Day 16 - 21", desc: "Illumination begins shrinking on the right edge as the Moon rises later each night." },
+  { nameEn: "Last Quarter", nameAr: "التَّرْبِيعُ الأَخِير", symbol: "🌗", daySpan: "Day 22 - 24", desc: "Left half of the Moon is illuminated; visible in early morning hours." },
+  { nameEn: "Waning Crescent (Urjun)", nameAr: "العُرْجُونُ القَدِيم", symbol: "🌘", daySpan: "Day 25 - 29", desc: "Faint crescent visible just before dawn before disappearing into New Moon conjunction." },
+];
+---
+
+<Layout title={title} description={description} canonicalPath="/moon-sighting">
+  <Header />
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    
+    <!-- Hero Header & Interactive Lunar Orb -->
+    <div class="relative bg-transparent border-0 px-0 py-3 text-center">
+      <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-radial from-desert-gold/10 via-transparent to-transparent blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-radial from-oasis-emerald/10 via-transparent to-transparent blur-3xl"></div>
+
+      <!-- Top Title -->
+      <div class="relative z-10 flex flex-col items-center justify-center space-y-2 pb-6 border-b border-white/[0.08]">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-desert-gold-wash border border-desert-gold/20 text-desert-gold text-xs font-sans font-bold uppercase tracking-wider">
+          <span>🌙</span>
+          <span>Live Moon Phase & Hilal Sighting</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 font-sans tracking-tight">
+          Islamic Moon Sighting & Phases
+        </h1>
+        <p class="font-arabic text-xl sm:text-2xl text-desert-gold font-bold">
+          رُؤْيَةُ الهِلَالِ وَأَطْوَارُ القَمَرِ الشَّرْعِيَّة
+        </p>
+      </div>
+
+      <!-- Interactive Lunar Orb Centerpiece -->
+      <div class="relative z-10 flex flex-col items-center justify-center pt-8 pb-6 space-y-6">
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden bg-stone-900 border border-white/[0.08] flex items-center justify-center">
+          <svg
+            id="moon-page-canvas"
+            viewBox="0 0 200 200"
+            class="w-full h-full"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="moonGlowPage" cx="40%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#FFFBEB" />
+                <stop offset="50%" stop-color="#FDE68A" />
+                <stop offset="85%" stop-color="#EAB308" />
+                <stop offset="100%" stop-color="#CA8A04" />
+              </radialGradient>
+
+              <radialGradient id="darkSidePage" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(14, 19, 31, 0.8)" />
+                <stop offset="100%" stop-color="rgba(6, 8, 14, 0.95)" />
+              </radialGradient>
+            </defs>
+
+            <!-- Dark Side Background -->
+            <circle cx="100" cy="100" r="95" fill="url(#darkSidePage)" />
+
+            <!-- Dynamic Illuminated Moon Path -->
+            <path
+              id="moon-page-illum-path"
+              d="M 100 5 A 95 95 0 0 1 100 195 A 95 95 0 0 0 100 5"
+              fill="url(#moonGlowPage)"
+              class="transition-all duration-300"
+            />
+
+            <!-- Subtle Crater Details -->
+            <g opacity="0.15" class="pointer-events-none">
+              <circle cx="75" cy="65" r="16" fill="#78350F" />
+              <circle cx="125" cy="120" r="22" fill="#78350F" />
+              <circle cx="70" cy="130" r="12" fill="#78350F" />
+              <circle cx="130" cy="70" r="14" fill="#78350F" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Live Telemetry Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sand-100 border border-white/[0.08] text-xs font-mono-tech">
+          <span id="moon-page-symbol" class="text-base">🌕</span>
+          <span id="moon-page-phase-name" class="font-bold text-desert-gold uppercase">Waxing Gibbous</span>
+          <span class="text-stone-400">•</span>
+          <span id="moon-page-illum-pct" class="font-bold text-oasis-emerald">84.2%</span>
+        </div>
+
+        <!-- Lunar Scrubber -->
+        <div class="w-full max-w-md space-y-2 pt-2 text-center">
+          <div class="flex items-center justify-between text-xs font-mono-tech text-stone-500">
+            <span>SCRUB LUNAR CYCLE:</span>
+            <button id="moon-page-reset-btn" type="button" class="text-oasis-emerald font-bold hover:underline cursor-pointer hidden">
+              RESET TO TODAY
+            </button>
+          </div>
+          <input
+            id="moon-page-scrubber"
+            type="range"
+            min="0"
+            max="29.53"
+            step="0.1"
+            value="10.5"
+            class="w-full h-2 bg-sand-200 rounded-lg appearance-none cursor-pointer accent-oasis-emerald"
+            aria-label="Lunar Cycle Scrubber"
+          />
+          <div class="flex justify-between text-[10px] font-mono-tech text-stone-400">
+            <span>DAY 0 (NEW MOON)</span>
+            <span>DAY 15 (FULL MOON)</span>
+            <span>DAY 29 (CRESCENT)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- The 8 Islamic Lunar Phases Breakdown -->
+    <div class="bg-transparent border-t border-white/[0.06] px-0 pt-5 pb-2 space-y-6">
+      <div class="border-b border-white/[0.08] pb-4">
+        <h2 class="text-2xl font-bold font-sans text-stone-900">
+          The 8 Lunar Phases in Islamic Tradition
+        </h2>
+        <p class="text-xs text-stone-500 mt-0.5">
+          From the physical sighting of the crescent Hilal to the radiant Full Moon of Ayyam al-Beed.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {MOON_PHASES.map(phase => (
+          <div class="p-4 rounded-2xl bg-sand-100 border border-white/[0.08] space-y-1.5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">{phase.symbol}</span>
+                <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded-full bg-white text-stone-700">
+                  {phase.daySpan}
+                </span>
+              </div>
+              <h3 class="text-sm font-bold font-sans text-stone-900 mt-2">
+                {phase.nameEn}
+              </h3>
+              <p class="font-arabic text-xs font-semibold text-oasis-emerald">
+                {phase.nameAr}
+              </p>
+            </div>
+            <p class="text-[11px] text-stone-600 leading-relaxed mt-2 pt-2 border-t border-white/[0.08]">
+              {phase.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Sighting Methodology & Offset Explanation -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-6 sm:p-8 rounded-2xl bg-[#070709] border border-white/[0.06] space-y-3">
+        <div class="flex items-center gap-2 text-desert-gold">
+          <span class="text-2xl">🔭</span>
+          <h3 class="text-lg font-bold font-sans text-stone-900">Why Islamic Dates Differ by 1 Day</h3>
+        </div>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          Islamic months start when the new crescent moon (Hilal) is sighted after sunset. Because the Moon moves eastward relative to the Sun, countries further west see the crescent earlier than countries in the east. Weather conditions, atmospheric altitude, and differing local traditions (physical naked-eye sighting vs. calculated calendar) mean different regions may start a month 24 hours apart.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-2xl bg-[#070709] border border-white/[0.06] space-y-3">
+        <div class="flex items-center gap-2 text-oasis-emerald">
+          <span class="text-2xl">⚡</span>
+          <h3 class="text-lg font-bold font-sans text-stone-900">1-Click Moon Offset in Miqat</h3>
+        </div>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          Miqat gives you complete control over your Islamic calendar alignment. At the top of every page, simply tap <strong>-1d</strong>, <strong>0d</strong>, or <strong>+1d</strong> on the MOON pill to instantly calibrate the entire website, prayer times, and calendar with your local religious authority.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <LocationModal />
+</Layout>
+
+<script>
+  import { SYNODIC_MONTH } from '../../utils/islamic-engine.js';
+
+  (function () {
+    const scrubber = document.getElementById('moon-page-scrubber') as HTMLInputElement;
+    const illumPath = document.getElementById('moon-page-illum-path');
+    const phaseName = document.getElementById('moon-page-phase-name');
+    const illumPct = document.getElementById('moon-page-illum-pct');
+    const symbolEl = document.getElementById('moon-page-symbol');
+    const resetBtn = document.getElementById('moon-page-reset-btn');
+
+    const knownNewMoon = new Date('2024-01-11T11:57:00Z');
+
+    function getTodayAge() {
+      let offset = 0;
+      try {
+        const stored = localStorage.getItem('miqat-offset');
+        if (stored !== null) offset = parseInt(stored, 10) || 0;
+      } catch (_) {}
+      const now = new Date();
+      const diffDays = ((now.getTime() + (offset * 86400000)) - knownNewMoon.getTime()) / (1000 * 60 * 60 * 24);
+      return (diffDays % SYNODIC_MONTH + SYNODIC_MONTH) % SYNODIC_MONTH;
+    }
+
+    let todayAge = getTodayAge();
+
+    function renderMoon(age: number) {
+      const phaseRatio = age / SYNODIC_MONTH;
+      const illumination = (1 - Math.cos(phaseRatio * 2 * Math.PI)) / 2;
+      const pct = Math.round(illumination * 1000) / 10;
+
+      let name = "Waxing Gibbous";
+      let sym = "🌔";
+      if (age < 1 || age > 28.5) { name = "New Moon"; sym = "🌑"; }
+      else if (age < 7) { name = "Waxing Crescent (Hilal)"; sym = "🌒"; }
+      else if (age < 8.5) { name = "First Quarter"; sym = "🌓"; }
+      else if (age < 14) { name = "Waxing Gibbous"; sym = "🌔"; }
+      else if (age < 16) { name = "Full Moon (Badr)"; sym = "🌕"; }
+      else if (age < 21.5) { name = "Waning Gibbous"; sym = "🌖"; }
+      else if (age < 23) { name = "Last Quarter"; sym = "🌗"; }
+      else { name = "Waning Crescent"; sym = "🌘"; }
+
+      if (phaseName) phaseName.textContent = name;
+      if (illumPct) illumPct.textContent = `${pct.toFixed(1)}%`;
+      if (symbolEl) symbolEl.textContent = sym;
+
+      if (illumPath) {
+        const R = 95;
+        const cx = 100;
+        const cy = 100;
+        const isWaxing = phaseRatio < 0.5;
+        const sweep1 = isWaxing ? 1 : 0;
+        const k = Math.cos(phaseRatio * 2 * Math.PI);
+        const rx = Math.max(0.1, Math.abs(k) * R);
+        const sweep2 = (isWaxing && k < 0) || (!isWaxing && k >= 0) ? 1 : 0;
+        const d = `M ${cx} ${cy - R} A ${R} ${R} 0 0 ${sweep1} ${cx} ${cy + R} A ${rx} ${R} 0 0 ${sweep2} ${cx} ${cy - R}`;
+        illumPath.setAttribute('d', d);
+      }
+    }
+
+    function resetToLive() {
+      todayAge = getTodayAge();
+      if (scrubber) scrubber.value = todayAge.toFixed(1);
+      renderMoon(todayAge);
+      if (resetBtn) resetBtn.classList.add('hidden');
+    }
+
+    if (scrubber) {
+      resetToLive();
+
+      scrubber.addEventListener('input', () => {
+        const val = parseFloat(scrubber.value);
+        renderMoon(val);
+        if (resetBtn) resetBtn.classList.remove('hidden');
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', resetToLive);
+    }
+
+    window.addEventListener('miqat:offset-change', resetToLive);
+    window.addEventListener('miqat:offset-updated', resetToLive);
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'miqat-offset') resetToLive();
+    });
+  })();
+</script>

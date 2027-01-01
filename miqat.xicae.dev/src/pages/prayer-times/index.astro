@@ -1,0 +1,768 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import citiesData from '../../data/cities.json';
+import worldCities from '../../data/world-cities.json';
+import { computePrayerTimes } from '../../utils/islamic-engine.js';
+import '../../styles/global.css';
+
+const title = "Today Prayer Times • Accurate Daily Namaz Timing Worldwide | Miqat";
+const description = "Verified Islamic prayer times today (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) for any city worldwide. Live next prayer countdown, Qibla direction, and calculation methods.";
+
+const FLAG_MAP: Record<string, string> = {
+  'Saudi Arabia': '🇸🇦',
+  'United Arab Emirates': '🇦🇪',
+  'Qatar': '🇶🇦',
+  'Kuwait': '🇰🇼',
+  'Oman': '🇴🇲',
+  'Jordan': '🇯🇴',
+  'Egypt': '🇪🇬',
+  'Iraq': '🇮🇶',
+  'Iran': '🇮🇷',
+  'Lebanon': '🇱🇧',
+  'Morocco': '🇲🇦',
+  'Senegal': '🇸🇳',
+  'Nigeria': '🇳🇬',
+  'Kenya': '🇰🇪',
+  'Pakistan': '🇵🇰',
+  'India': '🇮🇳',
+  'Bangladesh': '🇧🇩',
+  'Afghanistan': '🇦🇫',
+  'Indonesia': '🇮🇩',
+  'Malaysia': '🇲🇾',
+  'Singapore': '🇸🇬',
+  'Turkey': '🇹🇷',
+  'United Kingdom': '🇬🇧',
+  'France': '🇫🇷',
+  'Germany': '🇩🇪',
+  'Netherlands': '🇳🇱',
+  'Belgium': '🇧🇪',
+  'Austria': '🇦🇹',
+  'Switzerland': '🇨🇭',
+  'Russia': '🇷🇺',
+  'Uzbekistan': 'UZ',
+  'Kazakhstan': '🇰🇿',
+  'Azerbaijan': '🇦🇿',
+  'United States': '🇺🇸',
+  'Canada': '🇨🇦',
+  'Australia': '🇦🇺',
+};
+
+function getRegion(country: string): string {
+  if (['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Oman', 'Jordan'].includes(country)) return 'gulf';
+  if (['Pakistan', 'India', 'Bangladesh', 'Afghanistan'].includes(country)) return 'south-asia';
+  if (['Indonesia', 'Malaysia', 'Singapore'].includes(country)) return 'southeast-asia';
+  if (['Egypt', 'Iraq', 'Iran', 'Lebanon', 'Morocco', 'Senegal', 'Nigeria', 'Kenya'].includes(country)) return 'mena-africa';
+  if (['United Kingdom', 'France', 'Germany', 'Netherlands', 'Belgium', 'Austria', 'Switzerland'].includes(country)) return 'europe';
+  if (['United States', 'Canada'].includes(country)) return 'americas';
+  if (['Russia', 'Uzbekistan', 'Kazakhstan', 'Azerbaijan', 'Turkey'].includes(country)) return 'central-asia';
+  if (['Australia'].includes(country)) return 'oceania';
+  return 'other';
+}
+
+function toCountrySlug(c: string) {
+  return c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+const countryList = [...new Set(worldCities.map(c => c.country))].sort().map(country => {
+  const cities = worldCities.filter(c => c.country === country);
+  return {
+    name: country,
+    slug: toCountrySlug(country),
+    count: cities.length,
+    method: cities[0]?.method || 'MWL',
+    flag: FLAG_MAP[country] || '📍'
+  };
+});
+
+const allCities = (citiesData as any[]).map(c => ({
+  ...c,
+  flag: FLAG_MAP[c.country] || '📍',
+  region: getRegion(c.country),
+  arabicName: c.names?.ar || c.name,
+  urduName: c.names?.ur || '',
+}));
+
+// ---- SSR Prayer Times (Google crawls these actual values) ----
+const ssrNow = new Date();
+const defaultCity = worldCities.find(c => c.slug === 'mecca') || worldCities[0];
+const ssrPrayer = computePrayerTimes(ssrNow, defaultCity.lat, defaultCity.lon, defaultCity.tzOffset, 'standard', defaultCity.tzName, defaultCity.methodKey);
+const ssrFajr    = ssrPrayer?.fajrFormatted    || ssrPrayer?.fajr?.timeFormatted    || '--:--';
+const ssrSunrise = ssrPrayer?.sunriseFormatted || ssrPrayer?.sunrise?.timeFormatted || '--:--';
+const ssrDhuhr   = ssrPrayer?.dhuhrFormatted   || ssrPrayer?.dhuhr?.timeFormatted   || '--:--';
+const ssrAsr     = ssrPrayer?.asrFormatted     || ssrPrayer?.asr?.timeFormatted     || '--:--';
+const ssrMaghrib = ssrPrayer?.maghribFormatted || ssrPrayer?.maghrib?.timeFormatted || '--:--';
+const ssrIsha    = ssrPrayer?.ishaFormatted    || ssrPrayer?.isha?.timeFormatted    || '--:--';
+const ssrSehri   = ssrFajr;   // Sehri ends at Fajr
+const ssrIftar   = ssrMaghrib; // Iftar starts at Maghrib
+---
+
+<Layout title={title} description={description} canonicalPath="/prayer-times">
+  <Header />
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-6 space-y-5">
+    
+    <!-- Hero Header & Location Banner -->
+    <div class="relative rounded-3xl border border-white/10 bg-[#070709] p-5 sm:p-7 overflow-hidden text-center sm:text-left">
+
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-white/10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-celestial-emerald/15 border border-celestial-emerald/30 text-celestial-emerald text-xs font-sans font-bold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-celestial-emerald animate-pulse"></span>
+            <span>Live Prayer Times</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 font-sans tracking-tight">
+            Daily Prayer Times
+          </h1>
+          <p class="font-arabic text-xl sm:text-2xl text-celestial-emerald font-bold mt-1">
+            مَوَاقِيتُ الصَّلَاةِ الدَّقِيقَة
+          </p>
+        </div>
+
+        <!-- City & GPS Selector -->
+        <div class="flex flex-col sm:items-end gap-2">
+          <button
+            id="page-change-location-btn"
+            type="button"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-sans font-semibold bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-900 flex items-center gap-2 transition-all cursor-pointer active:scale-95"
+          >
+            <span>📍</span>
+            <span id="page-city-label">Finding location...</span>
+            <span class="text-celestial-emerald text-xs font-bold">▾ Change</span>
+          </button>
+          <div class="text-[11px] font-sans text-stone-500">
+            Coordinates: <span id="page-coords-label" class="font-mono-tech font-bold text-stone-700">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Prayer Countdown Banner -->
+      <div class="relative z-10 mt-6 p-5 sm:p-6 rounded-3xl bg-celestial-emerald-wash border border-celestial-emerald/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="space-y-1">
+          <div class="text-xs uppercase font-sans font-extrabold tracking-wider text-celestial-emerald">
+            NEXT PRAYER
+          </div>
+          <div id="page-next-prayer-title" class="text-2xl sm:text-3xl font-bold text-stone-900 font-sans">
+            Calculating next prayer...
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div id="page-countdown-pill" class="px-5 py-2.5 rounded-2xl bg-white border border-celestial-emerald/30 font-mono-tech text-xl sm:text-2xl font-bold text-celestial-emerald">
+            --:--:--
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Prayer Times Grid -->
+      <div class="relative z-10 mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        
+        <!-- Fajr -->
+        <div class="p-4 rounded-3xl bg-sand-100 border border-white/[0.08] hover:border-celestial-emerald/40 transition-all flex flex-col justify-between min-h-[120px] text-center">
+          <div>
+            <span class="text-2xl">🌅</span>
+            <h3 class="text-sm font-bold font-sans text-stone-900 mt-1">Fajr</h3>
+            <p class="font-arabic text-xs text-stone-500">الفجر</p>
+          </div>
+          <div id="pt-fajr" class="text-lg sm:text-xl font-extrabold font-mono-tech text-stone-900 mt-2">--:--</div>
+          <div class="text-[9px] font-mono-tech text-stone-500 mt-1">Dawn • Sehri Ends</div>
+        </div>
+
+        <!-- Sunrise -->
+        <div class="p-4 rounded-3xl bg-sand-100 border border-white/[0.08] hover:border-celestial-emerald/40 transition-all flex flex-col justify-between min-h-[120px] text-center">
+          <div>
+            <span class="text-2xl">☀️</span>
+            <h3 class="text-sm font-bold font-sans text-stone-900 mt-1">Sunrise</h3>
+            <p class="font-arabic text-xs text-stone-500">الشروق</p>
+          </div>
+          <div id="pt-sunrise" class="text-lg sm:text-xl font-extrabold font-mono-tech text-stone-900 mt-2">--:--</div>
+          <div class="text-[9px] font-mono-tech text-stone-500 mt-1">Solar Transit</div>
+        </div>
+
+        <!-- Dhuhr -->
+        <div class="p-4 rounded-3xl bg-sand-100 border border-white/[0.08] hover:border-celestial-emerald/40 transition-all flex flex-col justify-between min-h-[120px] text-center">
+          <div>
+            <span class="text-2xl">☀️</span>
+            <h3 class="text-sm font-bold font-sans text-stone-900 mt-1">Dhuhr</h3>
+            <p class="font-arabic text-xs text-stone-500">الظهر</p>
+          </div>
+          <div id="pt-dhuhr" class="text-lg sm:text-xl font-extrabold font-mono-tech text-stone-900 mt-2">--:--</div>
+          <div class="text-[9px] font-mono-tech text-stone-500 mt-1">Midday Noon</div>
+        </div>
+
+        <!-- Asr -->
+        <div class="p-4 rounded-3xl bg-sand-100 border border-white/[0.08] hover:border-celestial-emerald/40 transition-all flex flex-col justify-between min-h-[120px] text-center">
+          <div>
+            <span class="text-2xl">🌤️</span>
+            <h3 class="text-sm font-bold font-sans text-stone-900 mt-1">Asr</h3>
+            <p class="font-arabic text-xs text-stone-500">العصر</p>
+          </div>
+          <div id="pt-asr" class="text-lg sm:text-xl font-extrabold font-mono-tech text-stone-900 mt-2">--:--</div>
+          <div class="text-[9px] font-mono-tech text-stone-500 mt-1">Afternoon</div>
+        </div>
+
+        <!-- Maghrib -->
+        <div class="p-4 rounded-3xl bg-sand-100 border border-white/[0.08] hover:border-celestial-emerald/40 transition-all flex flex-col justify-between min-h-[120px] text-center">
+          <div>
+            <span class="text-2xl">🌇</span>
+            <h3 class="text-sm font-bold font-sans text-stone-900 mt-1">Maghrib</h3>
+            <p class="font-arabic text-xs text-stone-500">المغرب</p>
+          </div>
+          <div id="pt-maghrib" class="text-lg sm:text-xl font-extrabold font-mono-tech text-stone-900 mt-2">--:--</div>
+          <div class="text-[9px] font-mono-tech text-stone-500 mt-1">Sunset / Iftar</div>
+        </div>
+
+        <!-- Isha -->
+        <div class="p-4 rounded-3xl bg-sand-100 border border-white/[0.08] hover:border-celestial-emerald/40 transition-all flex flex-col justify-between min-h-[120px] text-center">
+          <div>
+            <span class="text-2xl">🌙</span>
+            <h3 class="text-sm font-bold font-sans text-stone-900 mt-1">Isha</h3>
+            <p class="font-arabic text-xs text-stone-500">العشاء</p>
+          </div>
+          <div id="pt-isha" class="text-lg sm:text-xl font-extrabold font-mono-tech text-stone-900 mt-2">--:--</div>
+          <div class="text-[9px] font-mono-tech text-stone-500 mt-1">Nightfall</div>
+        </div>
+
+      </div>
+
+      <!-- Juristic & Calculation Settings -->
+      <div class="relative z-10 mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-sans font-bold text-stone-700">Asr Method:</span>
+          <button
+            id="toggle-asr-method"
+            type="button"
+            class="px-3 py-1 rounded-full text-xs font-mono-tech font-bold bg-sand-100 border border-white/[0.08] hover:border-oasis-emerald/40 text-stone-800 cursor-pointer transition-all"
+          >
+            STANDARD (Shafi'i/Maliki/Hanbali)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="share-prayers-btn"
+            type="button"
+            class="px-3.5 py-1 rounded-full text-xs font-mono-tech font-bold bg-oasis-emerald text-white hover:bg-oasis-emerald/90 transition-all cursor-pointer flex items-center gap-1"
+            title="Share today's prayer times on WhatsApp or Messages"
+          >
+            <span>📤</span>
+            <span>Share</span>
+          </button>
+
+          <button
+            id="print-prayers-btn"
+            type="button"
+            class="px-3.5 py-1 rounded-full text-xs font-sans font-semibold bg-sand-100 border border-white/[0.08] text-stone-800 hover:border-oasis-emerald/40 transition-all cursor-pointer flex items-center gap-1"
+            title="View 30-Day Monthly Timetable & Print"
+          >
+            <span>🖨️</span>
+            <span>Monthly Timetable (PDF)</span>
+          </button>
+
+          <span class="text-xs text-stone-400 hidden md:inline">•</span>
+          <span class="text-xs text-stone-500 hidden md:inline">Region: Saudi Arabia &amp; Gulf (Default)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Browse Prayer Times by Country Hubs -->
+    <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-6 sm:p-8 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white font-sans tracking-tight">
+            Browse by Country (30 Countries • 3,539 Cities)
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Select your country to view full regional cities index and astronomical calculation standards
+          </p>
+        </div>
+        <span class="text-xs font-mono-tech text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+          Global Coverage
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 pt-2">
+        {countryList.map((c) => (
+          <a 
+            href={`/prayer-times/country/${c.slug}`}
+            class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/5 hover:border-emerald-500/30 transition-all group flex flex-col justify-between"
+          >
+            <div>
+              <span class="text-base mb-1 block">{c.flag}</span>
+              <span class="text-xs font-bold text-white group-hover:text-emerald-300 block truncate">{c.name}</span>
+            </div>
+            <span class="text-[10px] text-slate-400 font-mono-tech mt-2 block group-hover:text-emerald-400">
+              {c.count} Cities →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Individual Namaz Schedule Hub -->
+    <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-6 sm:p-8 space-y-4">
+      <div class="border-b border-white/10 pb-4">
+        <h2 class="text-xl font-bold text-white font-sans">
+          Individual Prayer Schedules & Rules
+        </h2>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Timetables, shadow conditions, and hadith for each daily namaz
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+        <a href="/fajr-time/mecca" class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/5 hover:border-emerald-500/30 text-center transition-all group">
+          <span class="text-2xl block mb-1">🌅</span>
+          <span class="text-xs font-bold text-white group-hover:text-emerald-300 block">Fajr Time</span>
+          <span class="text-[10px] text-slate-400 font-mono-tech">Dawn →</span>
+        </a>
+        <a href="/dhuhr-time/mecca" class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/5 hover:border-emerald-500/30 text-center transition-all group">
+          <span class="text-2xl block mb-1">☀️</span>
+          <span class="text-xs font-bold text-white group-hover:text-emerald-300 block">Dhuhr Time</span>
+          <span class="text-[10px] text-slate-400 font-mono-tech">Midday →</span>
+        </a>
+        <a href="/asr-time/mecca" class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/5 hover:border-emerald-500/30 text-center transition-all group">
+          <span class="text-2xl block mb-1">🌤️</span>
+          <span class="text-xs font-bold text-white group-hover:text-emerald-300 block">Asr Time</span>
+          <span class="text-[10px] text-slate-400 font-mono-tech">Afternoon →</span>
+        </a>
+        <a href="/maghrib-time/mecca" class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/5 hover:border-emerald-500/30 text-center transition-all group">
+          <span class="text-2xl block mb-1">🌇</span>
+          <span class="text-xs font-bold text-white group-hover:text-emerald-300 block">Maghrib Time</span>
+          <span class="text-[10px] text-slate-400 font-mono-tech">Sunset →</span>
+        </a>
+        <a href="/isha-time/mecca" class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/5 hover:border-emerald-500/30 text-center transition-all group">
+          <span class="text-2xl block mb-1">🌙</span>
+          <span class="text-xs font-bold text-white group-hover:text-emerald-300 block">Isha Time</span>
+          <span class="text-[10px] text-slate-400 font-mono-tech">Nightfall →</span>
+        </a>
+        <a href="/jummah-time/mecca" class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/5 hover:border-emerald-500/30 text-center transition-all group">
+          <span class="text-2xl block mb-1">🕌</span>
+          <span class="text-xs font-bold text-white group-hover:text-emerald-300 block">Jummah Time</span>
+          <span class="text-[10px] text-slate-400 font-mono-tech">Friday →</span>
+        </a>
+        <a href="/tahajjud-time/mecca" class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/5 hover:border-emerald-500/30 text-center transition-all group">
+          <span class="text-2xl block mb-1">✨</span>
+          <span class="text-xs font-bold text-white group-hover:text-emerald-300 block">Tahajjud Time</span>
+          <span class="text-[10px] text-slate-400 font-mono-tech">Night Qiyam →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Worldwide City Prayer Times Directory for Maximum SEO & Instant Access -->
+    <div class="rounded-3xl border border-white/[0.08]/80 bg-white p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 font-sans tracking-tight">
+            Prayer Times by City
+          </h2>
+          <p class="text-xs text-stone-600 mt-0.5">
+            Verified local Fajr, Sunrise, Dhuhr, Asr, Maghrib & Isha schedules with Qibla compass bearing
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/sehri-iftar-times" class="text-xs text-oasis-emerald hover:underline font-bold">
+            🌙 Ramadan Timetables →
+          </a>
+          <a href="/qibla" class="text-xs text-desert-gold hover:underline font-bold">
+            🕋 Qibla Compass →
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Search & Region Filter Bar -->
+      <div class="space-y-3">
+        <div class="relative max-w-md">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400 text-xs">
+            🔍
+          </div>
+          <input
+            id="pt-city-search"
+            type="text"
+            placeholder="Search any of 70 cities, country, or Arabic / Urdu..."
+            class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-sand-100 border border-white/[0.08] text-stone-900 placeholder-stone-400 text-xs font-sans focus:outline-none focus:ring-2 focus:ring-oasis-emerald/40 focus:border-oasis-emerald transition-all"
+            autocomplete="off"
+          />
+          <button
+            id="pt-city-clear"
+            type="button"
+            class="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-700 hidden text-xs font-bold"
+            title="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Quick Region Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-[11px] font-medium">
+          <button
+            type="button"
+            data-pt-filter="all"
+            class="pt-chip active-pt-chip px-3 py-1 rounded-full bg-stone-900 text-white font-bold transition-all shrink-0 cursor-pointer"
+          >
+            All Cities ({allCities.length})
+          </button>
+          <button
+            type="button"
+            data-pt-filter="gulf"
+            class="pt-chip px-3 py-1 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🕋 Holy Cities & Gulf
+          </button>
+          <button
+            type="button"
+            data-pt-filter="south-asia"
+            class="pt-chip px-3 py-1 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇵🇰 🇮🇳 South Asia
+          </button>
+          <button
+            type="button"
+            data-pt-filter="southeast-asia"
+            class="pt-chip px-3 py-1 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇲🇾 🇮🇩 Southeast Asia
+          </button>
+          <button
+            type="button"
+            data-pt-filter="europe"
+            class="pt-chip px-3 py-1 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇬🇧 🇪🇺 Europe
+          </button>
+          <button
+            type="button"
+            data-pt-filter="americas"
+            class="pt-chip px-3 py-1 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇺🇸 🇨🇦 Americas
+          </button>
+          <button
+            type="button"
+            data-pt-filter="central-asia"
+            class="pt-chip px-3 py-1 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🇹🇷 🇺🇿 Central Asia
+          </button>
+          <button
+            type="button"
+            data-pt-filter="mena-africa"
+            class="pt-chip px-3 py-1 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer"
+          >
+            🌍 Mid-East & Africa
+          </button>
+        </div>
+      </div>
+
+      <!-- Counter -->
+      <div class="flex items-center justify-between text-[11px] text-stone-500 px-0.5">
+        <span id="pt-count-label">Showing all {allCities.length} cities</span>
+      </div>
+
+      <!-- 70 Cities Grid -->
+      <div id="pt-cities-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 text-xs">
+        {allCities.map((c) => (
+          <a
+            href={`/prayer-times/${c.slug}`}
+            data-name={c.name.toLowerCase()}
+            data-country={c.country.toLowerCase()}
+            data-arabic={c.arabicName}
+            data-urdu={c.urduName}
+            data-region={c.region}
+            class="pt-city-item group p-2.5 rounded-xl bg-sand-100/60 hover:bg-sand-200/80 border border-white/[0.08] hover:border-oasis-emerald/50 transition-all flex flex-col justify-between"
+          >
+            <div class="flex items-center gap-1.5 truncate">
+              <span class="text-sm shrink-0">{c.flag}</span>
+              <span class="font-bold text-stone-900 group-hover:text-oasis-emerald transition-colors truncate">
+                {c.name}
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-stone-500 pt-1.5 mt-1 border-t border-white/[0.08]/60">
+              <span class="truncate max-w-[85px]">{c.country}</span>
+              <span class="font-arabic text-desert-gold font-semibold shrink-0">{c.arabicName}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- No match fallback -->
+      <div id="pt-no-results" class="hidden py-8 text-center text-xs text-stone-500 space-y-2">
+        <p>No matching cities found in the standard 70 directory.</p>
+        <button
+          id="pt-open-modal-fallback"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-oasis-emerald text-white hover:bg-oasis-emerald/90 transition-all cursor-pointer"
+        >
+          📍 Search Any Town, Village, or PIN Code
+        </button>
+      </div>
+    </div>
+
+    <!-- Educational & SEO Knowledge Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="p-6 rounded-3xl bg-[#070709] border border-white/[0.06]/80 space-y-2">
+        <div class="text-2xl">☀️</div>
+        <h3 class="text-base font-bold text-stone-900 font-sans">Astronomical Solar Precision</h3>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          The sun sets the schedule, not approximations. Exact local prayer windows, locked to your horizon.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-3xl bg-[#070709] border border-white/[0.06]/80 space-y-2">
+        <div class="text-2xl">⏳</div>
+        <h3 class="text-base font-bold text-stone-900 font-sans">Asr Juristic Calculation</h3>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          The Standard method (Shafi'i, Maliki, Hanbali) begins Asr when an object's shadow equals its midday length. The Hanafi method begins Asr when the shadow length reaches twice the object's height plus its noon shadow.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-3xl bg-[#070709] border border-white/[0.06]/80 space-y-2">
+        <div class="text-2xl">🌌</div>
+        <h3 class="text-base font-bold text-stone-900 font-sans">Tahajjud & Night Thirds</h3>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          The Islamic night spans from Maghrib (sunset) to Fajr (dawn). The last third of the night (Qiyam al-Layl) is the most virtuous time for voluntary prayer (Tahajjud) and du'a.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <LocationModal />
+</Layout>
+
+<script>
+  import { computePrayerTimes } from '../../utils/islamic-engine.js';
+  import { detectUserLocation } from '../../utils/location-service.js';
+
+  (function () {
+    let userLoc: any = null;
+    try {
+      const cached = localStorage.getItem('miqat-user-location');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && parsed.lat) userLoc = parsed;
+      }
+    } catch (e) {}
+
+    let asrMethod = 'standard';
+    let prayerMethod = 'UmmAlQura';
+    try {
+      prayerMethod = localStorage.getItem('miqat-prayer-method') || 'UmmAlQura';
+    } catch (e) {}
+
+    const cityLabel = document.getElementById('page-city-label');
+    const coordsLabel = document.getElementById('page-coords-label');
+    const nextPrayerTitle = document.getElementById('page-next-prayer-title');
+    const countdownPill = document.getElementById('page-countdown-pill');
+    const toggleAsrBtn = document.getElementById('toggle-asr-method');
+    const changeLocBtn = document.getElementById('page-change-location-btn');
+
+    const ptFajr = document.getElementById('pt-fajr');
+    const ptSunrise = document.getElementById('pt-sunrise');
+    const ptDhuhr = document.getElementById('pt-dhuhr');
+    const ptAsr = document.getElementById('pt-asr');
+    const ptMaghrib = document.getElementById('pt-maghrib');
+    const ptIsha = document.getElementById('pt-isha');
+
+    if (changeLocBtn) {
+      changeLocBtn.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('miqat:open-location-modal'));
+      });
+    }
+
+    if (toggleAsrBtn) {
+      toggleAsrBtn.addEventListener('click', () => {
+        asrMethod = asrMethod === 'standard' ? 'hanafi' : 'standard';
+        toggleAsrBtn.textContent = asrMethod === 'standard' ? "STANDARD (Shafi'i/Maliki/Hanbali)" : "HANAFI (2x Shadow)";
+        updateSchedule();
+      });
+    }
+
+    function updateSchedule() {
+      if (!userLoc) return;
+
+      const now = new Date();
+      const tzOffset = userLoc.tzOffsetHours !== undefined ? userLoc.tzOffsetHours : -now.getTimezoneOffset() / 60;
+      const prayers = computePrayerTimes(now, userLoc.lat, userLoc.lon, tzOffset, asrMethod as any, userLoc.timezone, prayerMethod);
+
+      if (cityLabel) cityLabel.textContent = `${userLoc.city}${userLoc.country ? ', ' + userLoc.country : ''}`;
+      if (coordsLabel) coordsLabel.textContent = `${Math.abs(userLoc.lat).toFixed(2)}°${userLoc.lat >= 0 ? 'N' : 'S'}, ${Math.abs(userLoc.lon).toFixed(2)}°${userLoc.lon >= 0 ? 'E' : 'W'}`;
+
+      if (ptFajr) ptFajr.textContent = prayers.fajrFormatted || prayers.fajr.timeFormatted;
+      if (ptSunrise) ptSunrise.textContent = prayers.sunriseFormatted || prayers.sunrise.timeFormatted;
+      if (ptDhuhr) ptDhuhr.textContent = prayers.dhuhrFormatted || prayers.dhuhr.timeFormatted;
+      if (ptAsr) ptAsr.textContent = prayers.asrFormatted || prayers.asr.timeFormatted;
+      if (ptMaghrib) ptMaghrib.textContent = prayers.maghribFormatted || prayers.maghrib.timeFormatted;
+      if (ptIsha) ptIsha.textContent = prayers.ishaFormatted || prayers.isha.timeFormatted;
+
+      if (nextPrayerTitle) nextPrayerTitle.textContent = `${prayers.nextPrayer.nameEn} (${prayers.nextPrayer.nameAr}) at ${prayers.nextPrayer.timeFormatted}`;
+      if (countdownPill) countdownPill.textContent = prayers.remainingFormatted || prayers.nextPrayer.remainingFormatted || prayers.nextPrayer.countdown;
+    }
+
+    // Initial render if cached location exists
+    if (userLoc) updateSchedule();
+
+    // Interval ticker for live countdown
+    setInterval(() => {
+      if (userLoc) updateSchedule();
+    }, 1000);
+
+    // Initial Location Detection
+    detectUserLocation().then(loc => {
+      userLoc = loc;
+      updateSchedule();
+    });
+
+    window.addEventListener('miqat:location-updated', (e: any) => {
+      if (e.detail) {
+        userLoc = e.detail;
+        updateSchedule();
+      }
+    });
+
+    window.addEventListener('miqat:prayer-method-changed', (e: any) => {
+      if (e.detail?.method) {
+        prayerMethod = e.detail.method;
+        updateSchedule();
+      }
+    });
+
+    window.addEventListener('storage', (e: StorageEvent) => {
+      if (e.key === 'miqat-user-location' && e.newValue) {
+        try {
+          userLoc = JSON.parse(e.newValue);
+          updateSchedule();
+        } catch (err) {}
+      } else if (e.key === 'miqat-prayer-method' && e.newValue) {
+        prayerMethod = e.newValue;
+        updateSchedule();
+      }
+    });
+
+    // Share Prayer Times
+    document.getElementById('share-prayers-btn')?.addEventListener('click', async () => {
+      const city = userLoc?.city || 'Your City';
+      const f = ptFajr?.textContent || '--';
+      const s = ptSunrise?.textContent || '--';
+      const d = ptDhuhr?.textContent || '--';
+      const a = ptAsr?.textContent || '--';
+      const m = ptMaghrib?.textContent || '--';
+      const i = ptIsha?.textContent || '--';
+
+      const text = `🕌 Prayer Times for ${city}:\n🌅 Fajr: ${f}\n🌄 Sunrise: ${s}\n☀️ Dhuhr: ${d}\n🌤️ Asr: ${a}\n🌇 Maghrib: ${m}\n🌙 Isha: ${i}\n\nVerified live on Miqat: https://miqat.xicae.dev/prayer-times`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Prayer Times in ${city} • Miqat`,
+            text: text,
+            url: "https://miqat.xicae.dev/prayer-times"
+          });
+        } catch (_) {}
+      } else {
+        const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+        window.open(waUrl, '_blank');
+      }
+    });
+
+    // Monthly Timetable & Print
+    document.getElementById('print-prayers-btn')?.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('miqat:open-timetable'));
+    });
+
+    // 70-City Directory Search & Region Filter
+    const ptSearchInput = document.getElementById('pt-city-search') as HTMLInputElement | null;
+    const ptClearBtn = document.getElementById('pt-city-clear');
+    const ptCountLabel = document.getElementById('pt-count-label');
+    const ptNoResults = document.getElementById('pt-no-results');
+    const ptCityItems = Array.from(document.querySelectorAll<HTMLElement>('.pt-city-item'));
+    const ptChips = Array.from(document.querySelectorAll<HTMLElement>('.pt-chip'));
+    const ptModalBtn = document.getElementById('pt-open-modal-fallback');
+
+    let ptActiveRegion = 'all';
+    let ptActiveQuery = '';
+
+    function filterPtCities() {
+      let count = 0;
+      const q = ptActiveQuery.trim().toLowerCase();
+
+      ptCityItems.forEach(item => {
+        const name = item.getAttribute('data-name') || '';
+        const country = item.getAttribute('data-country') || '';
+        const arabic = item.getAttribute('data-arabic') || '';
+        const urdu = item.getAttribute('data-urdu') || '';
+        const region = item.getAttribute('data-region') || '';
+
+        const matchesRegion = ptActiveRegion === 'all' || region === ptActiveRegion;
+        const matchesQuery = !q || name.includes(q) || country.includes(q) || arabic.includes(q) || urdu.includes(q);
+
+        if (matchesRegion && matchesQuery) {
+          item.classList.remove('hidden');
+          count++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (ptCountLabel) {
+        ptCountLabel.textContent = `Showing ${count} of ${ptCityItems.length} cities`;
+      }
+
+      if (ptNoResults) {
+        if (count === 0) {
+          ptNoResults.classList.remove('hidden');
+        } else {
+          ptNoResults.classList.add('hidden');
+        }
+      }
+    }
+
+    if (ptSearchInput) {
+      ptSearchInput.addEventListener('input', () => {
+        ptActiveQuery = ptSearchInput.value;
+        if (ptClearBtn) {
+          if (ptActiveQuery) {
+            ptClearBtn.classList.remove('hidden');
+          } else {
+            ptClearBtn.classList.add('hidden');
+          }
+        }
+        filterPtCities();
+      });
+    }
+
+    if (ptClearBtn && ptSearchInput) {
+      ptClearBtn.addEventListener('click', () => {
+        ptSearchInput.value = '';
+        ptActiveQuery = '';
+        ptClearBtn.classList.add('hidden');
+        ptSearchInput.focus();
+        filterPtCities();
+      });
+    }
+
+    ptChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const region = chip.getAttribute('data-pt-filter') || 'all';
+        ptActiveRegion = region;
+
+        ptChips.forEach(c => {
+          if (c === chip) {
+            c.className = 'pt-chip active-pt-chip px-3 py-1 rounded-full bg-stone-900 text-white font-bold transition-all shrink-0 cursor-pointer';
+          } else {
+            c.className = 'pt-chip px-3 py-1 rounded-full bg-sand-100 hover:bg-sand-200 border border-white/[0.08] text-stone-700 transition-all shrink-0 cursor-pointer';
+          }
+        });
+
+        filterPtCities();
+      });
+    });
+
+    if (ptModalBtn) {
+      ptModalBtn.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('miqat:open-location-modal'));
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+
+const title = "Terms of Service • Miqat";
+const description = "Terms of Service for Miqat. Understand our terms of use, astronomical calculation standards, and disclaimers for Islamic timekeeping and prayer schedules.";
+---
+
+<Layout title={title} description={description} canonicalPath="/terms">
+  <Header />
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <nav class="text-xs text-stone-500 flex items-center gap-2 font-mono-tech">
+      <a href="/" class="hover:text-oasis-emerald">Miqat</a>
+      <span>/</span>
+      <span class="text-stone-900 font-bold">Terms of Service</span>
+    </nav>
+
+    <div class="rounded-3xl border border-white/[0.08] bg-white p-6 sm:p-10 space-y-6">
+      <div class="space-y-2 border-b border-white/[0.08] pb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">Terms of Service</h1>
+        <p class="text-xs text-stone-500 font-mono-tech">Last Updated: September 2026</p>
+      </div>
+
+      <div class="space-y-4 text-sm text-stone-700 leading-relaxed">
+        <h2 class="text-xl font-bold text-stone-900 pt-2">1. Agreement to Terms</h2>
+        <p>By accessing or using Miqat (<code>miqat.xicae.dev</code>), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you must discontinue use of the service.</p>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">2. Astronomical Accuracy &amp; Religious Disclaimer</h2>
+        <p>Miqat provides calculated prayer times, Qibla compass bearings, and lunar Hijri calendar dates using high-precision astronomical algorithms (including VSOP87 solar coordinates and standard spherical trigonometry):</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Astronomical Precision:</strong> Calculations are astronomically accurate within fractions of a minute for standard horizons. However, actual atmospheric refraction, extreme high latitudes, and local topographical elevations may introduce minor variations.</li>
+          <li><strong>Local Masjid Authority:</strong> We strongly encourage Muslims to verify and prioritize the adhan and iqamah announcements of their local mosques and regional Hilal sighting committees, particularly for commencement of Ramadan, Eid al-Fitr, and Eid al-Adha.</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">3. Acceptable Use Policy</h2>
+        <p>You may use Miqat for personal, educational, religious, and mosque community purposes. You agree not to:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Engage in automated scraping or denial-of-service attacks against our edge distribution network.</li>
+          <li>Misrepresent modified or inaccurate prayer calculations as official Miqat astronomical output.</li>
+          <li>Attempt to circumvent security headers or tamper with client-side code integrity.</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">4. Intellectual Property Rights</h2>
+        <p>The visual design, brand assets, solar canvas, and curated algorithmic implementation of Miqat are protected under international copyright. Pure astronomical constants and mathematical formulations remain open knowledge.</p>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">5. Limitation of Liability</h2>
+        <p>Miqat is provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied. Under no circumstances shall Miqat, its developers, or contributors be held liable for any damages resulting from reliance on the service.</p>
+
+        <h2 class="text-xl font-bold text-stone-900 pt-2">6. Inquiries</h2>
+        <p>For questions or concerns regarding our legal terms, reach out via <a href="https://xicae.dev" target="_blank" rel="noopener" class="text-oasis-emerald underline">xicae.dev</a>.</p>
+      </div>
+    </div>
+  </main>
+</Layout>

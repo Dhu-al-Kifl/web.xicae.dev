@@ -1,0 +1,215 @@
+---
+// MonthlyTimetableModal.astro - Full 30-Day Monthly Printable Prayer Schedule
+---
+
+<div
+  id="timetable-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 print:p-0 print:bg-transparent print:backdrop-blur-none print:static print:opacity-100 print:pointer-events-auto"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Monthly Prayer Timetable"
+>
+  <div
+    class="relative w-full max-w-4xl max-h-[90vh] rounded-[28px] sm:rounded-[36px] border border-[#FFFFFF]/10 bg-gradient-to-b from-[#09090b] via-[#050507] to-black shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_50px_rgba(16,185,129,0.15)] overflow-hidden flex flex-col transition-all duration-300 transform scale-95 print:scale-100 print:max-h-none print:shadow-none print:border-none print:rounded-none text-white"
+    id="timetable-modal-card"
+  >
+    <!-- Modal Header -->
+    <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6 border-b border-white/10 bg-white/[0.03] backdrop-blur-sm print:border-b-2 print:border-black print:pb-2">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold text-[#10B981] uppercase tracking-wider mb-1">
+          <span>📅</span>
+          <span id="timetable-city-label">Local City</span>
+          <span>•</span>
+          <span id="timetable-month-label">Current Month</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white font-sans tracking-tight print:text-black">
+          Monthly Prayer Timetable
+        </h2>
+        <p class="text-xs text-[#A1A1AA] print:text-slate-700">
+          Namaz Schedule & Fasting (Sehri / Iftar) Timings
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 print:hidden">
+        <button
+          id="timetable-print-btn"
+          type="button"
+          class="px-4 py-2 rounded-full text-xs font-bold bg-[#10B981] text-white hover:bg-[#10B981] transition-all cursor-pointer flex items-center gap-1.5 shadow-sm active:scale-95"
+          title="Print or Save as PDF"
+        >
+          <span>🖨️</span>
+          <span>Print / PDF</span>
+        </button>
+
+        <button
+          id="timetable-close-btn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#A1A1AA] hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+          aria-label="Close Timetable"
+        >✕</button>
+      </div>
+    </div>
+
+    <!-- Printable Header Watermark -->
+    <div class="hidden print:block text-xs text-slate-600 pb-3 mb-2 border-b">
+      <div class="flex justify-between items-center">
+        <span>Verified with <strong>Miqat</strong> (https://miqat.xicae.dev)</span>
+        <span>Accurate Astronomical Calculation</span>
+      </div>
+    </div>
+
+    <!-- Scrollable Timetable Body -->
+    <div class="overflow-y-auto overflow-x-auto flex-1 p-3 sm:p-6 print:overflow-visible print:p-0">
+      <table class="w-full text-center text-xs font-sans border-collapse">
+        <thead class="sticky top-0 z-10 bg-[#181310] print:static">
+          <tr class="border-b border-white/10 text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider print:text-black print:border-black">
+            <th class="py-2.5 px-2 text-left">Day</th>
+            <th class="py-2.5 px-2 text-[#10B981] print:text-black">🌅 Fajr (Sehri)</th>
+            <th class="py-2.5 px-2">☀️ Sunrise</th>
+            <th class="py-2.5 px-2">☀️ Dhuhr</th>
+            <th class="py-2.5 px-2">🌤️ Asr</th>
+            <th class="py-2.5 px-2 text-celestial-gold print:text-black">🌇 Maghrib (Iftar)</th>
+            <th class="py-2.5 px-2">🌙 Isha</th>
+          </tr>
+        </thead>
+        <tbody id="timetable-tbody" class="divide-y divide-white/10 font-mono-tech text-white print:text-black print:divide-slate-300">
+          <tr>
+            <td colspan="7" class="py-8 text-center text-[#A1A1AA] font-sans">
+              Loading monthly timetable...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Modal Footer Helper Note -->
+    <div class="p-3 sm:p-4 bg-white/[0.02] border-t border-white/10 text-[11px] text-[#A1A1AA] flex flex-col sm:flex-row items-center justify-between gap-2 print:border-t print:pt-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+        <span>Terracotta highlighted row indicates today's timings. Sehri ends at Fajr; Iftar is at Maghrib.</span>
+      </div>
+      <div class="font-sans text-[10px] text-[#A1A1AA]/70">
+        Source: Miqat Global Astronomical Engine
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  @media print {
+    body * { visibility: hidden; }
+    #timetable-modal, #timetable-modal * { visibility: visible; }
+    #timetable-modal {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: auto;
+      background: white !important;
+      color: black !important;
+    }
+  }
+</style>
+
+<script>
+  import { computePrayerTimes } from '../utils/islamic-engine.js';
+
+  (function initTimetable() {
+    const modal = document.getElementById('timetable-modal');
+    const modalContent = document.getElementById('timetable-modal-card');
+    const closeBtn = document.getElementById('timetable-close-btn');
+    const printBtn = document.getElementById('timetable-print-btn');
+    const tbody = document.getElementById('timetable-tbody');
+    const cityLabel = document.getElementById('timetable-city-label');
+    const monthLabel = document.getElementById('timetable-month-label');
+
+    if (!modal || !tbody) return;
+
+    function renderMonth(loc) {
+      if (!loc || !loc.lat || !loc.lon) return;
+
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+
+      const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const weekdayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+      if (cityLabel) cityLabel.textContent = `${loc.city || 'Your City'}, ${loc.country || ''}`;
+      if (monthLabel) monthLabel.textContent = `${monthNames[month]} ${year}`;
+
+      const totalDays = new Date(year, month + 1, 0).getDate();
+      const todayDate = now.getDate();
+
+      const method = localStorage.getItem('miqat-prayer-method') || 'Karachi';
+      const tzOffset = loc.tzOffsetHours !== undefined ? loc.tzOffsetHours : (-now.getTimezoneOffset() / 60);
+      const tzName = loc.timezone || 'Asia/Kolkata';
+
+      let html = '';
+
+      for (let day = 1; day <= totalDays; day++) {
+        const d = new Date(year, month, day, 12, 0, 0);
+        const dayOfWeek = weekdayNames[d.getDay()];
+        const isToday = day === todayDate;
+
+        const res = computePrayerTimes(d, loc.lat, loc.lon, tzOffset, 'standard', tzName, method);
+
+        const rowClass = isToday
+          ? 'bg-[#10B981]/20 font-bold text-[#10B981] border-l-4 border-[#10B981]'
+          : 'hover:bg-white/[0.04]';
+
+        html += `
+          <tr class="${rowClass} transition-colors">
+            <td class="py-2 px-2 text-left font-sans">
+              <span class="font-bold text-white">${day}</span> <span class="text-[#A1A1AA] text-[10px]">${dayOfWeek}</span>
+              ${isToday ? '<span class="ml-1 text-[9px] px-1.5 py-0.5 rounded-full bg-[#10B981] text-white uppercase font-sans">Today</span>' : ''}
+            </td>
+            <td class="py-2 px-2 font-bold text-white">${res.fajrFormatted || res.fajr.timeFormatted}</td>
+            <td class="py-2 px-2 text-[#A1A1AA]">${res.sunriseFormatted || res.sunrise.timeFormatted}</td>
+            <td class="py-2 px-2 text-[#FFFFFF]/90">${res.dhuhrFormatted || res.dhuhr.timeFormatted}</td>
+            <td class="py-2 px-2 text-[#FFFFFF]/90">${res.asrFormatted || res.asr.timeFormatted}</td>
+            <td class="py-2 px-2 font-bold text-amber-400 print:text-black">${res.maghribFormatted || res.maghrib.timeFormatted}</td>
+            <td class="py-2 px-2 text-[#FFFFFF]/90">${res.ishaFormatted || res.isha.timeFormatted}</td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = html;
+    }
+
+    function openModal() {
+      let loc = null;
+      try {
+        const saved = localStorage.getItem('miqat-user-location');
+        if (saved) loc = JSON.parse(saved);
+      } catch (e) {}
+
+      if (!loc || !loc.lat) {
+        loc = { city: 'Kanpur', country: 'India', lat: 26.4499, lon: 80.3319, timezone: 'Asia/Kolkata', tzOffsetHours: 5.5 };
+      }
+
+      renderMonth(loc);
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      if (modalContent) modalContent.classList.remove('scale-95');
+    }
+
+    function closeModal() {
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      if (modalContent) modalContent.classList.add('scale-95');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (printBtn) printBtn.addEventListener('click', () => window.print());
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    window.addEventListener('miqat:open-timetable', openModal);
+
+    document.querySelectorAll('[data-open-timetable]').forEach(btn => {
+      btn.addEventListener('click', openModal);
+    });
+  })();
+</script>

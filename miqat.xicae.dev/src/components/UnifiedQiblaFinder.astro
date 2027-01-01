@@ -1,0 +1,956 @@
+---
+// UnifiedQiblaFinder.astro
+// Authentic Google Qibla Finder Alternative (AR Camera & 3D Celestial Horizon)
+// 100% Client-Side, High Precision Gyroscope & Magnetometer Engine
+---
+
+<div
+  id="unified-qibla-window"
+  class="relative w-full max-w-4xl mx-auto rounded-[36px] sm:rounded-[48px] border border-[#FFFFFF]/10 bg-gradient-to-b from-[#09090b] via-[#050507] to-black shadow-[0_20px_80px_rgba(0,0,0,0.9),0_0_50px_rgba(16,185,129,0.12)] overflow-hidden flex flex-col min-h-[580px] sm:min-h-[660px] select-none touch-pan-y"
+>
+  <!-- TOP IN-WINDOW HUD OVERLAY -->
+  <div class="absolute top-3 sm:top-4 inset-x-3 sm:inset-x-6 z-30 flex items-center justify-between gap-2 flex-wrap pointer-events-none">
+    
+    <!-- Location Pill & GPS Quick Action -->
+    <div class="flex items-center gap-1.5 pointer-events-auto">
+      <button
+        id="uq-city-btn"
+        type="button"
+        class="px-3.5 py-1.5 rounded-full bg-black/85 hover:bg-[#09090b] border border-[#FFFFFF]/15 text-xs font-sans font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 backdrop-blur-md shadow-lg"
+        title="Change Location"
+      >
+        <span>📍</span>
+        <span id="uq-city-label">Finding location...</span>
+        <span class="text-[#10B981] text-[10px]">▾</span>
+      </button>
+
+      <button
+        id="uq-gps-btn"
+        type="button"
+        class="px-2.5 py-1.5 rounded-full bg-[#10B981]/20 hover:bg-[#10B981]/30 border border-[#10B981]/40 text-[#10B981] text-xs font-mono-tech font-bold transition-all cursor-pointer flex items-center gap-1 active:scale-95 backdrop-blur-md shadow-lg"
+        title="Acquire Exact GPS"
+      >
+        <span>📡</span>
+        <span id="uq-gps-label">GPS</span>
+      </button>
+    </div>
+
+    <!-- Right Controls: Camera AR Toggle & Distance Pill -->
+    <div class="flex items-center gap-1.5 pointer-events-auto ml-auto">
+      <button
+        id="uq-camera-toggle-btn"
+        type="button"
+        class="px-3 py-1.5 rounded-full bg-black/85 hover:bg-[#09090b] border border-[#FFFFFF]/15 text-xs font-mono-tech font-bold text-[#A1A1AA] hover:text-white transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 backdrop-blur-md shadow-lg"
+        title="Toggle AR Camera View"
+      >
+        <span id="uq-cam-icon">📷</span>
+        <span id="uq-cam-label">AR Camera</span>
+      </button>
+
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/85 border border-[#FFFFFF]/15 backdrop-blur-md text-xs font-mono-tech text-amber-300 shadow-lg">
+        <span>🕋</span>
+        <span id="uq-hud-distance">-- km</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CENTER ALIGNMENT STATUS PILL -->
+  <div class="absolute top-16 sm:top-18 inset-x-0 z-30 flex justify-center pointer-events-none px-4">
+    <div
+      id="uq-status-pill"
+      class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-black/90 border border-[#FFFFFF]/15 text-xs font-sans font-bold text-[#A1A1AA] backdrop-blur-md shadow-xl transition-all duration-300 pointer-events-auto"
+    >
+      <span id="uq-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+      <span id="uq-status-text">Rotate your phone to find the Kaaba</span>
+    </div>
+  </div>
+
+  <!-- TILT WARNING BANNER (Shows when phone is severely tilted) -->
+  <div
+    id="uq-tilt-warning"
+    class="hidden absolute top-28 sm:top-32 inset-x-4 sm:inset-x-12 z-30 p-2.5 rounded-2xl bg-amber-500/25 border border-amber-400/50 text-amber-200 text-xs font-sans font-medium text-center backdrop-blur-md shadow-xl items-center justify-center gap-2 pointer-events-none"
+  >
+    <span class="text-base animate-bounce">📱</span>
+    <span>Hold phone flat on your palm for exact Qibla accuracy</span>
+  </div>
+
+  <!-- GOOGLE-STYLE FLOATING STEERING WINGS (LEFT & RIGHT) -->
+  <div class="pointer-events-none absolute inset-x-2 sm:inset-x-6 top-1/2 -translate-y-1/2 z-30 flex items-center justify-between">
+    <!-- Turn Left Wing -->
+    <div
+      id="uq-left-wing"
+      class="opacity-0 -translate-x-6 transition-all duration-300 flex items-center gap-2.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-amber-500/25 border border-amber-400/50 text-amber-200 backdrop-blur-md shadow-2xl shadow-amber-950/50"
+    >
+      <span class="text-xl sm:text-2xl animate-bounce">↰</span>
+      <div class="flex flex-col text-left">
+        <span class="text-[9px] sm:text-[10px] uppercase font-mono-tech tracking-wider text-amber-300 font-bold">Turn Left</span>
+        <span id="uq-left-deg" class="text-xs sm:text-sm font-extrabold font-mono-tech text-white">--°</span>
+      </div>
+    </div>
+
+    <!-- Turn Right Wing -->
+    <div
+      id="uq-right-wing"
+      class="opacity-0 translate-x-6 transition-all duration-300 flex items-center gap-2.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-amber-500/25 border border-amber-400/50 text-amber-200 backdrop-blur-md shadow-2xl shadow-amber-950/50 ml-auto"
+    >
+      <div class="flex flex-col text-right">
+        <span class="text-[9px] sm:text-[10px] uppercase font-mono-tech tracking-wider text-amber-300 font-bold">Turn Right</span>
+        <span id="uq-right-deg" class="text-xs sm:text-sm font-extrabold font-mono-tech text-white">--°</span>
+      </div>
+      <span class="text-xl sm:text-2xl animate-bounce">↱</span>
+    </div>
+  </div>
+
+  <!-- THE INTERACTIVE VIEWFINDER (AR Camera or Celestial Horizon) -->
+  <div
+    id="uq-viewfinder-stage"
+    class="relative flex-1 w-full h-[460px] sm:h-[520px] bg-black overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing"
+  >
+    <!-- 1. Real AR Camera Feed (Hidden until user enables) -->
+    <video
+      id="uq-camera-video"
+      class="absolute inset-0 w-full h-full object-cover hidden z-0 opacity-80"
+      autoplay
+      playsinline
+      muted
+    ></video>
+
+    <!-- 2. Midnight Celestial Horizon Backdrop (Active when camera is off) -->
+    <div id="uq-celestial-backdrop" class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+      <!-- Deep Sky Gradient -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black via-[#09090b] to-[#1C1410]"></div>
+      
+      <!-- Horizon Atmospheric Glow -->
+      <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-36 bg-radial from-emerald-500/10 via-amber-500/5 to-transparent blur-2xl"></div>
+
+      <!-- Glowing Horizon Line -->
+      <div class="absolute inset-x-0 top-1/2 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+
+      <!-- Subtle Pitch & Horizon Degree Scale -->
+      <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-48 flex flex-col justify-between py-16 opacity-30 pointer-events-none">
+        <div class="w-full flex justify-between text-[8px] font-mono-tech text-slate-400 border-b border-white/15 pb-0.5"><span>+30°</span><span>+30°</span></div>
+        <div class="w-full flex justify-between text-[8px] font-mono-tech text-slate-400 border-b border-white/15 pb-0.5"><span>+15°</span><span>+15°</span></div>
+        <div class="w-full flex justify-between text-[8px] font-mono-tech text-emerald-400 border-b border-emerald-400/30 pb-0.5"><span>HORIZON</span><span>0°</span></div>
+        <div class="w-full flex justify-between text-[8px] font-mono-tech text-slate-400 border-b border-white/15 pb-0.5"><span>-15°</span><span>-15°</span></div>
+        <div class="w-full flex justify-between text-[8px] font-mono-tech text-slate-400 border-b border-white/15 pb-0.5"><span>-30°</span><span>-30°</span></div>
+      </div>
+    </div>
+
+    <!-- 3. Dynamic Rotating Horizon Tape (Compass Ticks in 3D Space) -->
+    <div
+      id="uq-horizon-strip"
+      class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-20 z-10 pointer-events-none flex items-center will-change-transform"
+    >
+      <!-- Generated dynamically in script: 360-degree azimuth tape -->
+      <div id="uq-tape-content" class="relative w-full h-full"></div>
+    </div>
+
+    <!-- 4. The 3D Holy Kaaba in Space (Positioned at exact Mecca bearing on horizon) -->
+    <div
+      id="uq-kaaba-anchor"
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none transition-transform duration-75 ease-out flex flex-col items-center"
+      style="transform: translate3d(0, 0, 0);"
+    >
+      <!-- Holy Beacon Laser Beam shooting up into the sky -->
+      <div class="w-[2px] h-48 bg-gradient-to-t from-amber-400 via-amber-300/60 to-transparent -mb-2 shadow-[0_0_15px_#F59E0B]"></div>
+
+      <!-- Sacred Glowing Aura -->
+      <div class="relative flex items-center justify-center">
+        <div class="absolute w-24 h-24 rounded-full bg-amber-400/20 blur-xl animate-pulse"></div>
+
+        <!-- Authentic 3D Isometric Kaaba Model (Vector Art) -->
+        <svg
+          class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_10px_25px_rgba(245,158,11,0.6)]"
+          viewBox="0 0 120 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Base Pedestal (Marble Shadharwan) -->
+          <polygon points="60,112 104,88 60,68 16,88" fill="#1A1817" stroke="#3D322A" stroke-width="1"/>
+          
+          <!-- Kaaba Left Wall (Onyx Black Silk) -->
+          <polygon points="16,88 60,110 60,45 16,25" fill="#080706" stroke="#2B241F" stroke-width="0.5"/>
+          
+          <!-- Kaaba Right Wall (Deep Charcoal Silk) -->
+          <polygon points="60,110 104,88 104,25 60,45" fill="#100E0C" stroke="#2B241F" stroke-width="0.5"/>
+          
+          <!-- Kaaba Roof (Slightly lighter dark stone) -->
+          <polygon points="60,45 104,25 60,8 16,25" fill="#171412" stroke="#2B241F" stroke-width="0.5"/>
+
+          <!-- Golden Kiswah Belt (Hizam Calligraphy Ribbon - Left Face) -->
+          <polygon points="16,42 60,62 60,53 16,33" fill="url(#kiswahGold)"/>
+          
+          <!-- Golden Kiswah Belt (Hizam Calligraphy Ribbon - Right Face) -->
+          <polygon points="60,62 104,42 104,33 60,53" fill="url(#kiswahGold)"/>
+
+          <!-- Holy Golden Door of the Kaaba (Bab al-Kaaba on Right Wall) -->
+          <polygon points="76,82 92,74 92,50 76,58" fill="url(#doorGold)" stroke="#F59E0B" stroke-width="1"/>
+          <line x1="84" y1="54" x2="84" y2="78" stroke="#78350F" stroke-width="0.75"/>
+
+          <!-- Gradients -->
+          <defs>
+            <linearGradient id="kiswahGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FCD34D"/>
+              <stop offset="50%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <linearGradient id="doorGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="40%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Kaaba Label Tag -->
+      <div class="mt-2 px-3 py-1 rounded-full bg-black/85 border border-amber-400/60 shadow-lg text-[10px] font-mono-tech font-bold text-amber-300 flex items-center gap-1 backdrop-blur-xs">
+        <span>🕋</span>
+        <span>THE HOLY KAABA</span>
+      </div>
+    </div>
+
+    <!-- 5. Central Sighting Reticle (Crosshairs at screen center) -->
+    <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+      <!-- Target Sighting Circle -->
+      <div
+        id="uq-center-reticle"
+        class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-dashed border-white/30 flex items-center justify-center transition-all duration-300"
+      >
+        <!-- Center Target Pip -->
+        <div id="uq-reticle-pip" class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#F59E0B] transition-colors"></div>
+
+        <!-- Crosshair Marks -->
+        <div class="absolute -top-3 w-[1px] h-3 bg-white/40"></div>
+        <div class="absolute -bottom-3 w-[1px] h-3 bg-white/40"></div>
+        <div class="absolute -left-3 h-[1px] w-3 bg-white/40"></div>
+        <div class="absolute -right-3 h-[1px] w-3 bg-white/40"></div>
+      </div>
+    </div>
+
+    <!-- 6. CIRCULAR SPIRIT BUBBLE LEVEL HUD (Anti-Mirror & Orientation Guide) -->
+    <div
+      id="uq-bubble-level-widget"
+      class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 flex items-center gap-2 p-1.5 sm:p-2 rounded-2xl bg-black/85 border border-[#FFFFFF]/15 backdrop-blur-md shadow-xl select-none pointer-events-none"
+      title="Orientation Spirit Level"
+    >
+      <!-- Circular Target Gauge -->
+      <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#181310] border border-[#FFFFFF]/15 flex items-center justify-center overflow-hidden shadow-inner">
+        <!-- Concentric Target Ring -->
+        <div class="absolute inset-1 rounded-full border border-white/10 pointer-events-none"></div>
+        <div id="uq-level-target-ring" class="absolute w-5 h-5 rounded-full border border-emerald-400/50 bg-emerald-500/15 pointer-events-none transition-colors"></div>
+        
+        <!-- Subtle Crosshairs -->
+        <div class="absolute inset-x-0 top-1/2 h-[1px] bg-white/15 pointer-events-none"></div>
+        <div class="absolute inset-y-0 left-1/2 w-[1px] bg-white/15 pointer-events-none"></div>
+
+        <!-- Floating Liquid Spirit Bubble -->
+        <div
+          id="uq-level-bubble"
+          class="absolute w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#10B981] transition-all duration-75 ease-out pointer-events-none"
+          style="transform: translate3d(0, 0, 0);"
+        >
+          <div class="w-1 h-1 rounded-full bg-white/90 absolute top-0.5 left-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Live Readout & Badge -->
+      <div class="flex flex-col text-left">
+        <div class="flex items-center gap-1">
+          <span class="text-[9px] uppercase font-mono-tech tracking-wider text-slate-400 font-bold">Level HUD</span>
+          <span id="uq-level-badge" class="px-1.5 py-0.2 rounded-full text-[8px] bg-emerald-500/20 text-emerald-300 font-bold">LEVEL ✓</span>
+        </div>
+        <span id="uq-level-text" class="text-[10px] font-mono-tech font-bold text-emerald-300 mt-0.5">
+          Calibrated Level
+        </span>
+        <span id="uq-level-deg" class="text-[8px] font-mono-tech text-slate-400">
+          0.0° tilt
+        </span>
+      </div>
+    </div>
+
+    <!-- Desktop Mouse Drag Hint -->
+    <div class="pointer-events-none absolute bottom-3 right-3 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 z-20 px-3 py-1 rounded-full bg-black/80 border border-white/10 text-[10px] font-mono-tech text-[#A1A1AA] backdrop-blur-xs flex items-center gap-1.5">
+      <span>👆</span>
+      <span>Tilt phone or drag to rotate view</span>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM TELEMETRY & COMPASS STRIP -->
+  <div class="relative z-30 w-full px-4 sm:px-6 py-3 border-t border-white/10 bg-gradient-to-t from-black via-[#09090b]/95 to-[#1C1410]/90 backdrop-blur-xl grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+    <!-- Compass Heading -->
+    <div class="p-2 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center">
+      <span class="text-[9px] uppercase font-mono-tech text-slate-400 font-bold">Your Heading</span>
+      <span id="uq-tel-heading" class="text-base sm:text-lg font-mono-tech font-extrabold text-white mt-0.5">--°</span>
+    </div>
+
+    <!-- Qibla Bearing -->
+    <div class="p-2 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center">
+      <span class="text-[9px] uppercase font-mono-tech text-slate-400 font-bold">Kaaba Bearing</span>
+      <span id="uq-tel-bearing" class="text-base sm:text-lg font-mono-tech font-extrabold text-emerald-400 mt-0.5">--°</span>
+    </div>
+
+    <!-- Distance to Kaaba -->
+    <div class="p-2 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center">
+      <span class="text-[9px] uppercase font-mono-tech text-slate-400 font-bold">Distance</span>
+      <span id="uq-tel-dist" class="text-base sm:text-lg font-mono-tech font-extrabold text-amber-300 mt-0.5">-- km</span>
+    </div>
+
+    <!-- Figure-8 Calibration Button -->
+    <div class="p-1 rounded-2xl bg-white/[0.03] border border-white/5 flex items-center justify-center">
+      <button
+        id="uq-calibrate-btn"
+        type="button"
+        class="w-full h-full py-1.5 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono-tech text-slate-300 hover:text-white transition-all cursor-pointer flex items-center justify-center gap-1 active:scale-95"
+        title="Calibrate Phone Magnetic Sensor"
+      >
+        <span>🔄</span>
+        <span>Calibrate</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- iOS Gyroscope Sensor Permission Banner (Hidden on Android/Desktop) -->
+  <div
+    id="uq-gyro-banner"
+    class="hidden absolute inset-0 z-40 bg-black/95 backdrop-blur-md flex-col items-center justify-center p-6 text-center space-y-4"
+  >
+    <div class="w-16 h-16 rounded-full bg-[#10B981]/20 border border-[#10B981]/40 flex items-center justify-center text-3xl">
+      🧭
+    </div>
+    <div class="max-w-xs space-y-1">
+      <h3 class="text-base font-bold text-white">Enable Motion Compass</h3>
+      <p class="text-xs text-[#A1A1AA]">Allow compass access to point your phone directly towards the Holy Kaaba in real-time.</p>
+    </div>
+    <button
+      id="uq-grant-gyro-btn"
+      type="button"
+      class="px-6 py-2.5 rounded-full bg-[#10B981] hover:bg-[#10B981] text-white text-xs font-bold font-sans tracking-wide transition-all shadow-lg active:scale-95 cursor-pointer"
+    >
+      Allow Compass Sensor
+    </button>
+  </div>
+
+  <!-- Figure-8 Calibration Modal (Clean popup) -->
+  <div
+    id="uq-calib-modal"
+    class="hidden absolute inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+  >
+    <div class="max-w-sm w-full rounded-3xl bg-gradient-to-b from-[#09090b] via-[#050507] to-black border border-[#FFFFFF]/15 p-6 text-center space-y-4 shadow-2xl">
+      <div class="text-4xl">♾️</div>
+      <h4 class="text-base font-bold text-white">Calibrate Device Compass</h4>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Step away from metallic laptops or magnets. Move your phone slowly in the air tracing a <strong>figure-8</strong> pattern twice to synchronize the internal compass magnetometer.
+      </p>
+      <button
+        id="uq-close-calib-btn"
+        type="button"
+        class="w-full py-2.5 rounded-full bg-emerald-500 text-white font-bold text-xs hover:bg-emerald-600 transition-all cursor-pointer"
+      >
+        Done & Locked In
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  import { acquireGpsLocation } from '../utils/location-service.js';
+
+  (function () {
+    const MECCA_LAT = 21.4224779;
+    const MECCA_LON = 39.8251832;
+
+    // State
+    let userLat = 26.8467;
+    let userLon = 80.9462;
+    let userCityName = 'Gorakhpur';
+    let qiblaBearing = 272;
+    let targetHeading = 0;
+    let currentHeading = 0;
+    let isAligned = false;
+    let hasVibrated = false;
+    let isCameraActive = false;
+    let cameraMediaStream: MediaStream | null = null;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartHeading = 0;
+
+    // Load city from page metadata if on a localized city page
+    const cityMetaEl = document.getElementById('city-qibla-meta');
+    if (cityMetaEl) {
+      const cName = cityMetaEl.getAttribute('data-city-name');
+      const cQibla = parseFloat(cityMetaEl.getAttribute('data-city-qibla') || '');
+      const cLat = parseFloat(cityMetaEl.getAttribute('data-city-lat') || '');
+      const cLon = parseFloat(cityMetaEl.getAttribute('data-city-lon') || '');
+      if (cName && !isNaN(cLat) && !isNaN(cLon)) {
+        userLat = cLat;
+        userLon = cLon;
+        userCityName = cName;
+        if (!isNaN(cQibla)) qiblaBearing = cQibla;
+      }
+    } else {
+      // Load saved user location fallback
+      try {
+        const savedLoc = localStorage.getItem('miqat-user-location');
+        if (savedLoc) {
+          const parsed = JSON.parse(savedLoc);
+          if (parsed && parsed.lat && parsed.lon) {
+            userLat = parsed.lat;
+            userLon = parsed.lon;
+            userCityName = parsed.city || 'Your Location';
+          }
+        }
+      } catch (e) {}
+    }
+
+    // DOM Elements
+    const stageEl = document.getElementById('uq-viewfinder-stage');
+    const cityLabel = document.getElementById('uq-city-label');
+    const cityBtn = document.getElementById('uq-city-btn');
+    const gpsBtn = document.getElementById('uq-gps-btn');
+    const gpsLabel = document.getElementById('uq-gps-label');
+    const hudDistance = document.getElementById('uq-hud-distance');
+    const statusPill = document.getElementById('uq-status-pill');
+    const statusDot = document.getElementById('uq-status-dot');
+    const statusText = document.getElementById('uq-status-text');
+    const leftWing = document.getElementById('uq-left-wing');
+    const rightWing = document.getElementById('uq-right-wing');
+    const leftDeg = document.getElementById('uq-left-deg');
+    const rightDeg = document.getElementById('uq-right-deg');
+    const kaabaAnchor = document.getElementById('uq-kaaba-anchor');
+    const centerReticle = document.getElementById('uq-center-reticle');
+    const reticlePip = document.getElementById('uq-reticle-pip');
+    const telHeading = document.getElementById('uq-tel-heading');
+    const telBearing = document.getElementById('uq-tel-bearing');
+    const telDist = document.getElementById('uq-tel-dist');
+    const calibrateBtn = document.getElementById('uq-calibrate-btn');
+    const calibModal = document.getElementById('uq-calib-modal');
+    const closeCalibBtn = document.getElementById('uq-close-calib-btn');
+    const gyroBanner = document.getElementById('uq-gyro-banner');
+    const grantGyroBtn = document.getElementById('uq-grant-gyro-btn');
+    const cameraToggleBtn = document.getElementById('uq-camera-toggle-btn');
+    const cameraVideo = document.getElementById('uq-camera-video') as HTMLVideoElement | null;
+    const camIcon = document.getElementById('uq-cam-icon');
+    const camLabel = document.getElementById('uq-cam-label');
+    const tapeContent = document.getElementById('uq-tape-content');
+    const levelBubble = document.getElementById('uq-level-bubble');
+    const targetRing = document.getElementById('uq-level-target-ring');
+    const levelBadge = document.getElementById('uq-level-badge');
+    const levelText = document.getElementById('uq-level-text');
+    const levelDeg = document.getElementById('uq-level-deg');
+    const tiltWarning = document.getElementById('uq-tilt-warning');
+
+    /**
+     * Compute Great-Circle Haversine Distance (km)
+     */
+    function calculateDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
+    /**
+     * Compute Great-Circle Qibla Bearing Azimuth (degrees clockwise from North)
+     */
+    function computeQibla(lat: number, lon: number): number {
+      const phi1 = (lat * Math.PI) / 180;
+      const phi2 = (MECCA_LAT * Math.PI) / 180;
+      const deltaLambda = ((MECCA_LON - lon) * Math.PI) / 180;
+      const y = Math.sin(deltaLambda);
+      const x = Math.cos(phi1) * Math.tan(phi2) - Math.sin(phi1) * Math.cos(deltaLambda);
+      let q = (Math.atan2(y, x) * 180) / Math.PI;
+      return Math.round((q + 360) % 360);
+    }
+
+    /**
+     * Update Location & Telemetry
+     */
+    function setLocation(lat: number, lon: number, city?: string) {
+      userLat = lat;
+      userLon = lon;
+      if (city) userCityName = city;
+      qiblaBearing = computeQibla(lat, lon);
+      const dist = calculateDistanceKm(lat, lon, MECCA_LAT, MECCA_LON);
+
+      if (cityLabel) cityLabel.textContent = userCityName;
+      if (hudDistance) hudDistance.textContent = `${dist.toLocaleString()} km`;
+      if (telBearing) telBearing.textContent = `${qiblaBearing}°`;
+      if (telDist) telDist.textContent = `${dist.toLocaleString()} km`;
+
+      renderViewfinder();
+    }
+
+    /**
+     * Render Horizon Compass Tape (Ticks every 15 degrees, labels at cardinals)
+     */
+    function buildHorizonTape() {
+      if (!tapeContent) return;
+      tapeContent.innerHTML = '';
+      const cardinals: Record<number, string> = {
+        0: 'N',
+        45: 'NE',
+        90: 'E',
+        135: 'SE',
+        180: 'S',
+        225: 'SW',
+        270: 'W',
+        315: 'NW'
+      };
+
+      for (let deg = 0; deg < 360; deg += 15) {
+        const isCard = cardinals[deg] !== undefined;
+        const tick = document.createElement('div');
+        tick.className = 'absolute top-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none';
+        tick.dataset.deg = String(deg);
+        tick.innerHTML = `
+          <div class="${isCard ? 'h-4 w-[2px] bg-white/70' : 'h-2 w-[1px] bg-white/25'}"></div>
+          <span class="text-[8px] font-mono-tech mt-1 ${isCard ? 'text-amber-300 font-bold text-[9px]' : 'text-slate-500'}">
+            ${cardinals[deg] || `${deg}°`}
+          </span>
+        `;
+        tapeContent.appendChild(tick);
+      }
+    }
+    buildHorizonTape();
+
+    /**
+     * Main Viewfinder Render Loop
+     */
+    function renderViewfinder() {
+      if (telHeading) {
+        telHeading.textContent = `${Math.round(currentHeading)}°`;
+      }
+
+      // Delta: 0 means pointing straight at Mecca
+      const delta = ((((qiblaBearing - currentHeading) % 360) + 540) % 360) - 180;
+      const absDelta = Math.abs(delta);
+
+      // Horizontal position of Kaaba in viewport:
+      const stageWidth = stageEl?.clientWidth || 600;
+      const pxPerDeg = stageWidth / 60;
+      const kaabaX = delta * pxPerDeg;
+
+      // Position the Kaaba
+      if (kaabaAnchor) {
+        kaabaAnchor.style.transform = `translate3d(${kaabaX}px, -50%, 0)`;
+        const opacity = Math.max(0.15, 1 - Math.abs(delta) / 120);
+        kaabaAnchor.style.opacity = String(opacity);
+      }
+
+      // Position Compass Horizon Ticks relative to currentHeading
+      if (tapeContent) {
+        const ticks = tapeContent.children;
+        for (let i = 0; i < ticks.length; i++) {
+          const tick = ticks[i] as HTMLElement;
+          const tickDeg = parseInt(tick.dataset.deg || '0', 10);
+          const tickDelta = ((((tickDeg - currentHeading) % 360) + 540) % 360) - 180;
+          const tickX = (stageWidth / 2) + (tickDelta * pxPerDeg);
+          tick.style.left = `${tickX}px`;
+          tick.style.display = Math.abs(tickDelta) <= 35 ? 'flex' : 'none';
+        }
+      }
+
+      // --- Alignment Check: Threshold ±3.5 degrees ---
+      if (absDelta <= 3.5) {
+        if (!isAligned) {
+          isAligned = true;
+          if (!hasVibrated && typeof navigator !== 'undefined' && navigator.vibrate) {
+            try {
+              navigator.vibrate([70, 40, 70, 40, 100]);
+              hasVibrated = true;
+            } catch (_) {}
+          }
+        }
+
+        // Hide steering wings
+        if (leftWing) leftWing.classList.add('opacity-0', '-translate-x-6');
+        if (rightWing) rightWing.classList.add('opacity-0', 'translate-x-6');
+
+        // Status Pill: Emerald Glow
+        if (statusPill) {
+          statusPill.className = 'inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500/30 border border-emerald-400 text-xs font-sans font-bold text-emerald-200 backdrop-blur-md shadow-2xl shadow-emerald-950/60 transition-all duration-300 pointer-events-auto scale-105';
+        }
+        if (statusDot) {
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#10B981] animate-ping';
+        }
+        if (statusText) {
+          statusText.textContent = '✨ FACING THE KAABA! Lay your prayer mat 🕋';
+        }
+
+        // Center Reticle Emerald Lock-In
+        if (centerReticle) {
+          centerReticle.className = 'relative w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-emerald-400 bg-emerald-500/15 shadow-[0_0_35px_rgba(16,185,129,0.7)] flex items-center justify-center transition-all duration-300 scale-110';
+        }
+        if (reticlePip) {
+          reticlePip.className = 'w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_15px_#10B981]';
+        }
+
+      } else {
+        isAligned = false;
+        hasVibrated = false;
+
+        // Reset center reticle
+        if (centerReticle) {
+          centerReticle.className = 'relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-dashed border-white/30 flex items-center justify-center transition-all duration-300';
+        }
+        if (reticlePip) {
+          reticlePip.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#F59E0B]';
+        }
+
+        const deg = Math.round(absDelta);
+
+        if (delta < 0) {
+          // Kaaba is LEFT -> Turn Left
+          if (leftDeg) leftDeg.textContent = `${deg}°`;
+          if (leftWing) leftWing.classList.remove('opacity-0', '-translate-x-6');
+          if (rightWing) rightWing.classList.add('opacity-0', 'translate-x-6');
+
+          if (statusPill) {
+            statusPill.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-black/90 border border-[#FFFFFF]/15 text-xs font-sans font-bold text-[#A1A1AA] backdrop-blur-md shadow-xl transition-all duration-300 pointer-events-auto';
+          }
+          if (statusDot) {
+            statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+          }
+          if (statusText) {
+            statusText.textContent = `Turn left ${deg}° to face the Kaaba`;
+          }
+        } else {
+          // Kaaba is RIGHT -> Turn Right
+          if (rightDeg) rightDeg.textContent = `${deg}°`;
+          if (rightWing) rightWing.classList.remove('opacity-0', 'translate-x-6');
+          if (leftWing) leftWing.classList.add('opacity-0', '-translate-x-6');
+
+          if (statusPill) {
+            statusPill.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-black/90 border border-[#FFFFFF]/15 text-xs font-sans font-bold text-[#A1A1AA] backdrop-blur-md shadow-xl transition-all duration-300 pointer-events-auto';
+          }
+          if (statusDot) {
+            statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+          }
+          if (statusText) {
+            statusText.textContent = `Turn right ${deg}° to face the Kaaba`;
+          }
+        }
+      }
+    }
+
+    /**
+     * Silky Smooth Damping Loop (60 FPS interpolation)
+     */
+    function animate() {
+      const diff = ((((targetHeading - currentHeading) % 360) + 540) % 360) - 180;
+      if (Math.abs(diff) > 0.05) {
+        currentHeading = (currentHeading + diff * 0.16 + 360) % 360;
+        renderViewfinder();
+      }
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    /**
+     * Update Bubble Spirit Level HUD & Guidance
+     */
+    function updateBubbleLevel(beta: number, gamma: number) {
+      // In hand-held orientation: gamma is roll (left/right), beta is pitch (front/back)
+      const rollDev = gamma;
+      const pitchDev = beta;
+      const totalTilt = Math.sqrt(rollDev * rollDev + pitchDev * pitchDev);
+
+      if (levelDeg) {
+        levelDeg.textContent = `${totalTilt.toFixed(1)}° tilt`;
+      }
+
+      // Max bubble travel radius = 15px
+      const maxR = 15;
+      const scale = maxR / 20;
+      const bx = Math.max(-maxR, Math.min(maxR, rollDev * scale));
+      const by = Math.max(-maxR, Math.min(maxR, pitchDev * scale));
+
+      if (levelBubble) {
+        levelBubble.style.transform = `translate3d(${bx}px, ${by}px, 0)`;
+      }
+
+      if (totalTilt <= 7.0) {
+        // Flat and calibrated
+        if (levelBubble) {
+          levelBubble.className = 'absolute w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#10B981] transition-all duration-75 ease-out pointer-events-none';
+        }
+        if (targetRing) {
+          targetRing.className = 'absolute w-5 h-5 rounded-full border border-emerald-400/80 bg-emerald-500/20 pointer-events-none transition-colors';
+        }
+        if (levelBadge) {
+          levelBadge.className = 'px-1.5 py-0.2 rounded-full text-[8px] bg-emerald-500/20 text-emerald-300 font-bold';
+          levelBadge.textContent = 'LEVEL ✓';
+        }
+        if (levelText) {
+          levelText.textContent = 'Calibrated Level';
+          levelText.className = 'text-[10px] font-mono-tech font-bold text-emerald-300 mt-0.5';
+        }
+        if (tiltWarning) {
+          tiltWarning.classList.add('hidden');
+          tiltWarning.classList.remove('flex');
+        }
+      } else if (totalTilt <= 18.0) {
+        // Slight tilt
+        if (levelBubble) {
+          levelBubble.className = 'absolute w-3.5 h-3.5 rounded-full bg-amber-400 shadow-[0_0_10px_#F59E0B] transition-all duration-75 ease-out pointer-events-none';
+        }
+        if (targetRing) {
+          targetRing.className = 'absolute w-5 h-5 rounded-full border border-amber-400/40 bg-amber-500/10 pointer-events-none transition-colors';
+        }
+        if (levelBadge) {
+          levelBadge.className = 'px-1.5 py-0.2 rounded-full text-[8px] bg-amber-500/20 text-amber-300 font-bold';
+          levelBadge.textContent = 'TILTED';
+        }
+        if (levelText) {
+          levelText.textContent = 'Hold Phone Flat';
+          levelText.className = 'text-[10px] font-mono-tech font-bold text-amber-300 mt-0.5';
+        }
+        if (tiltWarning) {
+          tiltWarning.classList.add('hidden');
+          tiltWarning.classList.remove('flex');
+        }
+      } else {
+        // Severe tilt (> 18 degrees)
+        if (levelBubble) {
+          levelBubble.className = 'absolute w-3.5 h-3.5 rounded-full bg-rose-500 shadow-[0_0_10px_#EF4444] transition-all duration-75 ease-out pointer-events-none';
+        }
+        if (targetRing) {
+          targetRing.className = 'absolute w-5 h-5 rounded-full border border-rose-500/40 bg-rose-500/10 pointer-events-none transition-colors';
+        }
+        if (levelBadge) {
+          levelBadge.className = 'px-1.5 py-0.2 rounded-full text-[8px] bg-rose-500/20 text-rose-300 font-bold';
+          levelBadge.textContent = 'UNEVEN';
+        }
+        if (levelText) {
+          levelText.textContent = 'Keep Phone Flat';
+          levelText.className = 'text-[10px] font-mono-tech font-bold text-rose-300 mt-0.5';
+        }
+        // Only show floating tilt warning when not in AR camera mode
+        if (tiltWarning) {
+          if (!isCameraActive) {
+            tiltWarning.classList.remove('hidden');
+            tiltWarning.classList.add('flex');
+          } else {
+            tiltWarning.classList.add('hidden');
+            tiltWarning.classList.remove('flex');
+          }
+        }
+      }
+    }
+
+    /**
+     * Handle Device Orientation Events (Android & iOS)
+     * Full 3D Tilt-Compensated Anti-Mirror Projection
+     */
+    function handleOrientation(e: DeviceOrientationEvent) {
+      const beta = e.beta || 0;
+      const gamma = e.gamma || 0;
+
+      // Update Bubble Spirit Level HUD
+      updateBubbleLevel(beta, gamma);
+
+      let heading: number | null = null;
+      if ((e as any).webkitCompassHeading !== undefined) {
+        // iOS provides hardware-fused true heading
+        heading = (e as any).webkitCompassHeading;
+      } else if (e.alpha !== null) {
+        const degToRad = Math.PI / 180;
+        const a = (e.alpha || 0) * degToRad;
+        const b = beta * degToRad;
+        const g = gamma * degToRad;
+
+        if (isCameraActive && beta > 50) {
+          // Upright AR camera view: unit vector along camera optical axis (-Z)
+          const eX = -Math.cos(a) * Math.sin(g) - Math.sin(a) * Math.sin(b) * Math.cos(g);
+          const eY = -Math.sin(a) * Math.sin(g) + Math.cos(a) * Math.sin(b) * Math.cos(g);
+          heading = (Math.atan2(eX, eY) * (180 / Math.PI) + 360) % 360;
+        } else {
+          // Palm / flat compass view: unit vector along top of phone (+Y)
+          const vX = -Math.sin(a) * Math.cos(b) - Math.cos(a) * Math.sin(g) * Math.sin(b);
+          const vY = Math.cos(a) * Math.cos(b) - Math.sin(a) * Math.sin(g) * Math.sin(b);
+          heading = (Math.atan2(vX, vY) * (180 / Math.PI) + 360) % 360;
+        }
+      }
+
+      if (heading !== null && !isNaN(heading)) {
+        targetHeading = (heading + 360) % 360;
+      }
+    }
+
+    /**
+     * Initialize Sensor & Permissions
+     */
+    async function initSensor() {
+      if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
+        if (gyroBanner) gyroBanner.classList.remove('hidden');
+        if (gyroBanner) gyroBanner.classList.add('flex');
+      } else {
+        startListeningSensor();
+      }
+    }
+
+    function startListeningSensor() {
+      if ('ondeviceorientationabsolute' in window) {
+        window.addEventListener('deviceorientationabsolute' as any, handleOrientation, true);
+      } else if ('ondeviceorientation' in window) {
+        window.addEventListener('deviceorientation', handleOrientation, true);
+      }
+    }
+
+    if (grantGyroBtn) {
+      grantGyroBtn.addEventListener('click', async () => {
+        try {
+          const res = await (DeviceOrientationEvent as any).requestPermission();
+          if (res === 'granted') {
+            if (gyroBanner) gyroBanner.classList.add('hidden');
+            startListeningSensor();
+          }
+        } catch (_) {}
+      });
+    }
+
+    /**
+     * Desktop Mouse & Touch Drag Support (Allows test rotating on PC)
+     */
+    if (stageEl) {
+      stageEl.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartHeading = targetHeading;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - dragStartX;
+        targetHeading = (dragStartHeading - deltaX * 0.4 + 360) % 360;
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      stageEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          dragStartX = e.touches[0].clientX;
+          dragStartHeading = targetHeading;
+        }
+      }, { passive: true });
+
+      stageEl.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const deltaX = e.touches[0].clientX - dragStartX;
+        targetHeading = (dragStartHeading - deltaX * 0.4 + 360) % 360;
+      }, { passive: true });
+
+      stageEl.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+    }
+
+    /**
+     * Real AR Camera Toggle (Like Google Qibla Finder)
+     */
+    if (cameraToggleBtn && cameraVideo && camIcon && camLabel) {
+      cameraToggleBtn.addEventListener('click', async () => {
+        if (isCameraActive) {
+          if (cameraMediaStream) {
+            cameraMediaStream.getTracks().forEach((track) => track.stop());
+            cameraMediaStream = null;
+          }
+          cameraVideo.srcObject = null;
+          cameraVideo.classList.add('hidden');
+          isCameraActive = false;
+          camIcon.textContent = '📷';
+          camLabel.textContent = 'AR Camera';
+        } else {
+          try {
+            camLabel.textContent = 'Starting...';
+            const stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: 'environment' }
+            });
+            cameraMediaStream = stream;
+            cameraVideo.srcObject = stream;
+            cameraVideo.classList.remove('hidden');
+            isCameraActive = true;
+            camIcon.textContent = '⏹️';
+            camLabel.textContent = 'Stop AR';
+          } catch (err) {
+            camLabel.textContent = 'No Camera';
+            setTimeout(() => {
+              camLabel.textContent = 'AR Camera';
+            }, 2000);
+          }
+        }
+      });
+    }
+
+    /**
+     * Location Handlers & GPS
+     */
+    if (cityBtn) {
+      cityBtn.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('miqat:open-location-modal'));
+      });
+    }
+
+    if (gpsBtn && gpsLabel) {
+      gpsBtn.addEventListener('click', async () => {
+        gpsLabel.textContent = 'Finding...';
+        try {
+          const loc = await acquireGpsLocation();
+          setLocation(loc.lat, loc.lon, loc.city);
+          window.dispatchEvent(new CustomEvent('miqat:location-updated', { detail: loc }));
+          gpsLabel.textContent = '✓ Locked';
+          setTimeout(() => {
+            if (gpsLabel) gpsLabel.textContent = 'GPS';
+          }, 2000);
+        } catch (_) {
+          gpsLabel.textContent = 'Denied';
+          setTimeout(() => {
+            if (gpsLabel) gpsLabel.textContent = 'GPS';
+          }, 2000);
+        }
+      });
+    }
+
+    // Calibrate Figure-8 Modal
+    if (calibrateBtn && calibModal) {
+      calibrateBtn.addEventListener('click', () => {
+        calibModal.classList.remove('hidden');
+      });
+    }
+    if (closeCalibBtn && calibModal) {
+      closeCalibBtn.addEventListener('click', () => {
+        calibModal.classList.add('hidden');
+      });
+    }
+
+    // Window events
+    window.addEventListener('miqat:location-updated', (e: any) => {
+      if (e.detail && e.detail.lat && e.detail.lon) {
+        setLocation(e.detail.lat, e.detail.lon, e.detail.city);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      buildHorizonTape();
+      renderViewfinder();
+    });
+
+    // Initial setup
+    setLocation(userLat, userLon, userCityName);
+    initSensor();
+  })();
+</script>

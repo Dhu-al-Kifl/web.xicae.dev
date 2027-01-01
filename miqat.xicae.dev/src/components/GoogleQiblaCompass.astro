@@ -1,0 +1,553 @@
+---
+// GoogleQiblaCompass.astro
+// Google Qibla Finder-style 2.5D precision compass HUD
+// Hardware-accelerated compass for mobile & desktop devices
+---
+
+<div id="google-qibla-compass-root" class="relative w-full max-w-2xl mx-auto flex flex-col items-center select-none">
+  
+  <!-- STEERING GUIDANCE WINGS (Google Qibla Finder Style) -->
+  <div class="pointer-events-none absolute inset-0 z-30 flex items-center justify-between px-2 sm:px-4">
+    <!-- Turn Left Wing -->
+    <div
+      id="gq-left-wing"
+      class="opacity-0 -translate-x-4 transition-all duration-300 flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-300 backdrop-blur-md shadow-lg shadow-amber-950/30"
+    >
+      <span class="text-xl sm:text-2xl animate-pulse">↰</span>
+      <div class="flex flex-col text-left">
+        <span class="text-[10px] sm:text-xs uppercase font-mono-tech tracking-wider text-amber-200/80 font-bold">Turn Left</span>
+        <span id="gq-left-degrees" class="text-xs sm:text-sm font-extrabold font-mono-tech text-white">45°</span>
+      </div>
+    </div>
+
+    <!-- Turn Right Wing -->
+    <div
+      id="gq-right-wing"
+      class="opacity-0 translate-x-4 transition-all duration-300 flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-300 backdrop-blur-md shadow-lg shadow-amber-950/30 ml-auto"
+    >
+      <div class="flex flex-col text-right">
+        <span class="text-[10px] sm:text-xs uppercase font-mono-tech tracking-wider text-amber-200/80 font-bold">Turn Right</span>
+        <span id="gq-right-degrees" class="text-xs sm:text-sm font-extrabold font-mono-tech text-white">45°</span>
+      </div>
+      <span class="text-xl sm:text-2xl animate-pulse">↱</span>
+    </div>
+  </div>
+
+  <!-- MAIN HUD CARD -->
+  <div class="relative w-full rounded-[36px] sm:rounded-[44px] border border-[#FFFFFF]/10 bg-gradient-to-b from-[#09090b]/95 via-[#050507]/90 to-black/95 p-4 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_40px_rgba(16,185,129,0.12)] backdrop-blur-xl overflow-hidden flex flex-col items-center text-center space-y-5">
+    
+    <!-- Ambient Radial Lighting -->
+    <div id="gq-ambient-glow" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-radial from-[#10B981]/15 via-transparent to-transparent blur-3xl transition-colors duration-500"></div>
+
+    <!-- Alignment Status Banner -->
+    <div class="relative z-10 flex flex-col items-center space-y-1">
+      <div
+        id="gq-status-badge"
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-sans font-bold transition-all duration-300"
+      >
+        <span id="gq-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        <span id="gq-status-text" class="text-slate-200">Rotate slowly to align with Kaaba</span>
+      </div>
+
+      <p id="gq-status-arabic" class="hidden font-arabic text-base sm:text-lg text-emerald-300 font-bold animate-pulse">
+        أَنْتَ الآنَ فِي اتِّجَاهِ القِبْلَةِ الشَّرِيفَة
+      </p>
+    </div>
+
+    <!-- 2.5D PERSPECTIVE COMPASS STAGE -->
+    <div
+      id="gq-viewport"
+      class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center cursor-grab active:cursor-grabbing touch-none select-none my-2"
+      title="Drag or turn phone to align with Qibla"
+    >
+      <!-- Fixed Outer Target Ring -->
+      <div class="absolute inset-0 rounded-full border border-white/10 [mask-image:radial-gradient(circle,black_60%,transparent_100%)]"></div>
+      
+      <!-- Center Sighting Crosshair -->
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <!-- Vertical Sight Line -->
+        <div class="w-[1px] h-full bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+        <!-- Horizontal Level Line -->
+        <div class="absolute h-[1px] w-full bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+        <!-- Center Reticle Point -->
+        <div id="gq-reticle-center" class="absolute w-12 h-12 rounded-full border-2 border-dashed border-white/30 flex items-center justify-center transition-all duration-300">
+          <div class="w-3 h-3 rounded-full bg-emerald-400/80 shadow-[0_0_12px_#10B981]"></div>
+        </div>
+      </div>
+
+      <!-- ROTATING COMPASS DIAL (Hardware-Accelerated) -->
+      <div
+        id="gq-compass-dial"
+        class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full transition-transform ease-out will-change-transform flex items-center justify-center"
+        style="transform: rotate(0deg);"
+      >
+        <!-- Concentric Calibrated Rings -->
+        <div class="absolute inset-0 rounded-full border-2 border-white/15 shadow-inner"></div>
+        <div class="absolute inset-4 sm:inset-6 rounded-full border border-dashed border-white/10"></div>
+        <div class="absolute inset-10 sm:inset-14 rounded-full border border-white/5 bg-white/[0.02]"></div>
+
+        <!-- Cardinal Direction Points -->
+        <!-- North -->
+        <div class="absolute top-1 left-1/2 -translate-x-1/2 flex flex-col items-center">
+          <span class="text-xs font-mono-tech font-extrabold text-red-400 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">N</span>
+          <div class="w-1 h-2 bg-red-400 rounded-full"></div>
+        </div>
+        <!-- East -->
+        <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center">
+          <span class="text-xs font-mono-tech font-bold text-slate-400">E</span>
+        </div>
+        <!-- South -->
+        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 flex flex-col items-center">
+          <div class="w-1 h-2 bg-slate-500 rounded-full"></div>
+          <span class="text-xs font-mono-tech font-bold text-slate-400">S</span>
+        </div>
+        <!-- West -->
+        <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center">
+          <span class="text-xs font-mono-tech font-bold text-slate-400">W</span>
+        </div>
+
+        <!-- Degree Marks (Ticks every 30 deg) -->
+        <div class="absolute inset-0 pointer-events-none">
+          <div class="absolute inset-0 flex items-center justify-center rotate-30"><div class="w-full h-[1px] bg-white/5"></div></div>
+          <div class="absolute inset-0 flex items-center justify-center rotate-60"><div class="w-full h-[1px] bg-white/5"></div></div>
+          <div class="absolute inset-0 flex items-center justify-center rotate-120"><div class="w-full h-[1px] bg-white/5"></div></div>
+          <div class="absolute inset-0 flex items-center justify-center rotate-150"><div class="w-full h-[1px] bg-white/5"></div></div>
+        </div>
+
+        <!-- THE HOLY KAABA BEACON POINTER (Positioned at exact Qibla bearing on the dial) -->
+        <div
+          id="gq-kaaba-carrier"
+          class="absolute inset-0 pointer-events-none will-change-transform"
+          style="transform: rotate(0deg);"
+        >
+          <!-- Radiant Beam from Center to Kaaba -->
+          <div class="absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 w-0.5 h-28 sm:h-34 bg-gradient-to-t from-transparent via-amber-400/60 to-emerald-400"></div>
+
+          <!-- Kaaba Icon Node -->
+          <div class="absolute top-1 sm:top-2 left-1/2 -translate-x-1/2 flex flex-col items-center group pointer-events-auto">
+            <div
+              id="gq-kaaba-badge"
+              class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-black/90 border-2 border-amber-400/80 shadow-[0_0_20px_rgba(245,158,11,0.5)] flex items-center justify-center text-xl sm:text-2xl transition-all duration-300 group-hover:scale-110"
+            >
+              🕋
+            </div>
+            <span class="text-[9px] sm:text-[10px] font-mono-tech font-bold text-amber-300 tracking-wider uppercase mt-1 bg-black/60 px-2 py-0.5 rounded-full border border-amber-400/30">
+              Kaaba
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Forward Target Sight Triangle -->
+      <div class="pointer-events-none absolute top-1 sm:top-2 left-1/2 -translate-x-1/2 flex flex-col items-center">
+        <div class="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[10px] border-t-emerald-400 drop-shadow-[0_0_8px_#10B981]"></div>
+      </div>
+
+    </div>
+
+    <!-- LIVE TELEMETRY CHIPS -->
+    <div class="relative z-10 w-full grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+      <!-- 1. Heading -->
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center">
+        <span class="text-[10px] uppercase font-mono-tech text-slate-400 font-bold">Compass</span>
+        <span id="gq-telemetry-heading" class="text-lg font-mono-tech font-extrabold text-white mt-0.5">--°</span>
+      </div>
+
+      <!-- 2. Qibla Bearing -->
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center">
+        <span class="text-[10px] uppercase font-mono-tech text-slate-400 font-bold">Qibla Bearing</span>
+        <span id="gq-telemetry-bearing" class="text-lg font-mono-tech font-extrabold text-emerald-400 mt-0.5">--°</span>
+      </div>
+
+      <!-- 3. Distance to Mecca -->
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center">
+        <span class="text-[10px] uppercase font-mono-tech text-slate-400 font-bold">Distance</span>
+        <span id="gq-telemetry-distance" class="text-lg font-mono-tech font-extrabold text-amber-300 mt-0.5">-- km</span>
+      </div>
+
+      <!-- 4. Accuracy / Sensor -->
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center">
+        <span class="text-[10px] uppercase font-mono-tech text-slate-400 font-bold">Sensor</span>
+        <span id="gq-telemetry-sensor" class="text-lg font-mono-tech font-extrabold text-slate-200 mt-0.5">Ready</span>
+      </div>
+    </div>
+
+    <!-- CALIBRATION & DESKTOP TIP FOOTNOTE -->
+    <div class="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 text-xs text-slate-400 font-sans border-t border-white/10">
+      <span class="inline-flex items-center gap-1.5">
+        <span>💡</span>
+        <span>Hold device flat horizontally away from laptops & magnets.</span>
+      </span>
+
+      <button
+        id="gq-calibrate-btn"
+        type="button"
+        class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono-tech text-slate-300 hover:text-white transition-all cursor-pointer"
+      >
+        ♾️ Calibrate (Figure 8)
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // GoogleQiblaCompass Client Controller
+  const MECCA_LAT = 21.4224779;
+  const MECCA_LON = 39.8251832;
+
+  let userLat = 26.8467;
+  let userLon = 80.9462;
+  let qiblaBearing = 278; // default
+  let currentHeading = 0;
+  let targetHeading = 0;
+  let isAligned = false;
+  let hasVibrated = false;
+
+  // DOM Elements
+  const dialEl = document.getElementById('gq-compass-dial');
+  const kaabaCarrierEl = document.getElementById('gq-kaaba-carrier');
+  const leftWing = document.getElementById('gq-left-wing');
+  const rightWing = document.getElementById('gq-right-wing');
+  const leftDegreesEl = document.getElementById('gq-left-degrees');
+  const rightDegreesEl = document.getElementById('gq-right-degrees');
+  const statusBadge = document.getElementById('gq-status-badge');
+  const statusDot = document.getElementById('gq-status-dot');
+  const statusText = document.getElementById('gq-status-text');
+  const statusArabic = document.getElementById('gq-status-arabic');
+  const reticleCenter = document.getElementById('gq-reticle-center');
+  const kaabaBadge = document.getElementById('gq-kaaba-badge');
+  const ambientGlow = document.getElementById('gq-ambient-glow');
+
+  const headingTel = document.getElementById('gq-telemetry-heading');
+  const bearingTel = document.getElementById('gq-telemetry-bearing');
+  const distanceTel = document.getElementById('gq-telemetry-distance');
+  const sensorTel = document.getElementById('gq-telemetry-sensor');
+  const calibrateBtn = document.getElementById('gq-calibrate-btn');
+  const viewport = document.getElementById('gq-viewport');
+
+  /**
+   * Great Circle Haversine Distance (km)
+   */
+  function calculateDistanceKm(lat: number, lon: number, lat2: number, lon2: number): number {
+    const R = 6371; // Earth radius km
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLon = ((lon2 - lon1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((lat1 * Math.PI) / 180) *
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return Math.round(R * c);
+  }
+
+  /**
+   * Calculate Geographic Qibla Bearing
+   */
+  function computeQibla(lat: number, lon: number): number {
+    const phi1 = (lat * Math.PI) / 180;
+    const phi2 = (MECCA_LAT * Math.PI) / 180;
+    const deltaLambda = ((MECCA_LON - lon) * Math.PI) / 180;
+    const y = Math.sin(deltaLambda);
+    const x = Math.cos(phi1) * Math.tan(phi2) - Math.sin(phi1) * Math.cos(deltaLambda);
+    let q = (Math.atan2(y, x) * 180) / Math.PI;
+    return Math.round((q + 360) % 360);
+  }
+
+  /**
+   * Update Coordinates & Initial Geometry
+   */
+  function setCoordinates(lat: number, lon: number) {
+    userLat = lat;
+    userLon = lon;
+    qiblaBearing = computeQibla(lat, lon);
+    const dist = calculateDistanceKm(lat, lon, MECCA_LAT, MECCA_LON);
+
+    if (bearingTel) bearingTel.textContent = `${qiblaBearing}°`;
+    if (distanceTel) distanceTel.textContent = `${dist.toLocaleString()} km`;
+
+    // Position the Kaaba pointer at exact Qibla bearing on the circular dial
+    if (kaabaCarrierEl) {
+      kaabaCarrierEl.style.transform = `rotate(${qiblaBearing}deg)`;
+    }
+
+    renderHUD();
+  }
+
+  /**
+   * Render HUD & Steering Indicators
+   */
+  function renderHUD() {
+    // Dial rotates opposite to user's heading so North tracks true North
+    if (dialEl) {
+      dialEl.style.transform = `rotate(${-currentHeading}deg)`;
+    }
+
+    if (headingTel) {
+      headingTel.textContent = `${Math.round(currentHeading)}°`;
+    }
+
+    // Relative angle between current heading and Qibla bearing
+    // delta = 0 means facing Kaaba, delta > 0 means Kaaba is right, delta < 0 means Kaaba is left
+    const delta = ((((qiblaBearing - currentHeading) % 360) + 540) % 360) - 180;
+    const absDelta = Math.abs(delta);
+
+    // Alignment Threshold: ±3.5 degrees
+    if (absDelta <= 3.5) {
+      if (!isAligned) {
+        isAligned = true;
+        // Trigger haptic vibration on mobile
+        if (!hasVibrated && 'vibrate' in navigator) {
+          try {
+            navigator.vibrate([70, 50, 70]);
+            hasVibrated = true;
+          } catch (_) {}
+        }
+      }
+
+      // Aligned State Styling
+      if (leftWing) {
+        leftWing.classList.add('opacity-0', '-translate-x-4');
+      }
+      if (rightWing) {
+        rightWing.classList.add('opacity-0', 'translate-x-4');
+      }
+      if (statusBadge) {
+        statusBadge.className = 'inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-xs font-sans font-bold shadow-lg shadow-emerald-950/40 transition-all';
+      }
+      if (statusDot) {
+        statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#10B981] animate-pulse';
+      }
+      if (statusText) {
+        statusText.textContent = 'Facing the Holy Kaaba! 🕋';
+        statusText.className = 'text-emerald-300 font-bold';
+      }
+      if (statusArabic) {
+        statusArabic.classList.remove('hidden');
+      }
+      if (reticleCenter) {
+        reticleCenter.className = 'absolute w-14 h-14 rounded-full border-2 border-emerald-400 bg-emerald-500/10 shadow-[0_0_25px_rgba(16,185,129,0.5)] flex items-center justify-center transition-all duration-300 scale-110';
+      }
+      if (kaabaBadge) {
+        kaabaBadge.className = 'w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-950 border-2 border-emerald-400 shadow-[0_0_25px_#10B981] flex items-center justify-center text-2xl transition-all duration-300 scale-110';
+      }
+      if (ambientGlow) {
+        ambientGlow.className = 'pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-radial from-emerald-500/25 via-emerald-500/10 to-transparent blur-3xl transition-colors duration-500';
+      }
+    } else {
+      isAligned = false;
+      hasVibrated = false;
+
+      if (statusArabic) {
+        statusArabic.classList.add('hidden');
+      }
+      if (reticleCenter) {
+        reticleCenter.className = 'absolute w-12 h-12 rounded-full border-2 border-dashed border-white/30 flex items-center justify-center transition-all duration-300';
+      }
+      if (kaabaBadge) {
+        kaabaBadge.className = 'w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-black/90 border-2 border-amber-400/80 shadow-[0_0_20px_rgba(245,158,11,0.5)] flex items-center justify-center text-xl sm:text-2xl transition-all duration-300';
+      }
+      if (ambientGlow) {
+        ambientGlow.className = 'pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-radial from-[#10B981]/15 via-transparent to-transparent blur-3xl transition-colors duration-500';
+      }
+
+      if (delta < 0) {
+        // Kaaba is to the LEFT -> Turn Left
+        const deg = Math.round(absDelta);
+        if (leftDegreesEl) leftDegreesEl.textContent = `${deg}°`;
+        if (leftWing) leftWing.classList.remove('opacity-0', '-translate-x-4');
+        if (rightWing) rightWing.classList.add('opacity-0', 'translate-x-4');
+
+        if (statusBadge) {
+          statusBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-sans font-bold transition-all';
+        }
+        if (statusDot) {
+          statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+        }
+        if (statusText) {
+          statusText.textContent = `Turn left ${deg}° to face Mecca`;
+          statusText.className = 'text-slate-200';
+        }
+      } else {
+        // Kaaba is to the RIGHT -> Turn Right
+        const deg = Math.round(absDelta);
+        if (rightDegreesEl) rightDegreesEl.textContent = `${deg}°`;
+        if (rightWing) rightWing.classList.remove('opacity-0', 'translate-x-4');
+        if (leftWing) leftWing.classList.add('opacity-0', '-translate-x-4');
+
+        if (statusBadge) {
+          statusBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-sans font-bold transition-all';
+        }
+        if (statusDot) {
+          statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+        }
+        if (statusText) {
+          statusText.textContent = `Turn right ${deg}° to face Mecca`;
+          statusText.className = 'text-slate-200';
+        }
+      }
+    }
+
+    // Inform any sibling components (like the interactive map) of live heading
+    window.dispatchEvent(new CustomEvent('miqat:qibla-heading-update', {
+      detail: { heading: currentHeading, qiblaBearing, isAligned }
+    }));
+  }
+
+  /**
+   * Silky Smooth Damping Animation Loop (Low-Pass Filter)
+   */
+  function animateDamping() {
+    // Shortest angular distance between current and target
+    const diff = ((((targetHeading - currentHeading) % 360) + 540) % 360) - 180;
+    
+    if (Math.abs(diff) > 0.05) {
+      currentHeading = (currentHeading + diff * 0.18 + 360) % 360;
+      renderHUD();
+    }
+
+    requestAnimationFrame(animateDamping);
+  }
+  requestAnimationFrame(animateDamping);
+
+  /**
+   * Device Orientation Sensor Listener (iOS & Android)
+   */
+  function initSensors() {
+    function handleOrientation(e: DeviceOrientationEvent) {
+      let heading: number | null = null;
+
+      // 1. iOS Safari webkitCompassHeading (0 = True North)
+      if (typeof (e as any).webkitCompassHeading === 'number') {
+        heading = (e as any).webkitCompassHeading;
+      }
+      // 2. Android Chrome absolute orientation
+      else if (e.absolute && e.alpha !== null) {
+        heading = (360 - e.alpha) % 360;
+      }
+      // 3. General fallback
+      else if (e.alpha !== null) {
+        heading = (360 - e.alpha) % 360;
+      }
+
+      if (heading !== null) {
+        targetHeading = (heading + 360) % 360;
+        if (sensorTel) sensorTel.textContent = 'Active (±2°)';
+      }
+    }
+
+    if (window.DeviceOrientationEvent) {
+      // Check for iOS 13+ permission request
+      if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
+        const req = (DeviceOrientationEvent as any).requestPermission;
+        req()
+          .then((res: string) => {
+            if (res === 'granted') {
+              window.addEventListener('deviceorientation', handleOrientation, true);
+            }
+          })
+          .catch(() => {});
+      } else {
+        window.addEventListener('deviceorientationabsolute' as any, handleOrientation, true);
+        window.addEventListener('deviceorientation', handleOrientation, true);
+      }
+    }
+  }
+
+  /**
+   * Touch & Mouse Drag Fallback (Desktop / Simulators)
+   */
+  let isDragging = false;
+  let startX = 0;
+  let startHeading = 0;
+
+  if (viewport) {
+    viewport.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      startHeading = targetHeading;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      targetHeading = (startHeading - dx * 0.5 + 360) % 360;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    // Touch
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+        startHeading = targetHeading;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - startX;
+      targetHeading = (startHeading - dx * 0.5 + 360) % 360;
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    // Keyboard Arrow Keys
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        targetHeading = (targetHeading - 4 + 360) % 360;
+      } else if (e.key === 'ArrowRight') {
+        targetHeading = (targetHeading + 4 + 360) % 360;
+      }
+    });
+  }
+
+  // Calibrate button toast
+  if (calibrateBtn) {
+    calibrateBtn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('miqat:toast', {
+        detail: { message: 'Wave your device in a slow figure-8 motion in the air to calibrate magnetic sensors.' }
+      }));
+    });
+  }
+
+  // Sync with global location updates
+  window.addEventListener('miqat:location-updated', ((e: CustomEvent) => {
+    if (e.detail) {
+      const lat = Number(e.detail.lat) || userLat;
+      const lon = Number(e.detail.lon) || userLon;
+      setCoordinates(lat, lon);
+    }
+  }) as EventListener);
+
+  window.addEventListener('miqat:location-detected', ((e: CustomEvent) => {
+    if (e.detail) {
+      const lat = Number(e.detail.lat) || userLat;
+      const lon = Number(e.detail.lon) || userLon;
+      setCoordinates(lat, lon);
+    }
+  }) as EventListener);
+
+  // Initialize
+  try {
+    const cached = localStorage.getItem('miqat_user_location');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      setCoordinates(Number(parsed.lat) || userLat, Number(parsed.lon) || userLon);
+    } else {
+      setCoordinates(userLat, userLon);
+    }
+  } catch (_) {
+    setCoordinates(userLat, userLon);
+  }
+
+  initSensors();
+</script>

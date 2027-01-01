@@ -1,0 +1,501 @@
+---
+// SeoFaqSection.astro
+// Global Islamic Calendar, Prayer Times & Qibla Knowledge Base & FAQ
+// Designed with Universal Visual Affordance & Google Top-Ranking SEO Architecture
+---
+
+<section
+  id="faq-section"
+  class="relative w-full rounded-2xl sm:rounded-[28px] bg-[#050505] border border-white/10 p-5 sm:p-8 md:p-10 overflow-hidden transition-all duration-300 space-y-8 text-white"
+>
+  <!-- Header Banner -->
+  <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+    <div class="space-y-1.5">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight font-sans">
+        Guide & FAQ
+      </h2>
+      <p class="text-xs sm:text-sm text-neutral-400 max-w-2xl">
+        Common questions about the Hijri lunar calendar, prayer calculations, and finding the Kaaba direction.
+      </p>
+    </div>
+  </div>
+
+  <!-- 4 Key Visual Knowledge Cards -->
+  <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- Card 1: Today's Hijri Date -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.04] space-y-2 hover:border-[#10B981]/30 transition-all shadow-xs">
+      <div class="w-10 h-10 rounded-xl bg-[#10B981]/15 flex items-center justify-center text-xl shadow-2xs">
+        🌙
+      </div>
+      <h3 class="font-bold text-sm text-[#ffffff]">
+        Lunar Hijri Year
+      </h3>
+      <p class="text-xs text-[#a1a1aa] leading-relaxed">
+        The Islamic calendar follows the Moon's synodic orbit (~29.53 days per month), totaling 354 or 355 days per year.
+      </p>
+    </div>
+
+    <!-- Card 2: 5 Daily Prayers -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.04] space-y-2 hover:border-[#10B981]/30 transition-all shadow-xs">
+      <div class="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center text-xl shadow-2xs">
+        ☀️
+      </div>
+      <h3 class="font-bold text-sm text-[#ffffff]">
+        Solar Prayer Times
+      </h3>
+      <p class="text-xs text-[#a1a1aa] leading-relaxed">
+        Daily prayers (Fajr, Dhuhr, Asr, Maghrib, Isha) follow exact astronomical solar positions at your coordinates.
+      </p>
+    </div>
+
+    <!-- Card 3: Qibla Compass -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.04] space-y-2 hover:border-[#10B981]/30 transition-all shadow-xs">
+      <div class="w-10 h-10 rounded-xl bg-[#10B981]/15 flex items-center justify-center text-xl shadow-2xs">
+        🕋
+      </div>
+      <h3 class="font-bold text-sm text-[#ffffff]">
+        True Kaaba Direction
+      </h3>
+      <p class="text-xs text-[#a1a1aa] leading-relaxed">
+        Great-circle geodesic mathematics compute the shortest path across Earth to the Holy Kaaba in Makkah (21.42° N, 39.83° E).
+      </p>
+    </div>
+
+    <!-- Card 4: Sighting Adjustments -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.04] space-y-2 hover:border-[#10B981]/30 transition-all shadow-xs">
+      <div class="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center text-xl shadow-2xs">
+        👁️
+      </div>
+      <h3 class="font-bold text-sm text-[#ffffff]">
+        Moon Sighting Offset
+      </h3>
+      <p class="text-xs text-[#a1a1aa] leading-relaxed">
+        Use the top <span class="font-mono-tech font-bold text-[#34d399]">-1 / 0 / +1</span> buttons to adjust the date for your local country's physical moon sighting.
+      </p>
+    </div>
+  </div>
+
+  <!-- FAQ Section with Category Filter Tabs -->
+  <div class="relative z-10 space-y-4 pt-2">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+        <span>❓</span>
+        <span>Frequently Asked Questions</span>
+      </h3>
+
+      <!-- Category Filter Pills -->
+      <div id="faq-filter-group" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="FAQ categories">
+        <button
+          type="button"
+          data-filter="all"
+          class="faq-tab-btn px-3 py-1.5 rounded-full text-xs font-mono-tech font-bold bg-celestial-emerald text-white border border-celestial-emerald transition-all cursor-pointer shadow-2xs"
+          role="tab"
+          aria-selected="true"
+        >
+          All (12)
+        </button>
+        <button
+          type="button"
+          data-filter="calendar"
+          class="faq-tab-btn px-3 py-1.5 rounded-full text-xs font-mono-tech font-bold bg-white/[0.06] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer shadow-2xs"
+          role="tab"
+          aria-selected="false"
+        >
+          Calendar & Moon
+        </button>
+        <button
+          type="button"
+          data-filter="prayer"
+          class="faq-tab-btn px-3 py-1.5 rounded-full text-xs font-mono-tech font-bold bg-white/[0.06] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer shadow-2xs"
+          role="tab"
+          aria-selected="false"
+        >
+          Prayers & Qibla
+        </button>
+        <button
+          type="button"
+          data-filter="ramadan"
+          class="faq-tab-btn px-3 py-1.5 rounded-full text-xs font-mono-tech font-bold bg-white/[0.06] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer shadow-2xs"
+          role="tab"
+          aria-selected="false"
+        >
+          Ramadan & Eid
+        </button>
+      </div>
+    </div>
+
+    <div class="space-y-2.5" id="faq-list-container">
+      <!-- FAQ 1: Calendar -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="calendar">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">01.</span>
+            <span>What is the Islamic (Hijri) date today?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            The Islamic date today is displayed at the top of Miqat in both English transliteration and classical Arabic calligraphy. The Islamic calendar is a purely lunar system that began with the migration (Hijrah) of the Prophet Muhammad ﷺ from Makkah to Madinah in 622 CE.
+          </p>
+          <p>
+            Days in the Islamic calendar begin at sunset (Maghrib), rather than midnight.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 2: Calendar -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="calendar">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">02.</span>
+            <span>Why does the Islamic date sometimes differ by 1 day between countries?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            Islamic months begin when the new crescent moon (Hilal) is sighted. Due to geographic position, weather, and varying sighting standards (e.g. naked-eye local sighting vs. astronomical calculation like Umm al-Qura in Saudi Arabia), different regions may start a month 24 hours apart.
+          </p>
+          <p>
+            Miqat makes this simple: tap the <strong class="text-celestial-gold">-1</strong> or <strong class="text-celestial-gold">+1</strong> pill at the top of the screen to align the calendar with your local religious authority.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 3: Calendar -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="calendar">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">03.</span>
+            <span>What are the 4 Sacred Months (Ashhur al-Hurum)?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            The Quran (Surah At-Tawbah 9:36) designates four months as sacred (Al-Ashhur Al-Hurum):
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Muharram</strong> (1st month) - Includes the Day of Ashura.</li>
+            <li><strong>Rajab</strong> (7th month) - Month of Isra and Mi'raj.</li>
+            <li><strong>Dhu al-Qi'dah</strong> (11th month) - Leading up to Hajj.</li>
+            <li><strong>Dhu al-Hijjah</strong> (12th month) - Month of Hajj, Day of Arafah, and Eid al-Adha.</li>
+          </ul>
+          <p>Miqat highlights sacred months with a golden badge throughout the application.</p>
+        </div>
+      </details>
+
+      <!-- FAQ 4: Calendar -->
+      <details class="faq-item group rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.04] p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-[#10B981]/35 shadow-xs" data-category="calendar">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-[#34d399] font-bold">04.</span>
+            <span>When are the recommended Sunnah fast days (Ayyam al-Beed)?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-[#a1a1aa] leading-relaxed border-t border-white/[0.04] mt-3 space-y-2">
+          <p>
+            The Prophet Muhammad ﷺ recommended fasting on the "White Days" (Ayyam al-Beed), which are the <strong>13th, 14th, and 15th</strong> of every lunar month when the Moon is brightest.
+          </p>
+          <p>
+            Additionally, voluntary fasting is recommended on <strong>Mondays and Thursdays</strong>. In Miqat's interactive monthly grid, White Days are marked with a luminous gold dot and weekly fasts with an emerald dot.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 5: Prayer -->
+      <details class="faq-item group rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.04] p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-[#10B981]/35 shadow-xs" data-category="prayer">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">05.</span>
+            <span>How does Miqat calculate Qibla direction and Namaz prayer times?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            Prayer times are calculated using standard solar zenith coordinates based on your exact latitude and longitude:
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Fajr & Isha:</strong> Calculated with 18.0° solar depression angles.</li>
+            <li><strong>Dhuhr:</strong> Solar noon transit time.</li>
+            <li><strong>Asr:</strong> Shadow length ratio (Standard 1:1 and Hanafi 2:1).</li>
+            <li><strong>Maghrib:</strong> Sunset adjusted for atmospheric refraction (-0.833°).</li>
+          </ul>
+          <p>
+            The Qibla direction uses spherical trigonometry (forward azimuth) directly from your GPS coordinates to the Holy Kaaba in Makkah, giving you the exact bearing in degrees.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 6: Ramadan -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="ramadan">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">06.</span>
+            <span>When is Ramadan 2027?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            Ramadan 1449 AH is expected to begin around <strong>February 17–18, 2027</strong>, depending on the crescent moon sighting. The month of Ramadan lasts 29 or 30 days, concluding with Eid al-Fitr around <strong>March 19–20, 2027</strong>.
+          </p>
+          <p>
+            Explore our dedicated <a href="/ramadan-2027" class="text-celestial-emerald font-semibold hover:underline">Ramadan 2027 Timetable & Guide</a> for daily Suhoor and Iftar times for your city.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 7: Ramadan -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="ramadan">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">07.</span>
+            <span>When is Eid al-Fitr 2027?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            Eid al-Fitr 1449 AH marks the completion of the blessed month of Ramadan and falls on 1 Shawwal 1449 AH, expected on <strong>March 19–20, 2027</strong>. The exact day is confirmed upon sighting the Shawwal crescent moon.
+          </p>
+          <p>
+            See our <a href="/eid-ul-fitr-2027" class="text-celestial-emerald font-semibold hover:underline">Eid al-Fitr 2027 Guide</a> for Takbeerat, regional moon sighting updates, and Eid Salah prayer times.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 8: Ramadan -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="ramadan">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">08.</span>
+            <span>When is Eid al-Adha 2027 and the Day of Arafah?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            The <strong>Day of Arafah</strong> (9 Dhu al-Hijjah 1449 AH) will occur on approximately <strong>May 26, 2027</strong>, followed by <strong>Eid al-Adha</strong> (10 Dhu al-Hijjah) on <strong>May 27–28, 2027</strong>.
+          </p>
+          <p>
+            Visit our <a href="/eid-ul-adha-2027" class="text-celestial-emerald font-semibold hover:underline">Eid al-Adha 2027 Hub</a> for Hajj schedules, Qurbani guidelines, and Tashreeq fasting prohibitions.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 9: Calendar -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="calendar">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">09.</span>
+            <span>How do I convert a Gregorian date to an Islamic (Hijri) date?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            You can convert any past, present, or future date with our instantaneous <a href="/islamic-date-converter" class="text-celestial-emerald font-semibold hover:underline">Islamic Date Converter</a>. It supports bi-directional conversion (Gregorian ↔ Hijri) with astronomical Julian Day Number calculations and Umm al-Qura alignment.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 10: Ramadan -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="ramadan">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">10.</span>
+            <span>What is Laylat al-Qadr (Night of Power) and when is it observed?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            Laylat al-Qadr (The Night of Decree) is better than a thousand months of worship. It is sought in the odd nights of the last ten nights of Ramadan (21st, 23rd, 25th, 27th, and 29th). Check our <a href="/laylat-al-qadr" class="text-celestial-emerald font-semibold hover:underline">Laylat al-Qadr Guide</a> for Duas, signs, and night-by-night dates.
+          </p>
+        </div>
+      </details>
+
+      <!-- FAQ 11: Prayer -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="prayer">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">11.</span>
+            <span>Which prayer calculation method should I select?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            Miqat supports all global regional prayer standards:
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Saudi Arabia &amp; Arabian Gulf:</strong> Calibrated for the Kingdom and the Gulf region.</li>
+            <li><strong>United Kingdom &amp; Europe:</strong> Standard across Europe, UK, and Far East.</li>
+            <li><strong>United States &amp; Canada:</strong> Standard for North America.</li>
+            <li><strong>South Asia:</strong> Calibrated for Pakistan, India, and Bangladesh.</li>
+            <li><strong>North Africa:</strong> Standard for Egypt, Sudan, and Levant.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- FAQ 12: Prayer -->
+      <details class="faq-item group rounded-2xl bg-white/[0.03] border border-white/10 p-4 transition-all duration-200 cursor-pointer open:bg-white/[0.06] open:border-celestial-emerald/40 shadow-sm" data-category="prayer">
+        <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-white select-none list-none">
+          <span class="flex items-center gap-2.5">
+            <span class="text-celestial-emerald font-bold">12.</span>
+            <span>How accurate is the Miqat Qibla Compass?</span>
+          </span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-stone-400">▼</span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 mt-3 space-y-2">
+          <p>
+            When GPS permissions are granted, Miqat computes the forward geodesic bearing to Makkah (21.4225° N, 39.8262° E) within ±0.1° accuracy. Using device orientation sensors (magnetometer and gyroscope), your device displays a real-time reactive compass pointer.
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Google Rich Snippets JSON-LD: FAQPage Schema strictly matching visible FAQ items -->
+  <script type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://miqat.xicae.dev/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Islamic (Hijri) date today?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Islamic date today is calculated according to the verified lunar calendar and displayed live on Miqat in both English and classical Arabic with 1-click moon sighting adjustment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the Islamic date differ by 1 day between countries?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Islamic months begin with the physical sighting of the new crescent moon (Hilal). Due to geographic coordinates and regional sighting standards, different regions can begin a lunar month 24 hours apart. Miqat allows instant -1 or +1 day adjustment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the 4 Sacred Months (Ashhur al-Hurum)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Quran (Surah At-Tawbah 9:36) designates four months as sacred: Muharram (1st month), Rajab (7th month), Dhu al-Qi'dah (11th month), and Dhu al-Hijjah (12th month). Fighting is forbidden during these months, and rewards for good deeds are multiplied."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When are the recommended Sunnah fast days (Ayyam al-Beed)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Prophet Muhammad (peace be upon him) recommended fasting on the 13th, 14th, and 15th of every lunar month (Ayyam al-Beed, the White Days), as well as every Monday and Thursday."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Miqat calculate Qibla direction and Namaz prayer times?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Prayer times are calculated using standard solar zenith coordinates based on your exact latitude and longitude for Fajr, Dhuhr, Asr, Maghrib, and Isha. The Qibla direction uses spherical trigonometry forward azimuth directly from your GPS coordinates to the Holy Kaaba in Makkah (21.4225° N, 39.8262° E)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is Ramadan 2027?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ramadan 1449 AH is expected to begin around February 17–18, 2027, depending on the crescent moon sighting. The month of Ramadan lasts 29 or 30 days, ending with Eid al-Fitr around March 19–20, 2027."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is Eid al-Fitr 2027?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eid al-Fitr 1449 AH marks the end of Ramadan fasting and is expected on March 19–20, 2027 (1 Shawwal 1449 AH). The exact date depends on moon sighting in your country."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is Eid al-Adha 2027 and the Day of Arafah?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Day of Arafah (9 Dhu al-Hijjah 1449 AH) will occur on approximately May 26, 2027, followed by Eid al-Adha (10 Dhu al-Hijjah) on May 27–28, 2027."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert a Gregorian date to an Islamic (Hijri) date?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To convert a Gregorian date to an Islamic Hijri date, use Miqat's Islamic Date Converter at miqat.xicae.dev/islamic-date-converter. Simply enter any Gregorian date and get the corresponding Hijri date, month name in Arabic and English, and moon phase."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Laylat al-Qadr (Night of Power)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Laylat al-Qadr is the Night of Decree, described in the Quran as better than a thousand months (Surah Al-Qadr, 97:3). It occurs in the last 10 odd nights of Ramadan (21st, 23rd, 25th, 27th, or 29th)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which prayer calculation method should I select?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Miqat supports all global regional prayer standards: Saudi Arabia & Gulf, United Kingdom & Europe, North America (USA & Canada), South Asia (Pakistan, India, Bangladesh), and North Africa (Egypt & Sudan)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How accurate is the Miqat Qibla Compass?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When GPS permissions are granted, Miqat computes the forward geodesic bearing to Makkah (21.4225° N, 39.8262° E) within ±0.1° accuracy. Using device orientation sensors (magnetometer and gyroscope), your device displays a real-time reactive compass pointer."
+        }
+      }
+    ]
+  }
+  </script>
+</section>
+
+<script>
+  (function () {
+    const filterBtns = document.querySelectorAll('.faq-tab-btn');
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+
+        // Update active tab styling
+        filterBtns.forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.className = 'faq-tab-btn px-3 py-1.5 rounded-full text-xs font-mono-tech font-bold bg-white/[0.06] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer shadow-2xs';
+        });
+
+        btn.setAttribute('aria-selected', 'true');
+        btn.className = 'faq-tab-btn px-3 py-1.5 rounded-full text-xs font-mono-tech font-bold bg-celestial-emerald text-white border border-celestial-emerald transition-all cursor-pointer shadow-2xs';
+
+        // Filter items
+        faqItems.forEach(item => {
+          const cat = item.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            (item as HTMLElement).style.display = '';
+          } else {
+            (item as HTMLElement).style.display = 'none';
+          }
+        });
+      });
+    });
+  })();
+</script>

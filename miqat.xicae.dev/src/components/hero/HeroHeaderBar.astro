@@ -1,0 +1,63 @@
+---
+// HeroHeaderBar.astro - Minimalist Status & Telemetry Bar
+const isSubpath = Astro.url.pathname.startsWith('/miqat');
+const base = isSubpath ? '/miqat' : '';
+---
+
+<div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+  <!-- Left Side: Location Telemetry -->
+  <div class="flex items-center gap-2 flex-wrap">
+    <div class="flex items-center gap-2 pr-1">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+      </span>
+      <span class="font-sans text-[11px] uppercase tracking-wider text-neutral-400 font-semibold hidden sm:inline">
+        Live
+      </span>
+    </div>
+
+    <!-- Active Location Chip -->
+    <button
+      id="change-location-trigger-btn"
+      type="button"
+      class="px-3 py-1.5 rounded-full text-xs font-sans font-medium bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-white flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
+      title="Click to change city"
+    >
+      <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      <span id="user-geo-telemetry" class="font-medium text-white">Locating...</span>
+      <span class="text-neutral-500 text-[10px] ml-0.5">▾</span>
+    </button>
+
+    <!-- Quick GPS Button -->
+    <button
+      id="hero-gps-quick-btn"
+      type="button"
+      class="px-2.5 py-1.5 rounded-full text-[10px] font-sans uppercase font-bold tracking-wider bg-white/[0.04] hover:bg-white/10 border border-white/10 text-neutral-300 hover:text-white transition-all cursor-pointer flex items-center gap-1 active:scale-95"
+      title="Acquire exact device GPS coordinates"
+    >
+      <span id="hero-gps-quick-label">GPS</span>
+    </button>
+
+    <!-- Settings Trigger -->
+    <a
+      href={`${base}/settings`}
+      id="hero-settings-trigger-btn"
+      class="px-3 py-1.5 rounded-full text-xs font-sans font-medium bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-neutral-400 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 active:scale-95"
+      title="Settings"
+    >
+      <span>Settings</span>
+    </a>
+  </div>
+
+  <!-- Right Side: Fast Qibla & Calculation Telemetry -->
+  <div class="flex items-center gap-2">
+    <div id="qibla-live-telemetry-chip" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-xs font-mono text-neutral-400">
+      <span class="text-neutral-500">Qibla:</span>
+      <span id="qibla-deg-value" class="text-white font-semibold">--°</span>
+    </div>
+  </div>
+</div>

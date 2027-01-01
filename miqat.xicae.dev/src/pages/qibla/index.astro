@@ -1,0 +1,264 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import UnifiedQiblaFinder from '../../components/UnifiedQiblaFinder.astro';
+import '../../styles/global.css';
+
+const title = "Qibla Finder Online • 100% Accurate GPS Kaaba Direction Compass | Miqat";
+const description = "Find exact Kaaba direction online with live 3D horizon steering, AR camera view, real-time Left/Right degree wings, and haptic vibration on alignment.";
+---
+
+<Layout title={title} description={description} canonicalPath="/qibla">
+  <Header />
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-8">
+    
+    <!-- Title & Subtitle Header -->
+    <div class="text-center space-y-2">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-sans font-bold uppercase tracking-wider">
+        <span>🕋</span>
+        <span>Online GPS Compass & 3D Kaaba Horizon</span>
+      </div>
+      
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-sans tracking-tight">
+        Qibla Finder — 100% Accurate Kaaba Direction Compass
+      </h1>
+
+      <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+        Find the exact direction of the Holy Kaaba in Makkah in real-time from anywhere on Earth using your phone's digital compass, 3D celestial horizon steering, and live AR camera mode.
+      </p>
+      
+      <p class="font-arabic text-xl sm:text-2xl text-amber-400 font-bold">
+        بَوْصَلَةُ القِبْلَةِ الشَّرِيفَةِ نَحْوَ الكَعْبَةِ المُشَرَّفَة
+      </p>
+    </div>
+
+    <!-- THE SINGLE UNIFIED QIBLA FINDER WINDOW (EVERYTHING INSIDE) -->
+    <UnifiedQiblaFinder />
+
+    <!-- SEO FAQ ACCORDION (COLLAPSED AT BOTTOM FOR SEARCH ENGINE RANKINGS) -->
+    <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-5 sm:p-7 space-y-4 backdrop-blur-md max-w-3xl mx-auto">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold font-sans text-white">
+          Frequently Asked Questions About Qibla Direction
+        </h2>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Everything you need to know about finding Kaaba direction accurately.
+        </p>
+      </div>
+
+      <div class="space-y-2.5 text-xs sm:text-sm">
+        <details class="group p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 open:bg-white/[0.06] transition-all">
+          <summary class="font-bold text-white cursor-pointer list-none flex items-center justify-between">
+            <span>How does the Qibla Finder work without downloading an app?</span>
+            <span class="text-amber-400 transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <p class="text-slate-300 mt-2 leading-relaxed">
+            Point your screen, lock onto Makkah (21.4225° N, 39.8262° E), and pray. No app store, no downloads, no guesswork.
+          </p>
+        </details>
+
+        <details class="group p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 open:bg-white/[0.06] transition-all">
+          <summary class="font-bold text-white cursor-pointer list-none flex items-center justify-between">
+            <span>How do the Google-style Left & Right steering wings work?</span>
+            <span class="text-amber-400 transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <p class="text-slate-300 mt-2 leading-relaxed">
+            Just like Google Qibla Finder, the steering wings tell you which direction to rotate your body in real time. If the Kaaba is to your right, the right wing pulses with the exact degrees remaining. When you align within ±3.5 degrees of the Kaaba, the wings vanish, the reticle turns vibrant emerald green with the Kaaba symbol, and your device vibrates to confirm alignment.
+          </p>
+        </details>
+
+        <details class="group p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 open:bg-white/[0.06] transition-all">
+          <summary class="font-bold text-white cursor-pointer list-none flex items-center justify-between">
+            <span>How does the 3D Horizon & AR Camera help find the Kaaba?</span>
+            <span class="text-amber-400 transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <p class="text-slate-300 mt-2 leading-relaxed">
+            The horizon view displays a 360-degree compass ribbon with a floating 3D Holy Kaaba and golden sky beacon. You can also tap the "AR Camera" button to see the real world through your phone screen with the Kaaba projected directly onto your surroundings.
+          </p>
+        </details>
+
+        <details class="group p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 open:bg-white/[0.06] transition-all">
+          <summary class="font-bold text-white cursor-pointer list-none flex items-center justify-between">
+            <span>How can I calibrate my phone compass?</span>
+            <span class="text-amber-400 transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <p class="text-slate-300 mt-2 leading-relaxed">
+            Step away from computers or large metal objects, and wave your phone in a slow figure-8 motion in the air. Then tap the "Calibrate" button in the HUD to lock in sensor accuracy.
+          </p>
+        </details>
+      </div>
+    </div>
+
+    <!-- GLOBAL CITIES QIBLA BEARINGS MATRIX (TOPICAL AUTHORITY FOR SEARCH ENGINES) -->
+    <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-[#1C1410]/80 via-[#100D0B]/90 to-black p-5 sm:p-7 space-y-4 backdrop-blur-md max-w-3xl mx-auto">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold font-sans text-white">
+            Qibla Direction & Distance for Major World Cities
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Verified Great-Circle geodesic compass bearings from global locations to the Holy Kaaba.
+          </p>
+        </div>
+        <span class="text-xs font-mono-tech px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold">
+          21.4225° N, 39.8262° E
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-mono-tech border-collapse">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400 uppercase tracking-wider">
+              <th class="py-2.5 px-3">City & Country</th>
+              <th class="py-2.5 px-3">Bearing (Degrees)</th>
+              <th class="py-2.5 px-3">Compass Cardinal</th>
+              <th class="py-2.5 px-3 text-right">Distance to Kaaba</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5 text-slate-200">
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 Delhi, India</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">284°</td>
+              <td class="py-2.5 px-3 text-slate-400">West-Northwest (WNW)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">3,850 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 Gorakhpur, India</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">272°</td>
+              <td class="py-2.5 px-3 text-slate-400">West (W)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">4,420 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 London, United Kingdom</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">119°</td>
+              <td class="py-2.5 px-3 text-slate-400">East-Southeast (ESE)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">4,795 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 New York, United States</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">58°</td>
+              <td class="py-2.5 px-3 text-slate-400">East-Northeast (ENE)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">10,290 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 Dubai, UAE</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">260°</td>
+              <td class="py-2.5 px-3 text-slate-400">West (W)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">1,640 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 Karachi, Pakistan</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">281°</td>
+              <td class="py-2.5 px-3 text-slate-400">West (WNW)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">2,810 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 Jakarta, Indonesia</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">295°</td>
+              <td class="py-2.5 px-3 text-slate-400">West-Northwest (WNW)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">7,910 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 Istanbul, Turkey</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">152°</td>
+              <td class="py-2.5 px-3 text-slate-400">South-Southeast (SSE)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">2,420 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 Toronto, Canada</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">54°</td>
+              <td class="py-2.5 px-3 text-slate-400">Northeast (NE)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">10,130 km</td>
+            </tr>
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2.5 px-3 font-sans font-medium text-white">📍 Cairo, Egypt</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">136°</td>
+              <td class="py-2.5 px-3 text-slate-400">Southeast (SE)</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400">1,280 km</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <LocationModal />
+
+  <!-- Google Rich Snippets JSON-LD: WebApplication, HowTo & FAQ -->
+  <script type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://miqat.xicae.dev/qibla#webapp",
+        "name": "Miqat GPS Qibla Finder Online",
+        "url": "https://miqat.xicae.dev/qibla",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All (Web, iOS, Android, macOS, Windows)",
+        "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas & DeviceOrientation.",
+        "description": "Accurate online Qibla compass using GPS geolocation and W3C DeviceOrientation API with 3D compass horizon steering, AR camera mode, and haptic vibration alignment.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Xicae Network",
+          "url": "https://xicae.com"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Find Qibla Direction Online with Miqat Finder",
+        "description": "Step-by-step guide to finding the accurate direction of the Holy Kaaba in Makkah using your smartphone compass and 3D horizon guide.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Allow Location & Hold Phone Flat",
+            "text": "Open Miqat Qibla Finder in any browser. Hold your smartphone flat in your hand away from metal objects.",
+            "url": "https://miqat.xicae.dev/qibla#step-1"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Follow Live Left & Right Steering Wings",
+            "text": "Watch the glowing Left and Right steering wings on the screen. Slowly turn your body in the indicated direction as the degrees count down to zero.",
+            "url": "https://miqat.xicae.dev/qibla#step-2"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Lock Target and Lay Prayer Mat",
+            "text": "When the Kaaba enters your center crosshair, the reticle turns bright green and your phone vibrates. Face this exact direction and begin your namaz prayer.",
+            "url": "https://miqat.xicae.dev/qibla#step-3"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I find the Qibla direction online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Miqat Qibla Finder on any mobile or desktop browser. The app detects your GPS coordinates and uses the Great-Circle geodesic formula to compute the exact angle to the Kaaba in Makkah. It guides you with live 3D Left and Right steering wings and optional AR camera mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Qibla Finder work without downloading an app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open it, align the needle to Makkah, done. Instant Qibla lock with zero setup."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</Layout>

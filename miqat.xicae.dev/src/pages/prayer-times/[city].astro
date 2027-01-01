@@ -1,0 +1,247 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationModal from '../../components/LocationModal.astro';
+import ShareBar from '../../components/ShareBar.astro';
+
+import HubHero from '../../components/prayer-hub/HubHero.astro';
+import HubScheduleGrid from '../../components/prayer-hub/HubScheduleGrid.astro';
+import HubFastingCard from '../../components/prayer-hub/HubFastingCard.astro';
+import HubQiblaCard from '../../components/prayer-hub/HubQiblaCard.astro';
+import HubMonthlyTable from '../../components/prayer-hub/HubMonthlyTable.astro';
+import HubNearbyAreas from '../../components/prayer-hub/HubNearbyAreas.astro';
+import HubWidgetEmbed from '../../components/prayer-hub/HubWidgetEmbed.astro';
+import HubFaqSection from '../../components/prayer-hub/HubFaqSection.astro';
+
+import masterHubs from '../../data/master-hubs.json';
+import { computePrayerTimes } from '../../utils/islamic-engine.js';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  if (process.env.MIQAT_BUILD_SCOPE === 'core') return [];
+  return (masterHubs as any[]).map((hub) => ({
+    params: { city: hub.slug },
+    props: { hub }
+  }));
+}
+
+interface Props {
+  hub: any;
+}
+
+const { hub } = Astro.props;
+
+const now = new Date();
+const initialTimes = computePrayerTimes(
+  now,
+  hub.lat,
+  hub.lon,
+  hub.tzOffset,
+  'standard',
+  hub.tzName,
+  hub.methodKey
+);
+
+const times = {
+  fajr: initialTimes?.fajrFormatted || '--:--',
+  sunrise: initialTimes?.sunriseFormatted || '--:--',
+  dhuhr: initialTimes?.dhuhrFormatted || '--:--',
+  asr: initialTimes?.asrFormatted || '--:--',
+  maghrib: initialTimes?.maghribFormatted || '--:--',
+  isha: initialTimes?.ishaFormatted || '--:--'
+};
+
+const relatedCities = (masterHubs as any[])
+  .filter((c) => c.countryCode === hub.countryCode && c.slug !== hub.slug)
+  .slice(0, 10);
+
+const areasSummary = (hub.areas && hub.areas.length > 0) ? hub.areas.slice(0, 4).join(', ') : '';
+const title = `Prayer Times in ${hub.name}, ${hub.country} Today • Namaz Timing & Qibla | Miqat`;
+const description = `Verified Islamic prayer times in ${hub.name}, ${hub.country} today: Fajr ${times.fajr}, Dhuhr ${times.dhuhr}, Asr ${times.asr}, Maghrib ${times.maghrib}, Isha ${times.isha}. Qibla compass ${hub.qibla}°. Covers ${hub.name}${areasSummary ? ` and surrounding ${areasSummary}` : ''}.`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Place",
+      "name": `${hub.name}, ${hub.country}`,
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": hub.lat,
+        "longitude": hub.lon
+      },
+      ...(hub.areas && hub.areas.length > 0 ? {
+        "containsPlace": hub.areas.slice(0, 15).map((a: string) => ({
+          "@type": "Place",
+          "name": `${a}, ${hub.country}`
+        }))
+      } : {})
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": `What time is Fajr prayer in ${hub.name} today?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Fajr prayer and Sehri cut-off in ${hub.name} today is at ${times.fajr}.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What time is Dhuhr prayer in ${hub.name} today?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Dhuhr noon prayer in ${hub.name} is at ${times.dhuhr}.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What time is Asr prayer in ${hub.name} today?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Asr prayer in ${hub.name} is at ${times.asr}.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What time is Maghrib and Iftar in ${hub.name} today?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Maghrib prayer and Iftar time in ${hub.name} today is at ${times.maghrib}.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What time is Isha prayer in ${hub.name} today?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Isha night prayer in ${hub.name} today is at ${times.isha}.`
+          }
+        },
+        {
+          "@type": "Question",
+          "name": `What is the Qibla direction from ${hub.name}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `The Qibla direction from ${hub.name} to the Kaaba in Makkah is ${hub.qibla}° (${hub.cardinal}) with a distance of ${hub.distanceKm} km.`
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Miqat", "item": "https://miqat.xicae.dev" },
+        { "@type": "ListItem", "position": 2, "name": "Prayer Times", "item": "https://miqat.xicae.dev/prayer-times" },
+        { "@type": "ListItem", "position": 3, "name": hub.name, "item": `https://miqat.xicae.dev/prayer-times/${hub.slug}` }
+      ]
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalPath={`/prayer-times/${hub.slug}`}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    <nav class="text-xs font-mono-tech text-slate-400 flex items-center gap-2">
+      <a href="/" class="hover:text-emerald-400 transition-colors">Miqat</a>
+      <span>/</span>
+      <a href="/prayer-times" class="hover:text-emerald-400 transition-colors">Prayer Times</a>
+      <span>/</span>
+      <a href={`/prayer-times/country/${hub.country.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`} class="hover:text-emerald-400 transition-colors">
+        {hub.country}
+      </a>
+      <span>/</span>
+      <span class="text-white font-bold">{hub.name}</span>
+    </nav>
+
+    <HubHero hub={hub} />
+    <HubScheduleGrid times={times} hubName={hub.name} />
+
+    <ShareBar 
+      cityName={hub.name}
+      country={hub.country}
+      qibla={hub.qibla}
+      cardinal={hub.cardinal}
+      canonicalUrl={`https://miqat.xicae.dev/prayer-times/${hub.slug}`}
+      type="prayer"
+    />
+
+    <HubFastingCard fajr={times.fajr} maghrib={times.maghrib} hubName={hub.name} />
+    <HubQiblaCard hub={hub} />
+    <HubMonthlyTable hub={hub} />
+    <HubNearbyAreas hub={hub} relatedCities={relatedCities} />
+    <HubWidgetEmbed hubSlug={hub.slug} hubName={hub.name} />
+    <HubFaqSection hub={hub} times={times} />
+  </main>
+
+  <LocationModal />
+
+  <div 
+    id="city-prayer-meta" 
+    class="hidden"
+    data-lat={hub.lat}
+    data-lon={hub.lon}
+    data-tz-offset={hub.tzOffset}
+    data-tz-name={hub.tzName}
+    data-method-key={hub.methodKey}
+  ></div>
+
+  <script>
+    import { computePrayerTimes } from '../../utils/islamic-engine.js';
+
+    const meta = document.getElementById('city-prayer-meta');
+    if (meta) {
+      const lat = parseFloat(meta.dataset.lat || '0');
+      const lon = parseFloat(meta.dataset.lon || '0');
+      const tzOffset = parseFloat(meta.dataset.tzOffset || '0');
+      const tzName = meta.dataset.tzName || 'UTC';
+      const methodKey = meta.dataset.methodKey || 'MWL';
+
+      function updateClock() {
+        const now = new Date();
+        const res = computePrayerTimes(now, lat, lon, tzOffset, 'standard', tzName, methodKey);
+        if (!res) return;
+
+        const updateEl = (id: string, val?: string) => {
+          const el = document.getElementById(id);
+          if (el && val) el.textContent = val;
+        };
+
+        updateEl('city-pt-fajr', res.fajrFormatted);
+        updateEl('city-pt-sunrise', res.sunriseFormatted);
+        updateEl('city-pt-dhuhr', res.dhuhrFormatted);
+        updateEl('city-pt-asr', res.asrFormatted);
+        updateEl('city-pt-maghrib', res.maghribFormatted);
+        updateEl('city-pt-isha', res.ishaFormatted);
+        updateEl('fasting-sehri-time', res.fajrFormatted);
+        updateEl('fasting-iftar-time', res.maghribFormatted);
+
+        const dateEl = document.getElementById('city-date-display');
+        if (dateEl) {
+          const greg = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+          try {
+            const hijri = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+            dateEl.textContent = `${greg} • ${hijri}`;
+          } catch (_) {
+            dateEl.textContent = greg;
+          }
+        }
+      }
+
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      const notMyAreaBtn = document.getElementById('city-not-my-area-btn');
+      if (notMyAreaBtn) {
+        notMyAreaBtn.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('miqat:open-mascot-modal'));
+        });
+      }
+    }
+  </script>
+</Layout>

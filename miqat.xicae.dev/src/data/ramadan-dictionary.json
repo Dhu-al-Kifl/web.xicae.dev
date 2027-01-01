@@ -1,0 +1,632 @@
+{
+  "en": {
+    "langCode": "en",
+    "isRtl": false,
+    "titleTemplate": "Sehri and Iftar Time in {city}, {country} Today • Ramadan Timetable | Miqat",
+    "descTemplate": "Accurate today Sehri (Suhoor) and Iftar time in {city} ({country}). Live fasting countdown, 30-day Ramadan timetable, and authentic fasting duas.",
+    "heading": "Sehri & Iftar Time in {city}",
+    "subheading": "{country} • Astronomical Fasting Timetable",
+    "todayFastingHeading": "Today's Fasting Schedule in {city}",
+    "sehriLabel": "Sehri Ends (Suhoor)",
+    "sehriSub": "Astronomical Dawn (Fajr)",
+    "imsakNote": "Recommended Imsak: 10 mins before Fajr",
+    "iftarLabel": "Iftar (Sunset)",
+    "iftarSub": "Maghrib Adhan",
+    "countdownLabelFasting": "Time remaining until Iftar (Sunset):",
+    "countdownLabelNonFasting": "Time remaining until Sehri ends:",
+    "duasHeading": "Authentic Fasting Duas",
+    "suhoorDuaTitle": "Dua for Starting Fast (Suhoor Niyyah)",
+    "suhoorDuaArabic": "وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ",
+    "suhoorDuaTranslit": "Wa bi-sawmi ghadin nawaytu min shahri Ramadan",
+    "suhoorDuaTrans": "I intend to keep the fast tomorrow in the month of Ramadan.",
+    "iftarDuaTitle": "Dua for Breaking Fast (Iftar)",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Dhahaba al-zama'u wabtallat al-'urooqu wa thabata al-ajru in sha Allah",
+    "iftarDuaTrans": "The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills. (Abu Dawud)",
+    "tableHeading": "30-Day Ramadan Fasting Timetable for {city}",
+    "tableColDay": "Ramadan",
+    "tableColDate": "Date",
+    "tableColSehri": "Sehri (Fajr)",
+    "tableColSunrise": "Sunrise",
+    "tableColDhuhr": "Dhuhr",
+    "tableColAsr": "Asr",
+    "tableColIftar": "Iftar (Maghrib)",
+    "tableColIsha": "Isha",
+    "aboutHeading": "About Fasting, Sehri and Iftar in {city}",
+    "aboutText": "Fasting in {city} ({country}) is governed by precise solar coordinates. Suhoor (Sehri) concludes at true dawn (Fajr) calculated according to the {method} standard. The fast is broken promptly at sunset (Maghrib). Miqat updates daily prayer and fasting coordinates with astronomical accuracy.",
+    "faqHeading": "Frequently Asked Questions about Sehri & Iftar in {city}",
+    "otherCitiesHeading": "Sehri & Iftar Times in Other Cities",
+    "viewDailyPrayerTimes": "View Full Daily Prayer Times for {city} →",
+    "shareWhatsApp": "Share on WhatsApp",
+    "printSchedule": "Print Timetable",
+    "faqs": [
+      {
+        "q": "What time is Sehri (Suhoor) in {city} today?",
+        "a": "Sehri in {city} ends at the exact time of astronomical dawn (Fajr), calculated via the {method} method. Check the live card above for today's exact time."
+      },
+      {
+        "q": "What time is Iftar (fast breaking) in {city} today?",
+        "a": "Iftar in {city} begins at the moment of sunset (Maghrib). The countdown timer above indicates the exact remaining time until Iftar today."
+      },
+      {
+        "q": "What is the recommended Imsak time before Sehri in {city}?",
+        "a": "It is customary and recommended by scholars to finish eating Suhoor 10 minutes before the Fajr adhan as an Imsak precaution."
+      },
+      {
+        "q": "Can I keep voluntary (Sunnah) fasts using this schedule in {city}?",
+        "a": "Yes, this timetable accurately indicates the daily fasting boundaries for voluntary fasts such as Mondays, Thursdays, and Ayyam al-Beed (White Days)."
+      },
+      {
+        "q": "Which calculation method is applied for fasting in {city}?",
+        "a": "Fasting times for {city} are calculated using the {method} standard recognized by regional Islamic councils in {country}."
+      }
+    ]
+  },
+  "id": {
+    "langCode": "id",
+    "isRtl": false,
+    "titleTemplate": "Jadwal Imsakiyah & Buka Puasa {city}, {country} Hari Ini • Ramadan | Miqat",
+    "descTemplate": "Jadwal imsakiyah dan waktu buka puasa di {city} ({country}) hari ini. Hitungan mundur puasa live, tabel 30 hari Ramadan, dan doa puasa shahih.",
+    "heading": "Jadwal Imsakiyah & Buka Puasa {city}",
+    "subheading": "{country} • Waktu Puasa Berdasarkan Perhitungan Astronomis",
+    "todayFastingHeading": "Jadwal Puasa Hari Ini di {city}",
+    "sehriLabel": "Waktu Imsak & Subuh",
+    "sehriSub": "Batas Akhir Sahur (Subuh)",
+    "imsakNote": "Waktu Imsak dianjurkan 10 menit sebelum Subuh",
+    "iftarLabel": "Waktu Buka Puasa (Maghrib)",
+    "iftarSub": "Azan Maghrib / Terbenam Matahari",
+    "countdownLabelFasting": "Waktu tersisa menuju buka puasa (Maghrib):",
+    "countdownLabelNonFasting": "Waktu tersisa menuju akhir sahur (Subuh):",
+    "duasHeading": "Doa Puasa Ramadan Shahih",
+    "suhoorDuaTitle": "Niat Puasa Ramadan (Sahur)",
+    "suhoorDuaArabic": "نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى",
+    "suhoorDuaTranslit": "Nawaitu shauma ghadin 'an ada'i fardhi syahri Ramadhana hadzihis sanati lillahi ta'ala",
+    "suhoorDuaTrans": "Aku berniat puasa esok hari untuk menunaikan fardhu di bulan Ramadan tahun ini karena Allah Ta'ala.",
+    "iftarDuaTitle": "Doa Berbuka Puasa Sesuai Sunnah",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Dzahaba-zh zhama'u wabtallatil 'uruuqu wa tsabatal ajru in syaa Allah",
+    "iftarDuaTrans": "Telah hilang dahaga, telah basah tenggorokan, dan telah tetap pahala insya Allah. (HR. Abu Dawud)",
+    "tableHeading": "Jadwal Imsakiyah 30 Hari Ramadan untuk {city}",
+    "tableColDay": "Ramadan",
+    "tableColDate": "Tanggal",
+    "tableColSehri": "Imsak / Subuh",
+    "tableColSunrise": "Terbit",
+    "tableColDhuhr": "Dzuhur",
+    "tableColAsr": "Ashar",
+    "tableColIftar": "Maghrib (Buka)",
+    "tableColIsha": "Isya",
+    "aboutHeading": "Panduan Imsak dan Buka Puasa di {city}",
+    "aboutText": "Waktu puasa untuk wilayah {city} ({country}) dihitung secara otomatis berdasarkan posisi matahari dan standar hisab {method}. Waktu sahur berakhir saat masuk waktu Subuh, dan puasa dibuka saat adzan Maghrib.",
+    "faqHeading": "Pertanyaan Umum Seputar Jadwal Imsakiyah di {city}",
+    "otherCitiesHeading": "Jadwal Imsakiyah di Kota-Kota Lain",
+    "viewDailyPrayerTimes": "Lihat Jadwal Sholat Harian Lengkap untuk {city} →",
+    "shareWhatsApp": "Bagikan ke WhatsApp",
+    "printSchedule": "Cetak Jadwal",
+    "faqs": [
+      {
+        "q": "Kapan waktu imsak dan akhir sahur di {city} hari ini?",
+        "a": "Waktu imsak di {city} adalah 10 menit sebelum adzan Subuh, dan batas akhir sahur adalah tepat saat adzan Subuh berkumandang ({method})."
+      },
+      {
+        "q": "Jam berapa buka puasa di {city} hari ini?",
+        "a": "Waktu berbuka puasa di {city} dimulai tepat saat matahari terbenam bersamaan dengan masuknya waktu Maghrib. Hitungan mundur waktu buka tertera di atas."
+      },
+      {
+        "q": "Apakah boleh makan saat waktu imsak sudah masuk?",
+        "a": "Waktu imsak adalah peringatan kehati-hatian. Secara syariat, batas haram makan dan minum adalah saat terbit fajar shadiq (adzan Subuh)."
+      },
+      {
+        "q": "Bisa untuk jadwal puasa Senin-Kamis atau Ayyamul Bidh di {city}?",
+        "a": "Ya, jadwal imsak dan buka puasa ini berlaku sepanjang tahun untuk puasa sunnah."
+      },
+      {
+        "q": "Metode hisab apa yang digunakan di {city}?",
+        "a": "Perhitungan waktu sholat dan imsakiyah di {city} menggunakan metode {method}."
+      }
+    ]
+  },
+  "ar": {
+    "langCode": "ar",
+    "isRtl": true,
+    "titleTemplate": "إمساكية رمضان وموعد الإفطار في {city}، {country} اليوم | ميقات",
+    "descTemplate": "إمساكية شهر رمضان ومواعيد السحور والإفطار اليوم في {city} ({country}). عداد تنازلي مباشر للإفطار، جدول ٣٠ يوماً وأدعية الصيام المأثورة.",
+    "heading": "إمساكية رمضان وموعد الإفطار في {city}",
+    "subheading": "{country} • مواقيت الصيام الدقيقة فلكياً",
+    "todayFastingHeading": "مواقيت صيام اليوم في {city}",
+    "sehriLabel": "نهاية السحور (الفجر)",
+    "sehriSub": "أذان الفجر الصادق",
+    "imsakNote": "الإمساك المستحب: ١٠ دقائق قبل أذان الفجر",
+    "iftarLabel": "موعد الإفطار (المغرب)",
+    "iftarSub": "غروب الشمس / أذان المغرب",
+    "countdownLabelFasting": "الوقت المتبقي حتى موعد الإفطار (المغرب):",
+    "countdownLabelNonFasting": "الوقت المتبقي حتى نهاية وقت السحور:",
+    "duasHeading": "أدعية الصيام المأثورة عن النبي ﷺ",
+    "suhoorDuaTitle": "نية الصيام في رمضان",
+    "suhoorDuaArabic": "وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ",
+    "suhoorDuaTranslit": "Wa bi-sawmi ghadin nawaytu min shahri Ramadan",
+    "suhoorDuaTrans": "نويت صيام غدٍ من شهر رمضان إيماناً واحتساباً لله تعالى.",
+    "iftarDuaTitle": "دعاء الإفطار الصحيح المستحب",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Dhahaba al-zama'u wabtallat al-'urooqu wa thabata al-ajru in sha Allah",
+    "iftarDuaTrans": "ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله (رواه أبو داود).",
+    "tableHeading": "إمساكية شهر رمضان ٣٠ يوماً في {city}",
+    "tableColDay": "رمضان",
+    "tableColDate": "التاريخ",
+    "tableColSehri": "السحور (الفجر)",
+    "tableColSunrise": "الشروق",
+    "tableColDhuhr": "الظهر",
+    "tableColAsr": "العصر",
+    "tableColIftar": "الإفطار (المغرب)",
+    "tableColIsha": "العشاء",
+    "aboutHeading": "دليل مواعيد السحور والإفطار في {city}",
+    "aboutText": "تُحدد أوقات الصيام في {city} ({country}) وفقاً للحسابات الفلكية لموقع الشمس ومعيار {method}. ينتهي وقت السحور عند طلوع الفجر الصادق، ويحين وقت الإفطار لحظة غروب الشمس تماماً.",
+    "faqHeading": "الأسئلة الشائعة حول أوقات السحور والإفطار في {city}",
+    "otherCitiesHeading": "مواعيد الإفطار والسحور في مدن أخرى",
+    "viewDailyPrayerTimes": "عرض جدول مواقيت الصلاة اليومية الكامل في {city} ←",
+    "shareWhatsApp": "مشاركة عبر واتساب",
+    "printSchedule": "طباعة الإمساكية",
+    "faqs": [
+      {
+        "q": "متى ينتهي وقت السحور في {city} اليوم؟",
+        "a": "ينتهي وقت السحور في {city} مع حلول أذان الفجر مباشرة بحسب معيار {method}."
+      },
+      {
+        "q": "متى يحين موعد الإفطار في {city} اليوم؟",
+        "a": "يحين موعد الإفطار في {city} عند غروب قرص الشمس تماماً وأذان المغرب."
+      },
+      {
+        "q": "ما هو وقت الإمساك المستحب في {city}؟",
+        "a": "يُستحب شرعاً التوقف عن الطعام والشراب قبل أذان الفجر بنحو عشر دقائق احتياطاً."
+      },
+      {
+        "q": "هل يصح استخدام هذه الإمساكية لصيام النوافل في {city}؟",
+        "a": "نعم، هذه المواعيد دقيقة يومياً لصيام الإثنين والخميس والأيام البيض."
+      },
+      {
+        "q": "ما هي طريقة الحساب المعتمدة في {city}؟",
+        "a": "تعتمد الحسابات على معيار {method} المعتمد في {country}."
+      }
+    ]
+  },
+  "ur": {
+    "langCode": "ur",
+    "isRtl": true,
+    "titleTemplate": "سحری اور افطار کا وقت {city}، {country} آج • رمضان ٹائم ٹیبل | Miqat",
+    "descTemplate": "{city} ({country}) میں آج سحری اور افطار کا مستند وقت۔ لائیو کاؤنٹ ڈاؤن، رمضان المبارک کا 30 روزہ کیلنڈر اور مسنون دعائیں۔",
+    "heading": "{city} میں سحری اور افطار کا وقت",
+    "subheading": "{country} • درست ترین فلکیاتی اوقاتِ صیام",
+    "todayFastingHeading": "{city} میں آج روزے کے اوقات",
+    "sehriLabel": "سحری کا اختتام (فجر)",
+    "sehriSub": "طلوعِ فجر صادق",
+    "imsakNote": "امساک کی احتیاط: اذانِ فجر سے 10 منٹ قبل",
+    "iftarLabel": "وقتِ افطار (مغرب)",
+    "iftarSub": "غروبِ آفتاب / اذانِ مغرب",
+    "countdownLabelFasting": "افطار میں باقی وقت:",
+    "countdownLabelNonFasting": "سحری ختم ہونے میں باقی وقت:",
+    "duasHeading": "روزے کی مسنون دعائیں",
+    "suhoorDuaTitle": "روزہ رکھنے کی نیت (سحری کی دعا)",
+    "suhoorDuaArabic": "وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ",
+    "suhoorDuaTranslit": "Wa bi-sawmi ghadin nawaytu min shahri Ramadan",
+    "suhoorDuaTrans": "اور میں نے ماہِ رمضان کے کل کے روزے کی نیت کی۔",
+    "iftarDuaTitle": "افطار کے وقت پڑھنے کی مسنون دعا",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Dhahaba al-zama'u wabtallat al-'urooqu wa thabata al-ajru in sha Allah",
+    "iftarDuaTrans": "پیاس چلی گئی، رگیں تر ہوگئیں اور اجر ثابت ہوگیا اگر اللہ نے چاہا (ابوداؤد)۔",
+    "tableHeading": "{city} کے لیے رمضان المبارک کا 30 روزہ ٹائم ٹیبل",
+    "tableColDay": "رمضان",
+    "tableColDate": "تاریخ",
+    "tableColSehri": "سحری (فجر)",
+    "tableColSunrise": "طلوعِ آفتاب",
+    "tableColDhuhr": "ظہر",
+    "tableColAsr": "عصر",
+    "tableColIftar": "افطار (مغرب)",
+    "tableColIsha": "عشاء",
+    "aboutHeading": "{city} میں روزے، سحری اور افطار کی تفصیلات",
+    "aboutText": "{city} ({country}) میں روزے کے اوقات کا تعین سورج کی فلکیاتی پوزیشن اور {method} کے معیار پر کیا جاتا ہے۔ سحری فجر کے طلوع کے ساتھ اختتام پذیر ہوتی ہے اور غروب آفتاب پر افطار کا آغاز ہوتا ہے۔",
+    "faqHeading": "{city} میں سحری اور افطار کے متعلق عام سوالات",
+    "otherCitiesHeading": "دوسرے شہروں میں سحری اور افطار کا وقت",
+    "viewDailyPrayerTimes": "{city} کے لیے نماز کے مکمل روزانہ اوقات دیکھیں ←",
+    "shareWhatsApp": "واٹس ایپ پر شیئر کریں",
+    "printSchedule": "ٹائم ٹیبل پرنٹ کریں",
+    "faqs": [
+      {
+        "q": "{city} میں آج سحری کا وقت کب ختم ہوگا؟",
+        "a": "{city} میں سحری کا وقت فجر صادق کی ابتدا کے ساتھ ختم ہوتا ہے جو کہ {method} کے مطابق مقرر ہے۔"
+      },
+      {
+        "q": "{city} میں آج افطار کا وقت کیا ہے؟",
+        "a": "{city} میں افطار کا وقت غروب آفتاب (اذان مغرب) پر شروع ہوتا ہے۔ لائیو کاؤنٹ ڈاؤن اوپر ملاحظہ فرمائیں۔"
+      },
+      {
+        "q": "سحری میں امساک کا احتیاطی وقت کتنا ہے؟",
+        "a": "احتیاط کے طور پر اذانِ فجر سے تقریباً 10 منٹ پہلے کھانے پینے سے فراغت مستحب ہے۔"
+      },
+      {
+        "q": "کیا یہ ٹائم ٹیبل نفلی روزوں کے لیے بھی درست ہے؟",
+        "a": "جی ہاں، پیر اور جمعرات اور ایام بیض کے نفلی روزوں کے لیے بھی یہی اوقات کارآمد ہیں۔"
+      },
+      {
+        "q": "{city} میں اوقاتِ نماز کس طریقہ کار سے نکلتے ہیں؟",
+        "a": "{country} میں رائج مستند {method} طریقہ کار کے ذریعے اوقات نکالے جاتے ہیں۔"
+      }
+    ]
+  },
+  "tr": {
+    "langCode": "tr",
+    "isRtl": false,
+    "titleTemplate": "{city}, {country} İmsakiye & İftar Vakti Bugün • Sahur Vakti | Miqat",
+    "descTemplate": "{city} ({country}) için bugün iftar ve sahur vakti. Canlı iftara kalan süre sayacı, 30 günlük Ramazan imsakiyesi ve oruç duaları.",
+    "heading": "{city} İmsakiye & İftar Vakti",
+    "subheading": "{country} • Astronomik Hesaplamalı İmsakiye",
+    "todayFastingHeading": "{city} Bugünün Oruç Vakitleri",
+    "sehriLabel": "İmsak (Sahur Bitişi)",
+    "sehriSub": "Fecr / Sabah Namazı Girişi",
+    "imsakNote": "İhtiyat vakti: Ezan öncesi 10 dakika",
+    "iftarLabel": "İftar (Akşam Namazı)",
+    "iftarSub": "Gün Batımı / Akşam Ezanı",
+    "countdownLabelFasting": "İftara kalan süre (Akşam):",
+    "countdownLabelNonFasting": "İmsak vaktine kalan süre:",
+    "duasHeading": "Sahih Oruç ve İftar Duaları",
+    "suhoorDuaTitle": "Oruca Niyet Duası",
+    "suhoorDuaArabic": "وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ",
+    "suhoorDuaTranslit": "Ve bi-savmi gadin neveytü min şehri Ramazan",
+    "suhoorDuaTrans": "Niyet ettim Allah rızası için yarınki Ramazan orucunu tutmaya.",
+    "iftarDuaTitle": "Peygamber Efendimiz'in (s.a.v.) İftar Duası",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Zehebez-zame'u vebtelletil-'urûku ve sebete'l-ecrü inşâallah",
+    "iftarDuaTrans": "Susuzluk gitti, damarlar ıslandı ve inşallah mükafat gerçekleşti. (Ebû Dâvûd)",
+    "tableHeading": "{city} 30 Günlük Ramazan İmsakiyesi",
+    "tableColDay": "Ramazan",
+    "tableColDate": "Tarih",
+    "tableColSehri": "İmsak",
+    "tableColSunrise": "Güneş",
+    "tableColDhuhr": "Öğle",
+    "tableColAsr": "İkindi",
+    "tableColIftar": "İftar (Akşam)",
+    "tableColIsha": "Yatsı",
+    "aboutHeading": "{city} İmsak ve İftar Rehberi",
+    "aboutText": "{city} ({country}) oruç vakitleri astronomik güneş hareketlerine ve {method} standardına göre hesaplanmaktadır. İmsak ile sahur biter ve akşam ezanıyla iftar açılır.",
+    "faqHeading": "{city} İmsak ve İftar Hakkında Sıkça Sorulan Sorular",
+    "otherCitiesHeading": "Diğer Şehirlerde İmsakiye ve İftar Vakitleri",
+    "viewDailyPrayerTimes": "{city} Günlük Ezan Vakitlerini Görüntüle →",
+    "shareWhatsApp": "WhatsApp'ta Paylaş",
+    "printSchedule": "İmsakiyeyi Yazdır",
+    "faqs": [
+      {
+        "q": "{city} sahur (imsak) vakti bugün saat kaçta?",
+        "a": "{city} için sahur vakti sabah ezanının okunduğu imsak vaktinde sona erer ({method})."
+      },
+      {
+        "q": "{city} iftar vakti bugün saat kaçta?",
+        "a": "{city} için iftar vakti akşam ezanı vaktinde, yani gün batımında girer. Yukarıdaki sayaçtan canlı takip edebilirsiniz."
+      },
+      {
+        "q": "İmsak vaktinden sonra yemek yenebilir mi?",
+        "a": "İmsak vakti girdiğinde oruç başlar ve yeme-içme sona erer."
+      },
+      {
+        "q": "Pazartesi-Perşembe oruçları için bu imsakiye geçerli midir?",
+        "a": "Evet, tüm nafile oruçlar için günlük vakitler birebir geçerlidir."
+      },
+      {
+        "q": "{city} namaz vakitleri hangi metoda göredir?",
+        "a": "Hesaplamalarda {method} kuralları uygulanmaktadır."
+      }
+    ]
+  },
+  "bn": {
+    "langCode": "bn",
+    "isRtl": false,
+    "titleTemplate": "{city}, {country} সেহরি ও ইফতারের সময়সূচি আজ • রমজানের ক্যালেন্ডার | Miqat",
+    "descTemplate": "{city} ({country}) আজকের সঠিক সেহরি ও ইফতারের সময়। লাইভ কাউন্টডাউন, ৩০ দিনের রমজান ক্যালেন্ডার ও সহিহ রোজার দোয়া।",
+    "heading": "{city} সেহরি ও ইফতারের সময়সূচি",
+    "subheading": "{country} • সঠিক জ্যোতির্বিদ্যাভিত্তিক রোজার সময়সূচি",
+    "todayFastingHeading": "{city} আজকের রোজার সময়",
+    "sehriLabel": "সেহরির শেষ সময় (ফজর)",
+    "sehriSub": "সুবহে সাদিক / ফজরের আজান",
+    "imsakNote": "সতর্কতামূলক ইমসাক: ফজরের ১০ মিনিট আগে",
+    "iftarLabel": "ইফতারের সময় (মাগরিব)",
+    "iftarSub": "সূর্যাস্ত / মাগরিবের আজান",
+    "countdownLabelFasting": "ইফতারের বাকি সময় (মাগরিব):",
+    "countdownLabelNonFasting": "সেহরি শেষ হতে বাকি সময়:",
+    "duasHeading": "রোজার সহিহ দোয়া ও নিয়ত",
+    "suhoorDuaTitle": "রোজার নিয়ত (সেহরির দোয়া)",
+    "suhoorDuaArabic": "وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ",
+    "suhoorDuaTranslit": "ওয়া বিসাওমি গাদিন নাওয়াইতু মিন শাহরি রামাদান",
+    "suhoorDuaTrans": "আমি আগামীকাল রমজান মাসের রোজা রাখার নিয়ত করলাম।",
+    "iftarDuaTitle": "ইফতারের সময় পড়ার সুন্নত দোয়া",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "যাহাবায জামাউ ওয়াবতাল্লাতিল উরূকু ওয়া সাবাতাল আজরু ইনশাআল্লাহ",
+    "iftarDuaTrans": "পিপাসা দূর হলো, শিরা-উপশিরা সিক্ত হলো এবং আল্লাহ চাইলে পুরস্কার নির্ধারিত হলো। (আবু দাউদ)",
+    "tableHeading": "{city} রমজানের ৩০ দিনের সেহরি ও ইফতারের সময়সূচি",
+    "tableColDay": "রমজান",
+    "tableColDate": "তারিখ",
+    "tableColSehri": "সেহরি (ফজর)",
+    "tableColSunrise": "সূর্যোদয়",
+    "tableColDhuhr": "যোহর",
+    "tableColAsr": "আসর",
+    "tableColIftar": "ইফতার (মাগরিব)",
+    "tableColIsha": "এশা",
+    "aboutHeading": "{city} সেহরি ও ইফতার সম্পর্কিত তথ্য",
+    "aboutText": "{city} ({country}) এর রোজার সময়সূচি সূর্যের সঠিক অবস্থান এবং {method} পদ্ধতির ওপর ভিত্তি করে নির্ধারিত। সুবহে সাদিকের সাথে সেহরির সময় শেষ হয় এবং সূর্যাস্তের সাথে সাথে ইফতার শুরু হয়।",
+    "faqHeading": "{city} সেহরি ও ইফতার সম্পর্কিত সাধারণ প্রশ্নাবলী",
+    "otherCitiesHeading": "অন্যান্য শহরের সেহরি ও ইফতারের সময়সূচি",
+    "viewDailyPrayerTimes": "{city} এর সম্পূর্ণ দৈনিক নামাজের সময়সূচি দেখুন →",
+    "shareWhatsApp": "হোয়াটসঅ্যাপে শেয়ার করুন",
+    "printSchedule": "ক্যালেন্ডার প্রিন্ট করুন",
+    "faqs": [
+      {
+        "q": "আজ {city} সেহরির শেষ সময় কখন?",
+        "a": "{city} তে আজ সেহরির সময় ফজরের সুবহে সাদিকের সাথে শেষ হয় ({method})।"
+      },
+      {
+        "q": "আজ {city} ইফতারের সময় কখন?",
+        "a": "{city} তে আজ মাগরিবের আজান অর্থাৎ সূর্যাস্তের সময় ইফতার শুরু হয়।"
+      },
+      {
+        "q": "সেহরির কতক্ষণ আগে খাওয়া বন্ধ করা উচিত?",
+        "a": "সতর্কতামূলকভাবে ফজরের আজানের ৫-১০ মিনিট আগে সেহরি শেষ করা উত্তম।"
+      },
+      {
+        "q": "নফল রোজার জন্য কি এই সময়সূচি ব্যবহার করা যাবে?",
+        "a": "হ্যাঁ, সোমবার-বৃহস্পতিবার ও আইয়ামে বীজের নফল রোজার জন্যও এই সময়সূচি কার্যকর।"
+      },
+      {
+        "q": "{city} তে কোন পদ্ধতিতে সময় হিসাব করা হয়?",
+        "a": "এখানে {method} মানদণ্ড অনুসরণ করা হয়।"
+      }
+    ]
+  },
+  "fr": {
+    "langCode": "fr",
+    "isRtl": false,
+    "titleTemplate": "Heure de l'Iftar et du Suhour à {city}, {country} • Calendrier Ramadan | Miqat",
+    "descTemplate": "Horaires exacts du Suhour (Sehri) et de l'Iftar à {city} ({country}) aujourd'hui. Compte à rebours du jeûne en direct, calendrier 30 jours du Ramadan et invocations.",
+    "heading": "Horaires de l'Iftar & Suhour à {city}",
+    "subheading": "{country} • Calcul Astronomique Haute Précision",
+    "todayFastingHeading": "Horaires du Jeûne Aujourd'hui à {city}",
+    "sehriLabel": "Fin du Suhour (Fajr)",
+    "sehriSub": "Aube astronomique (Fajr)",
+    "imsakNote": "Imsak recommandé : 10 min avant le Fajr",
+    "iftarLabel": "Iftar (Rupture du jeûne)",
+    "iftarSub": "Coucher du soleil / Maghrib",
+    "countdownLabelFasting": "Temps restant avant l'Iftar (Maghrib) :",
+    "countdownLabelNonFasting": "Temps restant avant la fin du Suhour :",
+    "duasHeading": "Invocations Authentiques du Jeûne",
+    "suhoorDuaTitle": "Intention du Jeûne (Niyyah)",
+    "suhoorDuaArabic": "وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ",
+    "suhoorDuaTranslit": "Wa bi-sawmi ghadin nawaytu min shahri Ramadan",
+    "suhoorDuaTrans": "J'ai l'intention de jeûner demain pour le mois de Ramadan.",
+    "iftarDuaTitle": "Invocation de la Rupture du Jeûne (Iftar)",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Dhahaba al-zama'u wabtallat al-'urooqu wa thabata al-ajru in sha Allah",
+    "iftarDuaTrans": "La soif est étanchée, les veines sont humectées et la récompense est assurée si Allah le veut. (Abou Daoud)",
+    "tableHeading": "Calendrier du Ramadan 30 Jours pour {city}",
+    "tableColDay": "Ramadan",
+    "tableColDate": "Date",
+    "tableColSehri": "Suhour (Fajr)",
+    "tableColSunrise": "Chourouk",
+    "tableColDhuhr": "Dhuhr",
+    "tableColAsr": "Asr",
+    "tableColIftar": "Iftar (Maghrib)",
+    "tableColIsha": "Isha",
+    "aboutHeading": "Guide du Jeûne et Horaires à {city}",
+    "aboutText": "Les horaires du jeûne à {city} ({country}) sont calculés avec précision selon la trajectoire solaire et la méthode {method}. Le jeûne commence à l'aube véritable et se rompt au coucher exact du soleil.",
+    "faqHeading": "Foire Aux Questions sur le Ramadan à {city}",
+    "otherCitiesHeading": "Horaires de l'Iftar dans d'autres villes",
+    "viewDailyPrayerTimes": "Voir les horaires des prières complètes pour {city} →",
+    "shareWhatsApp": "Partager sur WhatsApp",
+    "printSchedule": "Imprimer le Calendrier",
+    "faqs": [
+      {
+        "q": "À quelle heure se termine le Suhour à {city} aujourd'hui ?",
+        "a": "Le Suhour à {city} se termine à l'aube exacte (appel à la prière de Fajr) selon la méthode {method}."
+      },
+      {
+        "q": "À quelle heure est l'Iftar à {city} aujourd'hui ?",
+        "a": "L'Iftar à {city} a lieu au coucher du soleil (heure de la prière du Maghrib). Le décompte en direct est affiché ci-dessus."
+      },
+      {
+        "q": "Qu'est-ce que l'Imsak et combien de temps avant le Fajr ?",
+        "a": "L'Imsak est une marge de sécurité recommandée de 10 minutes avant l'heure de Fajr pour cesser de manger."
+      },
+      {
+        "q": "Ce calendrier convient-il pour les jeûnes surérogatoires à {city} ?",
+        "a": "Oui, ces horaires sont valables toute l'année pour les jeûnes du lundi, jeudi et des jours blancs."
+      },
+      {
+        "q": "Quelle méthode de calcul est appliquée pour {city} ?",
+        "a": "Les horaires sont déterminés selon la méthode reconnue {method}."
+      }
+    ]
+  },
+  "ru": {
+    "langCode": "ru",
+    "isRtl": false,
+    "titleTemplate": "Время сухура и ифтара в {city}, {country} сегодня • Расписание Рамадан | Miqat",
+    "descTemplate": "Точное время сухура и ифтара в {city} ({country}) на сегодня. Таймер до ифтара, календарь на 30 дней Рамадана и достоверные дуа для поста.",
+    "heading": "Время сухура и ифтара в {city}",
+    "subheading": "{country} • Астрономическое расписание времени поста",
+    "todayFastingHeading": "Расписание поста на сегодня в {city}",
+    "sehriLabel": "Конец сухура (Фаджр)",
+    "sehriSub": "Утренний рассвет (Азан Фаджр)",
+    "imsakNote": "Имсак (прекращение приема пищи): за 10 мин до Фаджра",
+    "iftarLabel": "Время ифтара (Магриб)",
+    "iftarSub": "Заход солнца / Азан Магриб",
+    "countdownLabelFasting": "Времени осталось до ифтара (Магриб):",
+    "countdownLabelNonFasting": "Времени осталось до окончания сухура:",
+    "duasHeading": "Достоверные дуа для поста",
+    "suhoorDuaTitle": "Намерение (ният) на пост",
+    "suhoorDuaArabic": "وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ",
+    "suhoorDuaTranslit": "Ва би-савми гадин навайту мин шахри Рамадан",
+    "suhoorDuaTrans": "Я намереваюсь держать пост месяца Рамадан ради Аллаха.",
+    "iftarDuaTitle": "Дуа при разговении (ифтаре)",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Захаба-з-зама'у вабталлятиль-'уруку ва сабата-ль-аджру ин ша Аллах",
+    "iftarDuaTrans": "Ушла жажда, наполнились жилы влагой, и утвердилась награда, если пожелает Аллах. (Абу Дауд)",
+    "tableHeading": "Расписание Рамадана на 30 дней для {city}",
+    "tableColDay": "Рамадан",
+    "tableColDate": "Дата",
+    "tableColSehri": "Сухур (Фаджр)",
+    "tableColSunrise": "Восход",
+    "tableColDhuhr": "Зухр",
+    "tableColAsr": "Аср",
+    "tableColIftar": "Ифтар (Магриб)",
+    "tableColIsha": "Иша",
+    "aboutHeading": "О времени поста, сухуре и ифтаре в {city}",
+    "aboutText": "Время поста в {city} ({country}) рассчитывается по точным астрономическим формулам и стандарту {method}. Сухур заканчивается с наступлением рассвета (Фаджр), а ифтар начинается строго в момент захода солнца (Магриб).",
+    "faqHeading": "Частые вопросы о сухуре и ифтаре в {city}",
+    "otherCitiesHeading": "Время ифтара в других городах",
+    "viewDailyPrayerTimes": "Полное расписание намаза на каждый день для {city} →",
+    "shareWhatsApp": "Поделиться в WhatsApp",
+    "printSchedule": "Распечатать расписание",
+    "faqs": [
+      {
+        "q": "Во сколько заканчивается сухур в {city} сегодня?",
+        "a": "Сухур в {city} заканчивается с наступлением времени утреннего намаза Фаджр по стандарту {method}."
+      },
+      {
+        "q": "Во сколько наступает ифтар (разговение) в {city} сегодня?",
+        "a": "Ифтар в {city} наступает в момент захода солнца с наступлением вечернего намаза Магриб."
+      },
+      {
+        "q": "Что такое время имсак и за сколько минут до рассвета нужно прекратить есть?",
+        "a": "Имсак — время предосторожности, рекомендуется завершить сухур за 10 минут до азана на Фаджр."
+      },
+      {
+        "q": "Подходит ли расписание для суннат-постов (по понедельникам и четвергам)?",
+        "a": "Да, границы времени поста едины для любых дней в течение года."
+      },
+      {
+        "q": "По какому стандарту рассчитывается расписание в {city}?",
+        "a": "Расчет производится по принятому в {country} стандарту {method}."
+      }
+    ]
+  },
+  "de": {
+    "langCode": "de",
+    "isRtl": false,
+    "titleTemplate": "Iftar & Sahur Zeit {city}, {country} heute • Ramadan Kalender | Miqat",
+    "descTemplate": "Genaue Uhrzeit für Sahur und Iftar in {city} ({country}) heute. Live-Fasten-Countdown, 30-Tage Ramadan Kalender und authentische Fasten-Duas.",
+    "heading": "Sahur & Iftar Zeiten in {city}",
+    "subheading": "{country} • Astronomisch berechneter Fastenkalender",
+    "todayFastingHeading": "Heutige Fastenzeiten in {city}",
+    "sehriLabel": "Ende des Sahur (Fadschr)",
+    "sehriSub": "Morgendämmerung (Fadschr)",
+    "imsakNote": "Empfohlener Imsak: 10 Min. vor Fadschr",
+    "iftarLabel": "Iftar (Fastenbrechen)",
+    "iftarSub": "Sonnenuntergang / Maghrib",
+    "countdownLabelFasting": "Verbleibende Zeit bis zum Iftar (Maghrib):",
+    "countdownLabelNonFasting": "Verbleibende Zeit bis zum Ende des Sahur:",
+    "duasHeading": "Authentische Bittgebete (Duas) zum Fasten",
+    "suhoorDuaTitle": "Fastenabsicht (Niyyah)",
+    "suhoorDuaArabic": "وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ",
+    "suhoorDuaTranslit": "Wa bi-sawmi ghadin nawaytu min shahri Ramadan",
+    "suhoorDuaTrans": "Ich beabsichtige, morgen für den Monat Ramadan zu fasten.",
+    "iftarDuaTitle": "Bittgebet zum Fastenbrechen (Iftar)",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Dhahaba al-zama'u wabtallat al-'urooqu wa thabata al-ajru in sha Allah",
+    "iftarDuaTrans": "Der Durst ist vergangen, die Adern sind befeuchtet und der Lohn ist sicher, so Allah will. (Abu Dawud)",
+    "tableHeading": "30 Tage Ramadan Fastenkalender für {city}",
+    "tableColDay": "Ramadan",
+    "tableColDate": "Datum",
+    "tableColSehri": "Sahur (Fadschr)",
+    "tableColSunrise": "Sonnenaufgang",
+    "tableColDhuhr": "Dhuhr",
+    "tableColAsr": "Asr",
+    "tableColIftar": "Iftar (Maghrib)",
+    "tableColIsha": "Ischa",
+    "aboutHeading": "Wissenswertes über Fasten, Sahur und Iftar in {city}",
+    "aboutText": "Die Fastenzeiten in {city} ({country}) werden nach exakten Sonnenkoordinaten und der Berechnungsmethode {method} berechnet. Sahur endet mit der Morgendämmerung (Fadschr) und das Fastenbrechen beginnt mit dem Sonnenuntergang (Maghrib).",
+    "faqHeading": "Häufige Fragen zu Sahur & Iftar in {city}",
+    "otherCitiesHeading": "Iftar-Zeiten in anderen Städten",
+    "viewDailyPrayerTimes": "Vollständige tägliche Gebetszeiten für {city} anzeigen →",
+    "shareWhatsApp": "Über WhatsApp teilen",
+    "printSchedule": "Kalender drucken",
+    "faqs": [
+      {
+        "q": "Wann endet das Sahur in {city} heute?",
+        "a": "Das Sahur in {city} endet pünktlich mit der Morgendämmerung (Fadschr-Gebet) nach der Methode {method}."
+      },
+      {
+        "q": "Wann ist das Fastenbrechen (Iftar) in {city} heute?",
+        "a": "Das Fastenbrechen in {city} findet zum Sonnenuntergang mit dem Maghrib-Gebet statt. Der Live-Countdown oben zeigt die verbleibende Zeit."
+      },
+      {
+        "q": "Was bedeutet Imsak und wie viel früher sollte man aufhören zu essen?",
+        "a": "Imsak ist eine empfohlene Sicherheitsmarge von ca. 10 Minuten vor dem Fadschr-Gebetsruf."
+      },
+      {
+        "q": "Gilt dieser Kalender auch für freiwillige Fastentage (Montag/Donnerstag)?",
+        "a": "Ja, diese Zeiten gelten das ganze Jahr über für alle freiwilligen Fastentage."
+      },
+      {
+        "q": "Welche Methode wird in {city} angewendet?",
+        "a": "Es wird die anerkannte Methode {method} zugrunde gelegt."
+      }
+    ]
+  },
+  "ms": {
+    "langCode": "ms",
+    "isRtl": false,
+    "titleTemplate": "Waktu Sahur & Berbuka Puasa {city}, {country} Hari Ini • Jadual Imsakiah | Miqat",
+    "descTemplate": "Waktu sahur (imsak) dan berbuka puasa di {city} ({country}) hari ini. Kiraan detik langsung puasa, jadual 30 hari Ramadan dan doa puasa sahih.",
+    "heading": "Waktu Imsak & Berbuka Puasa {city}",
+    "subheading": "{country} • Waktu Puasa Mengikut Kiraan Astronomi",
+    "todayFastingHeading": "Jadual Puasa Hari Ini di {city}",
+    "sehriLabel": "Waktu Imsak & Subuh",
+    "sehriSub": "Akhir Waktu Sahur (Subuh)",
+    "imsakNote": "Waktu Imsak: 10 minit sebelum azan Subuh",
+    "iftarLabel": "Waktu Berbuka (Maghrib)",
+    "iftarSub": "Azan Maghrib / Terbenam Matahari",
+    "countdownLabelFasting": "Masa berbaki sehingga berbuka puasa (Maghrib):",
+    "countdownLabelNonFasting": "Masa berbaki sehingga tamat sahur:",
+    "duasHeading": "Doa Puasa Ramadan Sahih",
+    "suhoorDuaTitle": "Niat Puasa Ramadan (Sahur)",
+    "suhoorDuaArabic": "نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى",
+    "suhoorDuaTranslit": "Nawaitu sawma ghadin 'an ada'i fardhi shahri Ramadhana hadzihis sanati lillahi ta'ala",
+    "suhoorDuaTrans": "Sahaja aku berpuasa esok hari menunaikan fardu Ramadan tahun ini kerana Allah Ta'ala.",
+    "iftarDuaTitle": "Doa Berbuka Puasa Mengikut Sunnah",
+    "iftarDuaArabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "iftarDuaTranslit": "Dzahabaz zama'u wabtallatil 'urooqu wa thabatal ajru in sha Allah",
+    "iftarDuaTrans": "Telah hilang dahaga, telah basah urat-urat dan telah tetap pahala insya-Allah. (HR Abu Dawud)",
+    "tableHeading": "Jadual Imsakiah 30 Hari Ramadan bagi {city}",
+    "tableColDay": "Ramadan",
+    "tableColDate": "Tarikh",
+    "tableColSehri": "Imsak / Subuh",
+    "tableColSunrise": "Syuruk",
+    "tableColDhuhr": "Zohor",
+    "tableColAsr": "Asar",
+    "tableColIftar": "Maghrib (Berbuka)",
+    "tableColIsha": "Isyak",
+    "aboutHeading": "Panduan Imsak dan Berbuka di {city}",
+    "aboutText": "Jadual waktu puasa bagi {city} ({country}) dikira menggunakan kedudukan astronomi matahari dan piawaian {method}. Sahur tamat apabila masuk waktu Subuh dan puasa dibuka serta-merta ketika azan Maghrib berkumandang.",
+    "faqHeading": "Soalan Lazim Mengenai Waktu Imsak & Berbuka di {city}",
+    "otherCitiesHeading": "Jadual Imsakiah di Bandar-bandar Lain",
+    "viewDailyPrayerTimes": "Lihat Waktu Solat Harian Lengkap bagi {city} →",
+    "shareWhatsApp": "Kongsi ke WhatsApp",
+    "printSchedule": "Cetak Jadual",
+    "faqs": [
+      {
+        "q": "Pukul berapa waktu imsak dan akhir sahur di {city} hari ini?",
+        "a": "Waktu imsak di {city} adalah 10 minit sebelum masuk waktu Subuh, dan sahur tamat tepat saat azan Subuh berkumandang ({method})."
+      },
+      {
+        "q": "Pukul berapa waktu berbuka puasa di {city} hari ini?",
+        "a": "Waktu berbuka puasa di {city} bermula tepat ketika matahari terbenam bersamaan masuknya waktu Maghrib."
+      },
+      {
+        "q": "Bolehkah makan atau minum ketika waktu imsak sudah masuk?",
+        "a": "Waktu imsak hanyalah langkah berhati-hati. Dari sudut syarak, larangan makan bermula apabila masuk waktu Subuh."
+      },
+      {
+        "q": "Bolehkah jadual ini digunakan untuk puasa sunat (Isnin-Khamis / Hari Putih)?",
+        "a": "Ya, jadual waktu imsak dan Maghrib ini sah digunakan sepanjang tahun untuk puasa sunat."
+      },
+      {
+        "q": "Apakah kaedah hisab yang digunakan di {city}?",
+        "a": "Pengiraan mengikut piawaian hisab {method} yang diiktiraf di {country}."
+      }
+    ]
+  }
+}

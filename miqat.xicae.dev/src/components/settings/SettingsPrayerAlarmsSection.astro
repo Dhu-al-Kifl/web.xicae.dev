@@ -1,0 +1,80 @@
+---
+// SettingsPrayerAlarmsSection.astro
+// Fully customizable dual prayer alerts with sound styles
+// Strictly follows < 300 Lines Rule
+---
+
+<section class="bg-transparent border-t border-white/[0.06] px-0 pt-4 pb-2 space-y-4">
+  <div class="flex items-center justify-between pb-3 border-b border-white/[0.08] flex-wrap gap-2">
+    <div class="flex items-center gap-2.5">
+      <span class="text-xl">🔔</span>
+      <div>
+        <h3 class="text-sm sm:text-base font-bold text-[#FFFFFF]">Prayer Alarms &amp; Notifications</h3>
+        <p class="text-xs text-[#A1A1AA]">Set two independent alerts per prayer with your choice of sound style</p>
+      </div>
+    </div>
+    <button
+      id="page-test-sound-btn"
+      type="button"
+      class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/[0.05] hover:bg-white/10 text-[#FFFFFF] border border-white/10 transition-all cursor-pointer active:scale-95"
+    >
+      🔔 Test Alert Sound
+    </button>
+  </div>
+
+  <div class="space-y-3">
+    {['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map((name) => {
+      const k = name.toLowerCase();
+      return (
+        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-sm text-[#FFFFFF]">
+              <input
+                type="checkbox"
+                id={`toggle-${k}`}
+                checked
+                class="w-4 h-4 rounded text-[#10B981] accent-[#10B981] bg-black border-white/20"
+              />
+              <span>{name}</span>
+            </label>
+            <select
+              id={`type-${k}`}
+              class="bg-black/60 border border-white/10 rounded-lg px-2.5 py-1 text-xs text-[#FFFFFF] outline-none"
+            >
+              <option value="loud">Loud alarm</option>
+              <option value="soft">Soft chime</option>
+              <option value="vibrate">Vibrate only</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#A1A1AA]">
+            <div class="flex items-center gap-2 bg-black/40 px-3 py-2 rounded-xl border border-white/5">
+              <span>Alert 1:</span>
+              <input
+                type="number"
+                id={`alert1-${k}`}
+                value="15"
+                min="0"
+                max="120"
+                class="w-14 bg-white/10 rounded-lg px-1.5 py-0.5 text-center text-white font-bold outline-none"
+              />
+              <span>minutes before</span>
+            </div>
+            <div class="flex items-center gap-2 bg-black/40 px-3 py-2 rounded-xl border border-white/5">
+              <span>Alert 2:</span>
+              <input
+                type="number"
+                id={`alert2-${k}`}
+                value="0"
+                min="0"
+                max="60"
+                class="w-14 bg-white/10 rounded-lg px-1.5 py-0.5 text-center text-white font-bold outline-none"
+              />
+              <span>minutes before</span>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>

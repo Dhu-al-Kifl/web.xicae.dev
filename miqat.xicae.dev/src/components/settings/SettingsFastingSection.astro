@@ -1,0 +1,46 @@
+---
+// SettingsFastingSection.astro
+// Sunnah & voluntary fasting reminders with custom evening alert
+// Strictly follows < 300 Lines Rule
+---
+
+<section class="bg-transparent border-t border-white/[0.06] px-0 pt-4 pb-2 space-y-4">
+  <div class="flex items-center gap-2.5 pb-3 border-b border-white/[0.08]">
+    <span class="text-xl">🌙</span>
+    <div>
+      <h3 class="text-sm sm:text-base font-bold text-[#FFFFFF]">Fasting Reminders</h3>
+      <p class="text-xs text-[#A1A1AA]">Timely evening reminders so you can comfortably prepare your pre-dawn meal</p>
+    </div>
+  </div>
+
+  <div class="space-y-3 text-xs">
+    <label class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between gap-3 cursor-pointer">
+      <div>
+        <div class="font-bold text-sm text-[#FFFFFF]">🌕 Full Moon Fasts (13, 14, 15)</div>
+        <div class="text-[11px] text-[#A1A1AA]">Remind on the evening of the 12th of each Hijri month</div>
+      </div>
+      <input type="checkbox" id="fast-fullmoon" checked class="w-4 h-4 rounded text-[#10B981] accent-[#10B981] bg-black border-white/20" />
+    </label>
+
+    <label class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between gap-3 cursor-pointer">
+      <div>
+        <div class="font-bold text-sm text-[#FFFFFF]">🗓️ Monday &amp; Thursday Fasts</div>
+        <div class="text-[11px] text-[#A1A1AA]">Remind Sunday &amp; Wednesday evenings</div>
+      </div>
+      <input type="checkbox" id="fast-monthu" checked class="w-4 h-4 rounded text-[#10B981] accent-[#10B981] bg-black border-white/20" />
+    </label>
+
+    <label class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between gap-3 cursor-pointer">
+      <div>
+        <div class="font-bold text-sm text-[#FFFFFF]">🌟 Special Days (Arafah, Ashura, Shawwal)</div>
+        <div class="text-[11px] text-[#A1A1AA]">Reminders before important yearly voluntary fasts</div>
+      </div>
+      <input type="checkbox" id="fast-special" checked class="w-4 h-4 rounded text-[#10B981] accent-[#10B981] bg-black border-white/20" />
+    </label>
+
+    <div class="p-3.5 rounded-2xl bg-black/40 border border-white/5 flex items-center justify-between">
+      <span class="text-xs text-[#A1A1AA]">Evening reminder time:</span>
+      <input type="time" id="fast-time" value="20:00" class="bg-black border border-white/15 rounded-lg px-2.5 py-1 text-white font-mono-tech outline-none" />
+    </div>
+  </div>
+</section>

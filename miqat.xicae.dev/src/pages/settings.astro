@@ -1,0 +1,177 @@
+---
+// src/pages/settings.astro
+// Dedicated Settings, Alarms, Nap Timers & Widgets Hub
+// Categorized multi-tab architecture with immediate auto-save
+
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import LocationModal from '../components/LocationModal.astro';
+import SettingsCalculationSection from '../components/settings/SettingsCalculationSection.astro';
+import SettingsPrayerAlarmsSection from '../components/settings/SettingsPrayerAlarmsSection.astro';
+import SettingsSleepQuietSection from '../components/settings/SettingsSleepQuietSection.astro';
+import SettingsFastingSection from '../components/settings/SettingsFastingSection.astro';
+import SettingsWidgetDisplaySection from '../components/settings/SettingsWidgetDisplaySection.astro';
+import SettingsDataSection from '../components/settings/SettingsDataSection.astro';
+
+const isSubpath = Astro.url.pathname.startsWith('/miqat');
+const base = isSubpath ? '/miqat' : '';
+const tabs = [
+  { id: 'calculation', icon: '📐', title: 'Calculations & Fiqh', desc: 'Regional prayer standard & Asr shadow' },
+  { id: 'alarms', icon: '🔔', title: 'Prayer Alarms', desc: 'Dual alerts & custom sounds' },
+  { id: 'sleep', icon: '😴', title: 'Sleep & Quiet Hours', desc: 'Afternoon nap & quiet mosque' },
+  { id: 'fasting', icon: '🌙', title: 'Fasting Reminders', desc: 'Full moon & Sunnah fasting alerts' },
+  { id: 'display', icon: '🎨', title: 'Display & Widget', desc: '12/24h format & home screen widget' },
+  { id: 'data', icon: '💾', title: 'Backup & Data', desc: 'Export, import & reset to defaults' }
+];
+---
+
+<Layout
+  title="Settings & Alarms • Miqat"
+  description="Customize prayer alarms, sound styles, afternoon nap timers, calculation methods, fasting reminders, and home screen widgets."
+  canonicalPath="/settings"
+>
+  <main class="min-h-screen bg-[#000000] text-white pt-4 sm:pt-6 pb-32 md:pb-16 px-3 sm:px-6 overflow-x-clip" style="padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
+    <div class="max-w-5xl mx-auto space-y-5">
+      
+      <!-- Top Header Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+        <div class="flex items-center gap-3">
+          <a
+            href={base || '/'}
+            class="w-11 h-11 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/10 text-[#FFFFFF] flex items-center justify-center transition-all active:scale-95 shrink-0"
+            title="Back"
+            aria-label="Back"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </a>
+
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-[#FFFFFF] tracking-tight">Settings</h1>
+            <p class="text-xs text-[#A1A1AA]">Calculations, prayer alerts, sleep timers, and data</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 ml-auto">
+          <!-- Live Auto-Save Status Badge -->
+          <div
+            id="settings-status"
+            class="opacity-0 transition-opacity duration-300 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-mono-tech select-none"
+            aria-live="polite"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Saved</span>
+          </div>
+
+          <button
+            id="page-settings-save-btn"
+            type="button"
+            class="min-h-[44px] px-5 py-2.5 rounded-full bg-[#10B981] hover:bg-[#10B981] text-white font-bold text-xs shadow-[#10B981]/20 transition-all cursor-pointer active:scale-95"
+          >
+            Save All Changes
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Horizontal Segmented Pill Navigation (< md) -->
+      <nav
+        class="md:hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-1 px-1 touch-pan-x"
+        aria-label="Settings Categories"
+      >
+        {tabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-settings-tab={tab.id}
+            data-tab-type="mobile"
+            class={`min-h-[44px] px-4 py-2 rounded-full whitespace-nowrap text-xs font-semibold flex items-center justify-center transition-all cursor-pointer shrink-0 border ${
+              idx === 0
+                ? 'bg-[#10B981] text-white border-[#10B981]'
+                : 'bg-white/[0.05] text-[#A1A1AA] hover:text-[#FFFFFF] hover:bg-white/10 border-white/[0.08]'
+            }`}
+          >
+            <span>{tab.title.split('&')[0].trim()}</span>
+          </button>
+        ))}
+      </nav>
+
+      <!-- Main Layout: Desktop Sidebar + Active Panel -->
+      <div class="md:grid md:grid-cols-12 md:gap-6 items-start">
+        
+        <!-- Desktop Vertical Category Sidebar (>= md) -->
+        <aside class="hidden md:block md:col-span-4 lg:col-span-4 space-y-1.5 sticky top-6">
+          <div class="p-2 rounded-3xl bg-[#09090b]/90 border border-white/[0.08] backdrop-blur-xl space-y-1">
+            {tabs.map((tab, idx) => (
+              <button
+                type="button"
+                data-settings-tab={tab.id}
+                data-tab-type="desktop"
+                class={`w-full min-h-[44px] text-left p-3 rounded-2xl flex items-start gap-3 transition-all cursor-pointer border ${
+                  idx === 0
+                    ? 'bg-[#10B981]/15 border-[#10B981]/40 text-[#FFFFFF]'
+                    : 'border-transparent text-[#A1A1AA] hover:text-[#FFFFFF] hover:bg-white/[0.04]'
+                }`}
+              >
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold tracking-tight text-inherit">{tab.title}</div>
+                  <div class="text-[11px] text-[#71717a] truncate mt-0.5">{tab.desc}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <!-- Dynamic Category Panels Container -->
+        <section class="md:col-span-8 lg:col-span-8 min-w-0" aria-live="polite">
+          <div id="panel-calculation" class="settings-panel block">
+            <SettingsCalculationSection />
+          </div>
+
+          <div id="panel-alarms" class="settings-panel hidden">
+            <SettingsPrayerAlarmsSection />
+          </div>
+
+          <div id="panel-sleep" class="settings-panel hidden">
+            <SettingsSleepQuietSection />
+          </div>
+
+          <div id="panel-fasting" class="settings-panel hidden">
+            <SettingsFastingSection />
+          </div>
+
+          <div id="panel-display" class="settings-panel hidden">
+            <SettingsWidgetDisplaySection />
+          </div>
+
+          <div id="panel-data" class="settings-panel hidden">
+            <SettingsDataSection />
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+  <LocationModal />
+</Layout>
+
+<script>
+  import { initSettingsPage } from '../scripts/settings-page-controller';
+  initSettingsPage();
+</script>
+
+<style>
+  main {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  @media (max-width: 767px) {
+    .settings-panel button,
+    .settings-panel select,
+    .settings-panel input[type="time"],
+    .settings-panel input[type="number"],
+    .settings-panel input[type="text"] {
+      min-height: 44px;
+    }
+  }
+</style>

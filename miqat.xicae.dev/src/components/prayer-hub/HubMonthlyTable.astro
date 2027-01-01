@@ -1,0 +1,91 @@
+---
+import { computePrayerTimes } from '../../utils/islamic-engine.js';
+
+interface Props {
+  hub: {
+    lat: number;
+    lon: number;
+    tzOffset: number;
+    tzName: string;
+    methodKey: string;
+    name: string;
+  };
+}
+
+const { hub } = Astro.props;
+
+const now = new Date();
+const currentYear = now.getFullYear();
+const currentMonth = now.getMonth();
+const currentDay = now.getDate();
+
+const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+const monthName = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+const monthlySchedule = [];
+for (let day = 1; day <= daysInMonth; day++) {
+  const d = new Date(currentYear, currentMonth, day, 12, 0, 0);
+  const times = computePrayerTimes(d, hub.lat, hub.lon, hub.tzOffset, 'standard', hub.tzName, hub.methodKey);
+  monthlySchedule.push({
+    day,
+    weekday: d.toLocaleDateString('en-US', { weekday: 'short' }),
+    isToday: day === currentDay,
+    fajr: times?.fajrFormatted || '--:--',
+    sunrise: times?.sunriseFormatted || '--:--',
+    dhuhr: times?.dhuhrFormatted || '--:--',
+    asr: times?.asrFormatted || '--:--',
+    maghrib: times?.maghribFormatted || '--:--',
+    isha: times?.ishaFormatted || '--:--'
+  });
+}
+---
+
+<div class="bg-transparent border-t border-white/[0.06] px-0 pt-5 pb-2 space-y-4">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+    <div>
+      <h2 class="text-xl font-bold text-white font-sans flex items-center gap-2">
+        <span>📅</span>
+        <span>Monthly Prayer Timetable for {hub.name}</span>
+      </h2>
+      <p class="text-xs text-slate-300 mt-1">
+        30-day schedule for {monthName}. Times adjust automatically as sunrise and sunset shift.
+      </p>
+    </div>
+    <span class="text-xs font-mono-tech text-slate-400 bg-white/5 px-3 py-1 rounded-full border border-white/10 self-start sm:self-auto">
+      {monthName}
+    </span>
+  </div>
+
+  <div class="overflow-x-auto rounded-2xl border border-white/10">
+    <table class="w-full text-xs text-left font-mono-tech">
+      <thead class="bg-white/[0.04] text-slate-300 border-b border-white/10 text-[11px] uppercase tracking-wider">
+        <tr>
+          <th class="p-3">Day</th>
+          <th class="p-3">Fajr</th>
+          <th class="p-3">Sunrise</th>
+          <th class="p-3">Dhuhr</th>
+          <th class="p-3">Asr</th>
+          <th class="p-3">Maghrib</th>
+          <th class="p-3">Isha</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-white/5">
+        {monthlySchedule.map((row) => (
+          <tr class={row.isToday ? 'bg-emerald-500/15 font-bold text-emerald-300' : 'hover:bg-white/[0.02] text-slate-300'}>
+            <td class="p-3 whitespace-nowrap">
+              <span class="text-white font-bold">{row.day}</span>
+              <span class="text-slate-400 text-[10px] ml-1">{row.weekday}</span>
+              {row.isToday && <span class="ml-1.5 text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 uppercase font-sans font-bold">Today</span>}
+            </td>
+            <td class="p-3">{row.fajr}</td>
+            <td class="p-3 text-slate-400">{row.sunrise}</td>
+            <td class="p-3">{row.dhuhr}</td>
+            <td class="p-3">{row.asr}</td>
+            <td class="p-3 text-amber-300">{row.maghrib}</td>
+            <td class="p-3">{row.isha}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

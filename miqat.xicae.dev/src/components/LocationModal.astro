@@ -1,0 +1,281 @@
+---
+// LocationModal.astro - Material You × Nothing OS City & Coordinates Selector
+import { POPULAR_CITIES } from '../utils/location-service.ts';
+---
+
+<div
+  id="location-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 select-none"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+>
+  <div
+    class="relative w-full max-w-lg rounded-[28px] border border-white/12 bg-gradient-to-b from-[#0b0b0e] via-[#070709] to-black p-5 sm:p-7 backdrop-blur-2xl transition-all duration-300 transform scale-95 space-y-4 max-h-[90vh] flex flex-col text-white"
+    id="location-modal-card"
+  >
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-[#10B981] animate-ping"></span>
+        <h3 id="modal-title" class="font-sans font-bold text-lg text-white uppercase tracking-tight">
+          Select Your Exact Location
+        </h3>
+      </div>
+      <button
+        id="close-location-modal-btn"
+        type="button"
+        class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 text-[#A1A1AA] hover:text-white flex items-center justify-center transition-all cursor-pointer text-base font-bold shadow-2xs hover:bg-white/20 active:scale-95"
+        aria-label="Close modal"
+      >✕</button>
+    </div>
+
+    <!-- Quick GPS Button -->
+    <div class="space-y-2">
+      <button
+        id="modal-gps-btn"
+        type="button"
+        class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] hover:from-[#10B981] hover:to-[#10B981] text-white font-bold text-sm active:scale-[0.98] transition-all cursor-pointer shadow-md"
+        title="Access device GPS satellite coordinates"
+      >
+        <span class="text-base">📍</span>
+        <span id="gps-btn-label">Auto-Detect My Location (1-Tap GPS)</span>
+      </button>
+      <p class="text-[10px] text-center text-[#10B981] font-mono-tech">
+        ✨ Calculates rooftop coordinates • Minute-accurate for villages & kasbas
+      </p>
+
+      <div id="gps-help-tip" class="hidden p-3 rounded-2xl bg-[#10B981]/15 border border-[#10B981]/30 text-xs text-[#FFFFFF] space-y-1">
+        <p class="font-bold flex items-center gap-1 text-[#10B981]">
+          <span>💡</span>
+          <span>No GPS or tapped 'Block' by mistake?</span>
+        </p>
+        <p class="text-[11px] text-[#A1A1AA]">
+          Type your <strong>village name</strong>, <strong>town</strong>, or <strong>6-digit PIN code</strong> below, or tap your region from the chips.
+        </p>
+      </div>
+    </div>
+
+    <!-- Search Input -->
+    <div class="relative">
+      <input
+        id="city-search-input"
+        type="text"
+        placeholder="Type ANY village, town, or PIN code (e.g. 208001, Rampur, Lucknow...)"
+        class="w-full px-4 py-3 rounded-2xl bg-white/[0.05] border border-white/15 text-white placeholder:text-[#A1A1AA]/60 font-sans text-sm focus:outline-hidden focus:ring-2 focus:ring-[#10B981] shadow-2xs"
+        autocomplete="off"
+      />
+      <div id="search-spinner" class="hidden absolute right-3.5 top-3.5 text-xs text-[#10B981] animate-spin">
+        ⟳
+      </div>
+    </div>
+
+    <!-- Quick Region Filter Chips -->
+    <div class="space-y-1">
+      <p class="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#A1A1AA]">
+        Quick Select by Region
+      </p>
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-[#10B981]/20 border border-[#10B981]/40 text-[#10B981] font-bold cursor-pointer" data-filter="">All</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Uttar Pradesh">UP</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Delhi">Delhi NCR</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Maharashtra">Maharashtra</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Telangana">Hyderabad</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Bihar">Bihar</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="West Bengal">Bengal</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Gujarat">Gujarat</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Jammu">Kashmir</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="United Kingdom">UK</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Saudi Arabia">Gulf</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="Germany">Europe</button>
+        <button type="button" class="region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer" data-filter="United States">USA</button>
+      </div>
+    </div>
+
+    <!-- Pre-populated Cities Scrollable List -->
+    <div class="space-y-2 flex-1 overflow-hidden flex flex-col min-h-0">
+      <div class="flex items-center justify-between text-[11px] font-mono-tech text-[#A1A1AA] uppercase tracking-wider">
+        <span id="list-section-title">Popular Locations</span>
+        <span id="results-count-badge" class="text-[#10B981] font-bold"></span>
+      </div>
+      <div id="cities-list-container" class="flex-1 overflow-y-auto pr-1 space-y-1.5 scrollbar-thin max-h-72">
+        {POPULAR_CITIES.map((c, idx) => (
+          <button
+            type="button"
+            class="city-option-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#10B981]/40 hover:bg-white/[0.08] transition-all text-left cursor-pointer shadow-2xs"
+            data-city={JSON.stringify(c)}
+            data-city-index={idx}
+          >
+            <div>
+              <p class="font-bold text-sm text-white">{c.city}</p>
+              <p class="text-xs text-[#A1A1AA]">{c.region ? `${c.region}, ` : ''}{c.country}</p>
+            </div>
+            <div class="text-right font-mono-tech text-[11px] text-[#FFFFFF]/80">
+              <span>{Math.abs(c.lat).toFixed(2)}°{c.lat >= 0 ? 'N' : 'S'}</span>
+              <span class="text-[#A1A1AA]"> • </span>
+              <span>GMT{c.tzOffsetHours !== undefined ? (c.tzOffsetHours >= 0 ? `+${c.tzOffsetHours}` : `${c.tzOffsetHours}`) : '+5.5'}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="pt-2 text-center text-[10px] font-sans text-[#A1A1AA]/70">
+      Your location is used only to calculate prayer times and Qibla direction.
+    </div>
+  </div>
+</div>
+
+<script>
+  import { setUserLocation, acquireGpsLocation, searchCities, POPULAR_CITIES } from '../utils/location-service.ts';
+
+  (function () {
+    const modal = document.getElementById('location-modal');
+    const modalCard = document.getElementById('location-modal-card');
+    const closeBtn = document.getElementById('close-location-modal-btn');
+    const gpsBtn = document.getElementById('modal-gps-btn');
+    const gpsBtnLabel = document.getElementById('gps-btn-label');
+    const searchInput = document.getElementById('city-search-input') as HTMLInputElement;
+    const citiesContainer = document.getElementById('cities-list-container');
+    const listSectionTitle = document.getElementById('list-section-title');
+    const resultsCountBadge = document.getElementById('results-count-badge');
+    const searchSpinner = document.getElementById('search-spinner');
+    let searchDebounce: any = null;
+
+    function openModal() {
+      if (!modal || !modalCard) return;
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+      modalCard.classList.remove('scale-95');
+      modalCard.classList.add('scale-100');
+      if (searchInput) {
+        searchInput.value = '';
+        renderCitiesList(POPULAR_CITIES);
+        setTimeout(() => searchInput.focus(), 100);
+      }
+    }
+
+    function closeModal() {
+      if (!modal || !modalCard) return;
+      modal.classList.remove('opacity-100', 'pointer-events-auto');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    window.addEventListener('miqat:open-location-modal', openModal);
+
+    let currentRenderedCities: any[] = POPULAR_CITIES;
+
+    function renderCitiesList(cities: any[]) {
+      if (!citiesContainer) return;
+      currentRenderedCities = cities || [];
+
+      if (!cities || cities.length === 0) {
+        citiesContainer.innerHTML = `<div class="py-8 text-center text-xs font-mono-tech text-[#A1A1AA]">No matching cities found. Try checking spelling or GPS.</div>`;
+        if (resultsCountBadge) resultsCountBadge.textContent = '';
+        return;
+      }
+
+      if (resultsCountBadge) resultsCountBadge.textContent = `${cities.length} cities`;
+
+      citiesContainer.innerHTML = cities.map((c, idx) => {
+        const latStr = `${Math.abs(c.lat).toFixed(2)}°${c.lat >= 0 ? 'N' : 'S'}`;
+        const tzLabel = c.tzOffsetHours !== undefined ? `GMT${c.tzOffsetHours >= 0 ? '+' : ''}${c.tzOffsetHours}` : '';
+        return `
+          <button type="button" class="city-option-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#10B981]/40 hover:bg-white/[0.08] transition-all text-left cursor-pointer active:scale-98 shadow-2xs" data-city-index="${idx}">
+            <div>
+              <p class="font-bold text-sm text-white">${c.city}</p>
+              <p class="text-xs text-[#A1A1AA]">${c.region ? `${c.region}, ` : ''}${c.country}</p>
+            </div>
+            <div class="text-right font-mono-tech text-[11px] text-[#FFFFFF]/80">
+              <span>${latStr}</span>
+              ${tzLabel ? `<span class="text-[#A1A1AA]"> • </span><span>${tzLabel}</span>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    if (citiesContainer) {
+      citiesContainer.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest('.city-option-btn') as HTMLElement;
+        if (!btn) return;
+        let cityData: any = null;
+        const rawCity = btn.getAttribute('data-city');
+        if (rawCity) { try { cityData = JSON.parse(rawCity); } catch (err) {} }
+        if (!cityData) {
+          const idx = parseInt(btn.getAttribute('data-city-index') || '-1', 10);
+          if (idx >= 0 && currentRenderedCities && currentRenderedCities[idx]) cityData = currentRenderedCities[idx];
+        }
+        if (cityData) {
+          setUserLocation(cityData);
+          closeModal();
+          window.dispatchEvent(new CustomEvent('miqat:toast', { detail: { message: `Location set to ${cityData.city}, ${cityData.country}` } }));
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = (e.target as HTMLInputElement).value;
+        if (searchSpinner) searchSpinner.classList.remove('hidden');
+        if (searchDebounce) clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(async () => {
+          if (listSectionTitle) listSectionTitle.textContent = query.trim() ? `Search Results for "${query.trim()}"` : 'Popular Cities';
+          const results = await searchCities(query);
+          renderCitiesList(results);
+          if (searchSpinner) searchSpinner.classList.add('hidden');
+        }, 150);
+      });
+    }
+
+    document.querySelectorAll('.region-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const filter = (chip as HTMLElement).dataset.filter || '';
+        document.querySelectorAll('.region-chip').forEach((c) => {
+          c.className = 'region-chip shrink-0 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#A1A1AA] hover:bg-white/10 cursor-pointer';
+        });
+        chip.className = 'region-chip shrink-0 px-2.5 py-1 rounded-full bg-[#10B981]/20 border border-[#10B981]/40 text-[#10B981] font-bold cursor-pointer';
+
+        if (!filter) {
+          renderCitiesList(POPULAR_CITIES);
+        } else {
+          const filtered = POPULAR_CITIES.filter((c) =>
+            (c.region && c.region.toLowerCase().includes(filter.toLowerCase())) ||
+            (c.country && c.country.toLowerCase().includes(filter.toLowerCase()))
+          );
+          renderCitiesList(filtered.length > 0 ? filtered : POPULAR_CITIES);
+        }
+      });
+    });
+
+    if (gpsBtn && gpsBtnLabel) {
+      gpsBtn.addEventListener('click', async () => {
+        gpsBtnLabel.textContent = 'Acquiring GPS Satellite Signal...';
+        gpsBtn.setAttribute('disabled', 'true');
+        try {
+          const loc = await acquireGpsLocation();
+          gpsBtnLabel.textContent = '✓ GPS Synchronized!';
+          document.getElementById('gps-help-tip')?.classList.add('hidden');
+          setTimeout(() => {
+            gpsBtnLabel.textContent = 'Auto-Detect My Location (1-Tap GPS)';
+            gpsBtn.removeAttribute('disabled');
+            closeModal();
+            window.dispatchEvent(new CustomEvent('miqat:toast', { detail: { message: `GPS located: ${loc.city}` } }));
+          }, 400);
+        } catch (err: any) {
+          gpsBtnLabel.textContent = 'Location Blocked or Off';
+          document.getElementById('gps-help-tip')?.classList.remove('hidden');
+          setTimeout(() => {
+            gpsBtnLabel.textContent = 'Auto-Detect My Location (1-Tap GPS)';
+            gpsBtn.removeAttribute('disabled');
+          }, 3000);
+        }
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,111 @@
+# Miqat — Full Technical Ephemeris & Astronomical Documentation
+
+> Comprehensive architectural specification, mathematical formulas, regional juristic methods, URL directory structures, and API signatures for Miqat.
+
+---
+
+## 1. Mathematical Ephemeris & Formulas
+
+### 1.1 Solar Coordinates & Time of Day
+Prayer times are calculated from the sun's topocentric celestial position:
+
+1. **Julian Day Number (JDN)** from Gregorian date $(Y, M, D)$:
+   $$\text{JDN} = \text{floor}(365.25 \cdot (Y + 4716)) + \text{floor}(30.6001 \cdot (M + 1)) + D + B - 1524.5$$
+   where $B = 2 - \text{floor}(Y / 100) + \text{floor}(\text{floor}(Y / 100) / 4)$ for the Gregorian calendar.
+
+2. **Solar Declination ($\delta$) & Equation of Time ($\text{EoT}$)**:
+   Computed using the VSOP87 analytical solar position approximation.
+   - $\delta$: Solar angular distance north or south of the celestial equator.
+   - $\text{EoT}$: Difference between apparent solar time and mean solar time (minutes).
+
+3. **Solar Noon ($\text{Dhuhr}$)**:
+   $$\text{Dhuhr} = 12 + \text{Timezone} - \frac{\text{Longitude}}{15} - \frac{\text{EoT}}{60}$$
+   A juristic buffer of 1–2 minutes is added after zenith (Zawal) before Dhuhr prayer begins.
+
+4. **Sunrise & Sunset (Maghrib)**:
+   Hour angle $H_0$ where center of solar disk is at zenith angle $\alpha = 90.8333^\circ$ (accounting for 34 arcminutes atmospheric refraction and 16 arcminutes solar semi-diameter):
+   $$\cos(H) = \frac{\sin(\alpha) - \sin(\phi) \cdot \sin(\delta)}{\cos(\phi) \cdot \cos(\delta)}$$
+   $$\text{Sunrise} = \text{Dhuhr} - \frac{H}{15}, \quad \text{Sunset} = \text{Dhuhr} + \frac{H}{15}$$
+
+5. **Fajr & Isha**:
+   Computed using solar depression angles below the horizon ($\alpha = 90^\circ + |\theta|$):
+   - Fajr: $\theta$ ranges between $15.0^\circ$ and $19.5^\circ$ depending on calculation convention.
+   - Isha: $\theta$ ranges between $14.0^\circ$ and $18.0^\circ$, or fixed 90 minutes after Maghrib (Umm al-Qura).
+
+6. **Asr**:
+   The shadow ratio standard determines the sun altitude angle $A$:
+   $$\text{arccot}(A) = t + \tan(|\phi - \delta|)$$
+   where $t = 1$ for Shafi'i/Maliki/Hanbali (1x object shadow length), and $t = 2$ for Hanafi (2x object shadow length).
+   $$\cos(H_{\text{Asr}}) = \frac{\sin(A) - \sin(\phi) \cdot \sin(\delta)}{\cos(\phi) \cdot \cos(\delta)}$$
+   $$\text{Asr} = \text{Dhuhr} + \frac{H_{\text{Asr}}}{15}$$
+
+### 1.2 Geodesic Qibla Direction
+Forward azimuth from observer coordinates $(\phi_1, \lambda_1)$ to the Kaaba $(\phi_2 = 21.422487^\circ\text{N}, \lambda_2 = 39.826206^\circ\text{E})$:
+$$\Delta \lambda = \lambda_2 - \lambda_1$$
+$$\theta = \text{atan2}\left(\sin(\Delta \lambda) \cdot \cos(\phi_2), \; \cos(\phi_1) \cdot \sin(\phi_2) - \sin(\phi_1) \cdot \cos(\phi_2) \cdot \cos(\Delta \lambda)\right)$$
+Great-circle distance $d$ via spherical law of haversines:
+$$a = \sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1) \cdot \cos(\phi_2) \cdot \sin^2\left(\frac{\Delta \lambda}{2}\right)$$
+$$d = 2 \cdot R \cdot \text{atan2}(\sqrt{a}, \sqrt{1 - a}), \quad R = 6371.0 \text{ km}$$
+
+---
+
+## 2. Directory Architecture & URL Topology
+
+- **Homepage**: `https://miqat.xicae.dev/`
+- **Prayer Directory**: `https://miqat.xicae.dev/prayer-times`
+- **Qibla Finder**: `https://miqat.xicae.dev/qibla`
+- **Hijri Calendar Grid**: `https://miqat.xicae.dev/hijri-calendar`
+- **Today's Islamic Date**: `https://miqat.xicae.dev/islamic-date-today`
+- **Date Converter**: `https://miqat.xicae.dev/islamic-date-converter`
+- **Moon Sighting**: `https://miqat.xicae.dev/moon-sighting`
+- **Ramadan 2027 Hub**: `https://miqat.xicae.dev/ramadan-2027`
+- **Sehri & Iftar Timetable**: `https://miqat.xicae.dev/sehri-iftar-times`
+- **Settings & Alarms**: `https://miqat.xicae.dev/settings`
+
+### 2.1 City Landing Page Structure
+For any of the 11,500 cities:
+`https://miqat.xicae.dev/prayer-times/{slug}`
+Examples:
+- `https://miqat.xicae.dev/prayer-times/london`
+- `https://miqat.xicae.dev/prayer-times/birmingham`
+- `https://miqat.xicae.dev/prayer-times/manchester`
+- `https://miqat.xicae.dev/prayer-times/new-york`
+- `https://miqat.xicae.dev/prayer-times/chicago`
+- `https://miqat.xicae.dev/prayer-times/toronto`
+- `https://miqat.xicae.dev/prayer-times/karachi`
+- `https://miqat.xicae.dev/prayer-times/lahore`
+- `https://miqat.xicae.dev/prayer-times/delhi`
+- `https://miqat.xicae.dev/prayer-times/mumbai`
+- `https://miqat.xicae.dev/prayer-times/dubai`
+- `https://miqat.xicae.dev/prayer-times/cairo`
+- `https://miqat.xicae.dev/prayer-times/istanbul`
+- `https://miqat.xicae.dev/prayer-times/jakarta`
+- `https://miqat.xicae.dev/prayer-times/kuala-lumpur`
+
+### 2.2 Country Directory Structure
+For any of the 247 countries:
+`https://miqat.xicae.dev/prayer-times/country/{country-slug}`
+Examples:
+- `https://miqat.xicae.dev/prayer-times/country/united-kingdom`
+- `https://miqat.xicae.dev/prayer-times/country/united-states`
+- `https://miqat.xicae.dev/prayer-times/country/canada`
+- `https://miqat.xicae.dev/prayer-times/country/pakistan`
+- `https://miqat.xicae.dev/prayer-times/country/india`
+- `https://miqat.xicae.dev/prayer-times/country/saudi-arabia`
+- `https://miqat.xicae.dev/prayer-times/country/united-arab-emirates`
+- `https://miqat.xicae.dev/prayer-times/country/egypt`
+- `https://miqat.xicae.dev/prayer-times/country/turkey`
+- `https://miqat.xicae.dev/prayer-times/country/indonesia`
+- `https://miqat.xicae.dev/prayer-times/country/malaysia`
+
+---
+
+## 3. Developer API & Model Context Protocol (MCP)
+
+Discovery, OpenAPI schemas, and client-side WebMCP tool specifications are cataloged at:
+
+- **API & Documentation Hub**: `https://api.xicae.dev/docs`
+- **OpenAPI 3.1 Specification**: `https://api.xicae.dev/openapi.json`
+- **MCP Server Card**: `https://api.xicae.dev/.well-known/mcp/server-card.json`
+- **Miqat WebMCP Endpoint**: `https://xicae.dev/overview/miqat/mcp`
+- **Miqat Tool Reference**: `https://xicae.dev/overview/miqat/api`

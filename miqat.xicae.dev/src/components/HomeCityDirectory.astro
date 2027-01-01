@@ -1,0 +1,195 @@
+---
+// HomeCityDirectory.astro
+// Clean, fast-loading crawl directory for major global metropolitan prayer hubs
+// Directly funnels homepage link equity and Googlebot crawl depth to regional hubs
+
+interface CityLink {
+  name: string;
+  slug: string;
+}
+
+interface RegionGroup {
+  region: string;
+  flag: string;
+  countrySlug?: string;
+  cities: CityLink[];
+}
+
+const regions: RegionGroup[] = [
+  {
+    region: 'United Kingdom',
+    flag: '🇬🇧',
+    countrySlug: 'united-kingdom',
+    cities: [
+      { name: 'London', slug: 'london' },
+      { name: 'Birmingham', slug: 'birmingham' },
+      { name: 'Manchester', slug: 'manchester' },
+      { name: 'Bradford', slug: 'bradford' },
+      { name: 'Leeds', slug: 'leeds' },
+      { name: 'Glasgow', slug: 'glasgow' },
+      { name: 'Leicester', slug: 'leicester' },
+      { name: 'Luton', slug: 'luton' }
+    ]
+  },
+  {
+    region: 'United States',
+    flag: '🇺🇸',
+    countrySlug: 'united-states',
+    cities: [
+      { name: 'New York', slug: 'new-york' },
+      { name: 'Chicago', slug: 'chicago' },
+      { name: 'Houston', slug: 'houston' },
+      { name: 'Los Angeles', slug: 'los-angeles' },
+      { name: 'Dallas', slug: 'dallas' },
+      { name: 'Detroit', slug: 'detroit' },
+      { name: 'Paterson', slug: 'paterson' },
+      { name: 'Philadelphia', slug: 'philadelphia' }
+    ]
+  },
+  {
+    region: 'Canada',
+    flag: '🇨🇦',
+    countrySlug: 'canada',
+    cities: [
+      { name: 'Toronto', slug: 'toronto' },
+      { name: 'Mississauga', slug: 'mississauga' },
+      { name: 'Montreal', slug: 'montreal' },
+      { name: 'Calgary', slug: 'calgary' },
+      { name: 'Edmonton', slug: 'edmonton' },
+      { name: 'Ottawa', slug: 'ottawa' },
+      { name: 'Vancouver', slug: 'vancouver' }
+    ]
+  },
+  {
+    region: 'Pakistan',
+    flag: '🇵🇰',
+    countrySlug: 'pakistan',
+    cities: [
+      { name: 'Karachi', slug: 'karachi' },
+      { name: 'Lahore', slug: 'lahore' },
+      { name: 'Faisalabad', slug: 'faisalabad' },
+      { name: 'Rawalpindi', slug: 'rawalpindi' },
+      { name: 'Islamabad', slug: 'islamabad' },
+      { name: 'Multan', slug: 'multan' },
+      { name: 'Peshawar', slug: 'peshawar' },
+      { name: 'Quetta', slug: 'quetta' }
+    ]
+  },
+  {
+    region: 'India',
+    flag: '🇮🇳',
+    countrySlug: 'india',
+    cities: [
+      { name: 'Mumbai', slug: 'mumbai' },
+      { name: 'Delhi', slug: 'delhi' },
+      { name: 'Hyderabad', slug: 'hyderabad' },
+      { name: 'Bengaluru', slug: 'bengaluru' },
+      { name: 'Kolkata', slug: 'kolkata' },
+      { name: 'Ahmedabad', slug: 'ahmedabad' },
+      { name: 'Lucknow', slug: 'lucknow' },
+      { name: 'Kanpur', slug: 'kanpur' }
+    ]
+  },
+  {
+    region: 'Arabian Gulf & Middle East',
+    flag: '🇦🇪',
+    cities: [
+      { name: 'Dubai', slug: 'dubai' },
+      { name: 'Abu Dhabi', slug: 'abu-dhabi' },
+      { name: 'Riyadh', slug: 'riyadh' },
+      { name: 'Jeddah', slug: 'jeddah' },
+      { name: 'Makkah', slug: 'mecca' },
+      { name: 'Madinah', slug: 'medina' },
+      { name: 'Cairo', slug: 'cairo' },
+      { name: 'Doha', slug: 'doha' }
+    ]
+  },
+  {
+    region: 'Southeast & Central Asia',
+    flag: '🌏',
+    cities: [
+      { name: 'Jakarta', slug: 'jakarta' },
+      { name: 'Kuala Lumpur', slug: 'kuala-lumpur' },
+      { name: 'Dhaka', slug: 'dhaka' },
+      { name: 'Istanbul', slug: 'istanbul' },
+      { name: 'Chittagong', slug: 'chittagong' },
+      { name: 'Surabaya', slug: 'surabaya' },
+      { name: 'Tashkent', slug: 'tashkent' },
+      { name: 'Baku', slug: 'baku' }
+    ]
+  },
+  {
+    region: 'Europe & Oceania',
+    flag: '🌍',
+    cities: [
+      { name: 'Sydney', slug: 'sydney' },
+      { name: 'Melbourne', slug: 'melbourne' },
+      { name: 'Paris', slug: 'paris' },
+      { name: 'Berlin', slug: 'berlin' },
+      { name: 'Amsterdam', slug: 'amsterdam' },
+      { name: 'Frankfurt', slug: 'frankfurt-am-main' },
+      { name: 'Brussels', slug: 'brussels' },
+      { name: 'Perth', slug: 'perth' }
+    ]
+  }
+];
+---
+
+<section
+  id="cities-directory"
+  class="relative w-full rounded-2xl sm:rounded-[28px] bg-[#050505] border border-white/10 p-5 sm:p-8 md:p-10 space-y-6 text-white overflow-hidden"
+>
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-5">
+    <div class="space-y-1">
+      <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight font-sans">
+        Prayer Times by City
+      </h2>
+      <p class="text-xs text-neutral-400">
+        Solar prayer calculations and bearings worldwide
+      </p>
+    </div>
+
+    <a
+      href="/prayer-times"
+      class="min-h-[44px] px-4 py-2 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-semibold flex items-center gap-1.5 transition-all self-start sm:self-auto active:scale-95"
+    >
+      <span>All 247 Countries</span>
+      <span>&rarr;</span>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    {regions.map((grp) => (
+      <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.05] space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">{grp.flag}</span>
+            <span class="text-xs font-bold text-[#ffffff]">{grp.region}</span>
+          </div>
+          {grp.countrySlug && (
+            <a
+              href={`/prayer-times/country/${grp.countrySlug}`}
+              class="min-h-[44px] min-w-[44px] inline-flex items-center justify-end text-[11px] font-mono-tech text-[#10B981] hover:underline"
+              title={`View all cities in ${grp.region}`}
+            >
+              All &rarr;
+            </a>
+          )}
+        </div>
+
+        <ul class="flex flex-wrap gap-2 text-xs">
+          {grp.cities.map((city) => (
+            <li>
+              <a
+                href={`/prayer-times/${city.slug}`}
+                class="min-h-[44px] px-3 py-2 rounded-xl bg-black/40 hover:bg-[#10B981]/15 border border-white/[0.06] hover:border-[#10B981]/30 text-[#a1a1aa] hover:text-[#ffffff] transition-colors flex items-center text-xs"
+              >
+                {city.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+interface Props {
+  fajr: string;
+  maghrib: string;
+  hubName: string;
+}
+
+const { fajr, maghrib, hubName } = Astro.props;
+---
+
+<div id="fasting" class="bg-transparent border-t border-white/[0.06] px-0 pt-5 pb-2 space-y-6 scroll-mt-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+    <div>
+      <h2 class="text-xl font-bold text-white font-sans flex items-center gap-2">
+        <span>🌅</span>
+        <span>Today's Sehri & Iftar Times in {hubName}</span>
+      </h2>
+      <p class="text-xs text-slate-300 mt-1">
+        Suhoor ends immediately at Fajr dawn. Iftar opens at sunset with Maghrib adhan.
+      </p>
+    </div>
+    <span class="text-xs font-mono-tech text-amber-400 bg-amber-500/10 px-3.5 py-1.5 rounded-full border border-amber-500/25 self-start sm:self-auto">
+      Fasting Schedule
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <!-- Sehri Card -->
+    <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 relative overflow-hidden">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-mono-tech text-slate-300 uppercase tracking-wider">Sehri Ends (Suhoor)</span>
+        <span class="text-lg">🥣</span>
+      </div>
+      <div class="flex items-baseline gap-3">
+        <span id="fasting-sehri-time" class="text-3xl font-extrabold font-mono-tech text-white">
+          {fajr}
+        </span>
+        <span class="text-xs text-amber-400 font-sans">Stop eating at Fajr dawn</span>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed pt-1">
+        Make your intention (Niyyah) for the fast before this time.
+      </p>
+    </div>
+
+    <!-- Iftar Card -->
+    <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 relative overflow-hidden">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-mono-tech text-slate-300 uppercase tracking-wider">Iftar Time (Maghrib)</span>
+        <span class="text-lg">🌴</span>
+      </div>
+      <div class="flex items-baseline gap-3">
+        <span id="fasting-iftar-time" class="text-3xl font-extrabold font-mono-tech text-emerald-400">
+          {maghrib}
+        </span>
+        <span class="text-xs text-emerald-400 font-sans">Break fast at sunset</span>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed pt-1">
+        Break fast with dates or water immediately as the Maghrib call to prayer starts.
+      </p>
+    </div>
+  </div>
+
+  <!-- Voluntary Fasting Info -->
+  <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+    <h3 class="text-xs font-bold text-white flex items-center gap-2">
+      <span>✨</span>
+      <span>Recommended Sunnah Fasting Days</span>
+    </h3>
+    <p class="text-xs text-slate-300 leading-relaxed">
+      Fasting outside of Ramadan is recommended on Mondays and Thursdays, as well as the White Days (Ayyam al-Beed: the 13th, 14th, and 15th of each Islamic Hijri month). The times above apply to all voluntary and make-up fasts in {hubName}.
+    </p>
+  </div>
+</div>

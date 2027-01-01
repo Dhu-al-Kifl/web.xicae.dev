@@ -1,0 +1,94 @@
+---
+// HeroClockDate.astro
+// Precision Digital Clock & Grand Islamic Date Display
+---
+
+<div class="space-y-4">
+  <!-- Precision Digital Clock & Format Switcher -->
+  <div class="flex items-center justify-between gap-4 min-h-[3rem] sm:min-h-[4rem]">
+    <div
+      id="digital-clock"
+      class="font-clock text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#FFFFFF] flex items-baseline gap-1 select-none tabular-nums"
+      style="font-variant-numeric: tabular-nums;"
+    >
+      <span id="clock-hours" class="text-[#FFFFFF]">--</span>
+      <span id="clock-colon-1" class="text-[#10B981] font-light transition-opacity">:</span>
+      <span id="clock-minutes" class="text-[#FFFFFF]">--</span>
+      <span id="clock-colon-2" class="text-[#10B981] font-light transition-opacity">:</span>
+      <span id="clock-seconds" class="text-xl sm:text-3xl text-[#A1A1AA] font-normal">--</span>
+      <span id="clock-ampm" class="text-xs sm:text-sm font-bold text-[#10B981] ml-2 uppercase font-mono-tech">
+        --
+      </span>
+    </div>
+
+    <!-- Minimalist 12H / 24H Toggle Chip -->
+    <button
+      id="clock-format-toggle-btn"
+      type="button"
+      class="px-2.5 py-1 rounded-full text-[11px] font-mono-tech font-semibold text-[#A1A1AA] hover:text-[#FFFFFF] border border-white/10 hover:border-[#10B981]/40 transition-all cursor-pointer bg-white/[0.04]"
+      title="Toggle 12-Hour / 24-Hour Time Format"
+    >
+      12H
+    </button>
+  </div>
+
+  <!-- Gregorian Companion Date -->
+  <p id="gregorian-companion" class="text-xs sm:text-sm text-[#A1A1AA] font-editorial italic">
+    Loading date...
+  </p>
+
+  <!-- Grand Islamic Hijri Date Card -->
+  <div class="rounded-2xl sm:rounded-3xl p-4 sm:p-5 bg-gradient-to-b from-white/[0.03] to-transparent space-y-3 relative overflow-hidden min-h-[11rem] sm:min-h-[12rem]">
+    <!-- Top Status Indicators (Sacred Month / Sunnah Fast) -->
+    <div class="flex flex-wrap items-center justify-between gap-2 min-h-[1.5rem]">
+      <span class="text-[11px] font-sans font-medium uppercase tracking-wider text-[#A1A1AA] flex items-center gap-1.5">
+        <span>📅</span>
+        <span>Hijri Calendar</span>
+      </span>
+
+      <div class="flex items-center gap-2">
+        <span
+          id="hijri-sacred-badge"
+          class="hidden text-[#FFFFFF] font-medium bg-white/[0.05] px-2.5 py-0.5 rounded-full border border-white/[0.08] text-[11px]"
+        >
+          ✦ Sacred Month
+        </span>
+        <span
+          id="sunnah-fast-badge"
+          class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full font-medium bg-[#10B981]/10 border border-[#10B981]/25 text-[#10B981] text-[11px]"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+          <span id="sunnah-fast-label">Sunnah Fast</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Classical Arabic Calligraphy -->
+    <div class="space-y-1">
+      <div
+        id="hijri-arabic-display"
+        class="font-arabic text-2xl sm:text-3xl md:text-4xl font-bold text-[#FFFFFF] leading-relaxed tracking-wide text-left"
+        dir="rtl"
+      >
+        جاري التحميل...
+      </div>
+
+      <!-- English Standard Date (High-Intent H1) -->
+      <h1
+        id="hijri-english-display"
+        class="text-lg sm:text-2xl font-editorial font-bold text-[#10B981] tracking-normal"
+      >
+        Today Islamic Date &amp; Hijri Calendar
+      </h1>
+    </div>
+
+    <!-- Historical Islamic Milestone Banner (if applicable for today) -->
+    <div
+      id="today-event-container"
+      class="hidden pt-2 border-t border-white/[0.08] items-center gap-2 text-xs text-amber-300 font-medium"
+    >
+      <span class="text-amber-400">✦</span>
+      <span id="today-event-title">Event</span>
+    </div>
+  </div>
+</div>

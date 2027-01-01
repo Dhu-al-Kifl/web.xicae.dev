@@ -1,0 +1,137 @@
+---
+import '../../../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prayer Times Widget | Miqat</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000000;
+      color: #F8FAFC;
+    }
+  </style>
+</head>
+<body>
+  <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-[#1C1410] via-[#100D0B] to-black p-4 text-white max-w-sm mx-auto space-y-3 font-sans">
+    <!-- Header -->
+    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h2 id="widget-city-name" class="font-bold text-sm text-white">Prayer Times</h2>
+          <span id="widget-country" class="text-[10px] text-slate-400"></span>
+        </div>
+        <p id="widget-date-method" class="text-[10px] text-slate-400 font-mono mt-0.5">Today's Schedule</p>
+      </div>
+      <a 
+        id="widget-qibla-link"
+        href="https://miqat.xicae.dev/qibla"
+        target="_blank" 
+        rel="noopener"
+        class="text-[10px] text-amber-400 font-mono hover:underline bg-white/5 px-2 py-1 rounded-lg border border-white/10"
+        title="Qibla Compass Direction"
+      >
+        <span id="widget-qibla">🕋 Qibla</span>
+      </a>
+    </div>
+
+    <!-- Prayer List Grid -->
+    <div class="grid grid-cols-3 gap-1.5 text-center text-xs font-mono">
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-white/5">
+        <span class="text-[10px] text-slate-400 block font-sans">Fajr</span>
+        <span id="widget-fajr" class="font-bold text-emerald-400 text-xs">--:--</span>
+      </div>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-white/5">
+        <span class="text-[10px] text-slate-400 block font-sans">Sunrise</span>
+        <span id="widget-sunrise" class="font-bold text-slate-300 text-xs">--:--</span>
+      </div>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-white/5">
+        <span class="text-[10px] text-slate-400 block font-sans">Dhuhr</span>
+        <span id="widget-dhuhr" class="font-bold text-white text-xs">--:--</span>
+      </div>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-white/5">
+        <span class="text-[10px] text-slate-400 block font-sans">Asr</span>
+        <span id="widget-asr" class="font-bold text-white text-xs">--:--</span>
+      </div>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-white/5">
+        <span class="text-[10px] text-slate-400 block font-sans">Maghrib</span>
+        <span id="widget-maghrib" class="font-bold text-emerald-400 text-xs">--:--</span>
+      </div>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-white/5">
+        <span class="text-[10px] text-slate-400 block font-sans">Isha</span>
+        <span id="widget-isha" class="font-bold text-purple-400 text-xs">--:--</span>
+      </div>
+    </div>
+
+    <!-- Backlink & Attribution Footer -->
+    <div class="flex items-center justify-between pt-1 border-t border-white/5 text-[10px]">
+      <a 
+        id="widget-full-link"
+        href="https://miqat.xicae.dev/prayer-times"
+        target="_blank" 
+        rel="noopener"
+        class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors"
+      >
+        Full Schedule & Ramadan →
+      </a>
+      <a 
+        href="https://miqat.xicae.dev" 
+        target="_blank" 
+        rel="noopener"
+        class="text-slate-400 hover:text-white transition-colors"
+      >
+        Powered by <strong class="text-emerald-400">Miqat</strong>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    import { computePrayerTimes } from '../../../utils/islamic-engine.js';
+    import masterHubs from '../../../data/master-hubs.json';
+
+    const params = new URLSearchParams(window.location.search);
+    const citySlug = params.get('city') || 'london';
+    const hub = (masterHubs as any[]).find(h => h.slug === citySlug) || (masterHubs as any[])[0];
+
+    if (hub) {
+      const nameEl = document.getElementById('widget-city-name');
+      const countryEl = document.getElementById('widget-country');
+      const dateMethodEl = document.getElementById('widget-date-method');
+      const qiblaEl = document.getElementById('widget-qibla');
+      const fullLinkEl = document.getElementById('widget-full-link');
+      const qiblaLinkEl = document.getElementById('widget-qibla-link');
+
+      if (nameEl) nameEl.textContent = hub.name;
+      if (countryEl) countryEl.textContent = `(${hub.country})`;
+      if (qiblaEl) qiblaEl.textContent = `🕋 ${hub.qibla}°`;
+      if (fullLinkEl) (fullLinkEl as HTMLAnchorElement).href = `https://miqat.xicae.dev/prayer-times/${hub.slug}`;
+      if (qiblaLinkEl) (qiblaLinkEl as HTMLAnchorElement).href = `https://miqat.xicae.dev/qibla`;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      if (dateMethodEl) dateMethodEl.textContent = `${dateStr} • ${hub.method}`;
+
+      const times = computePrayerTimes(now, hub.lat, hub.lon, hub.tzOffset, 'standard', hub.tzName, hub.methodKey);
+      if (times) {
+        const update = (id: string, val?: string) => {
+          const el = document.getElementById(id);
+          if (el && val) el.textContent = val;
+        };
+        update('widget-fajr', times.fajrFormatted);
+        update('widget-sunrise', times.sunriseFormatted);
+        update('widget-dhuhr', times.dhuhrFormatted);
+        update('widget-asr', times.asrFormatted);
+        update('widget-maghrib', times.maghribFormatted);
+        update('widget-isha', times.ishaFormatted);
+      }
+    }
+  </script>
+</body>
+</html>

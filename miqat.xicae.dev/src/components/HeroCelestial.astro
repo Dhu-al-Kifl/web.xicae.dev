@@ -1,0 +1,42 @@
+---
+// HeroCelestial.astro - Ultra-Refined OLED Liquid Glass Celestial Dashboard
+// Modular Architecture: Strictly < 300 Lines Rule Compliant
+// Composed of: HeroHeaderBar, HeroClockDate, HeroPrayerStrip, HeroCelestialStage
+import HeroHeaderBar from './hero/HeroHeaderBar.astro';
+import HeroClockDate from './hero/HeroClockDate.astro';
+import HeroPrayerStrip from './hero/HeroPrayerStrip.astro';
+import HeroCelestialStage from './hero/HeroCelestialStage.astro';
+---
+
+<section
+  id="hero-celestial"
+  class="relative w-full bg-transparent border-0 px-0 py-2 sm:py-4 transition-all duration-300 text-white"
+>
+  <!-- Telemetry Header (Location & Qibla Status) -->
+  <HeroHeaderBar />
+
+  <!-- Main Grid: Left Grand Details & Right Celestial Stage -->
+  <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-6">
+    <!-- LEFT: Clock, Grand Arabic Date & Prayer Schedule (7 Cols) -->
+    <div class="lg:col-span-7 space-y-6">
+      <HeroClockDate />
+      <HeroPrayerStrip />
+    </div>
+
+    <!-- RIGHT: Interactive 3D Qibla Compass & Lunar Orb Stage (5 Cols) -->
+    <div class="lg:col-span-5">
+      <HeroCelestialStage />
+    </div>
+  </div>
+</section>
+
+<!-- Mount High-Performance Client-Side Engine -->
+<script>
+  import { initHeroCelestial } from '../scripts/hero-celestial-controller';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initHeroCelestial());
+  } else {
+    initHeroCelestial();
+  }
+</script>
